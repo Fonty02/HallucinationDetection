@@ -1,0 +1,823 @@
+\clearpage
+\subsection{\RefMark 1 model, 1 dataset; same dataset --- Label-balanced}
+\begingroup
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{0.96}
+\begin{longtable}{lllllcc}
+\caption{1 model, 1 dataset; same dataset, Label-balanced. Every row is a distinct experimental condition and reports mean $\pm$ standard deviation over the five seeds.}\label{tab:appendix-1}\\
+\toprule
+\rowcolor{tintRef}
+\textbf{Train model} & \textbf{Test model} & \textbf{Train dataset} & \textbf{Test dataset} & \textbf{Activation type} & \textbf{F1} & \textbf{AUROC} \\
+\midrule
+\endfirsthead
+\toprule
+\rowcolor{tintRef}
+\textbf{Train model} & \textbf{Test model} & \textbf{Train dataset} & \textbf{Test dataset} & \textbf{Activation type} & \textbf{F1} & \textbf{AUROC} \\
+\midrule
+\endhead
+\micon{gemma}~Gemma & \micon{llama}~Llama & BeliefBankConstraints & BeliefBankConstraints & ATTN & \cellcolor{tintRef}\textcolor{cReference}{\textbf{0.884 $\pm$ 0.022}} & \cellcolor{tintRef}\textcolor{cReference}{\textbf{0.995 $\pm$ 0.002}} \\
+\micon{gemma}~Gemma & \micon{llama}~Llama & BeliefBankConstraints & BeliefBankConstraints & HIDDEN & 0.861 $\pm$ 0.032 & 0.993 $\pm$ 0.002 \\
+\micon{gemma}~Gemma & \micon{llama}~Llama & BeliefBankConstraints & BeliefBankConstraints & MLP & 0.875 $\pm$ 0.022 & 0.994 $\pm$ 0.002 \\
+\midrule
+\micon{gemma}~Gemma & \micon{llama}~Llama & BeliefBankFacts & BeliefBankFacts & ATTN & \cellcolor{tintRef}\textcolor{cReference}{\textbf{0.770 $\pm$ 0.028}} & \cellcolor{tintRef}\textcolor{cReference}{\textbf{0.986 $\pm$ 0.004}} \\
+\micon{gemma}~Gemma & \micon{llama}~Llama & BeliefBankFacts & BeliefBankFacts & HIDDEN & 0.756 $\pm$ 0.020 & 0.982 $\pm$ 0.007 \\
+\micon{gemma}~Gemma & \micon{llama}~Llama & BeliefBankFacts & BeliefBankFacts & MLP & 0.725 $\pm$ 0.049 & 0.980 $\pm$ 0.009 \\
+\midrule
+\micon{gemma}~Gemma & \micon{llama}~Llama & HaluEval & HaluEval & ATTN & \cellcolor{tintRef}\textcolor{cReference}{\textbf{0.319 $\pm$ 0.021}} & \cellcolor{tintRef}\textcolor{cReference}{\textbf{0.605 $\pm$ 0.010}} \\
+\micon{gemma}~Gemma & \micon{llama}~Llama & HaluEval & HaluEval & HIDDEN & 0.296 $\pm$ 0.012 & 0.577 $\pm$ 0.019 \\
+\micon{gemma}~Gemma & \micon{llama}~Llama & HaluEval & HaluEval & MLP & 0.299 $\pm$ 0.014 & 0.570 $\pm$ 0.016 \\
+\midrule
+\micon{gemma}~Gemma & \micon{qwen}~Qwen & BeliefBankConstraints & BeliefBankConstraints & ATTN & \cellcolor{tintRef}\textcolor{cReference}{\textbf{0.995 $\pm$ 0.001}} & \cellcolor{tintRef}\textcolor{cReference}{\textbf{1.000 $\pm$ 0.000}} \\
+\micon{gemma}~Gemma & \micon{qwen}~Qwen & BeliefBankConstraints & BeliefBankConstraints & HIDDEN & 0.992 $\pm$ 0.001 & 1.000 $\pm$ 0.000 \\
+\micon{gemma}~Gemma & \micon{qwen}~Qwen & BeliefBankConstraints & BeliefBankConstraints & MLP & 0.992 $\pm$ 0.003 & 1.000 $\pm$ 0.000 \\
+\midrule
+\micon{gemma}~Gemma & \micon{qwen}~Qwen & BeliefBankFacts & BeliefBankFacts & ATTN & \cellcolor{tintRef}\textcolor{cReference}{\textbf{0.985 $\pm$ 0.004}} & 1.000 $\pm$ 0.000 \\
+\micon{gemma}~Gemma & \micon{qwen}~Qwen & BeliefBankFacts & BeliefBankFacts & HIDDEN & 0.984 $\pm$ 0.001 & \cellcolor{tintRef}\textcolor{cReference}{\textbf{1.000 $\pm$ 0.000}} \\
+\micon{gemma}~Gemma & \micon{qwen}~Qwen & BeliefBankFacts & BeliefBankFacts & MLP & 0.980 $\pm$ 0.005 & 0.999 $\pm$ 0.001 \\
+\midrule
+\micon{gemma}~Gemma & \micon{qwen}~Qwen & HaluEval & HaluEval & ATTN & \cellcolor{tintRef}\textcolor{cReference}{\textbf{0.570 $\pm$ 0.010}} & \cellcolor{tintRef}\textcolor{cReference}{\textbf{0.766 $\pm$ 0.015}} \\
+\micon{gemma}~Gemma & \micon{qwen}~Qwen & HaluEval & HaluEval & HIDDEN & 0.475 $\pm$ 0.015 & 0.677 $\pm$ 0.010 \\
+\micon{gemma}~Gemma & \micon{qwen}~Qwen & HaluEval & HaluEval & MLP & 0.542 $\pm$ 0.014 & 0.755 $\pm$ 0.013 \\
+\midrule
+\micon{llama}~Llama & \micon{gemma}~Gemma & BeliefBankConstraints & BeliefBankConstraints & ATTN & \cellcolor{tintRef}\textcolor{cReference}{\textbf{0.994 $\pm$ 0.002}} & \cellcolor{tintRef}\textcolor{cReference}{\textbf{1.000 $\pm$ 0.000}} \\
+\micon{llama}~Llama & \micon{gemma}~Gemma & BeliefBankConstraints & BeliefBankConstraints & HIDDEN & 0.988 $\pm$ 0.003 & 0.999 $\pm$ 0.000 \\
+\micon{llama}~Llama & \micon{gemma}~Gemma & BeliefBankConstraints & BeliefBankConstraints & MLP & 0.994 $\pm$ 0.002 & 1.000 $\pm$ 0.000 \\
+\midrule
+\micon{llama}~Llama & \micon{gemma}~Gemma & BeliefBankFacts & BeliefBankFacts & ATTN & \cellcolor{tintRef}\textcolor{cReference}{\textbf{0.811 $\pm$ 0.034}} & \cellcolor{tintRef}\textcolor{cReference}{\textbf{0.997 $\pm$ 0.003}} \\
+\micon{llama}~Llama & \micon{gemma}~Gemma & BeliefBankFacts & BeliefBankFacts & HIDDEN & 0.788 $\pm$ 0.049 & 0.996 $\pm$ 0.002 \\
+\micon{llama}~Llama & \micon{gemma}~Gemma & BeliefBankFacts & BeliefBankFacts & MLP & 0.786 $\pm$ 0.049 & 0.996 $\pm$ 0.001 \\
+\midrule
+\micon{llama}~Llama & \micon{gemma}~Gemma & HaluEval & HaluEval & ATTN & 0.514 $\pm$ 0.025 & \cellcolor{tintRef}\textcolor{cReference}{\textbf{0.770 $\pm$ 0.026}} \\
+\micon{llama}~Llama & \micon{gemma}~Gemma & HaluEval & HaluEval & HIDDEN & \cellcolor{tintRef}\textcolor{cReference}{\textbf{0.527 $\pm$ 0.035}} & 0.769 $\pm$ 0.007 \\
+\micon{llama}~Llama & \micon{gemma}~Gemma & HaluEval & HaluEval & MLP & 0.485 $\pm$ 0.021 & 0.748 $\pm$ 0.009 \\
+\midrule
+\micon{llama}~Llama & \micon{qwen}~Qwen & BeliefBankConstraints & BeliefBankConstraints & ATTN & \cellcolor{tintRef}\textcolor{cReference}{\textbf{0.995 $\pm$ 0.001}} & \cellcolor{tintRef}\textcolor{cReference}{\textbf{1.000 $\pm$ 0.000}} \\
+\micon{llama}~Llama & \micon{qwen}~Qwen & BeliefBankConstraints & BeliefBankConstraints & HIDDEN & 0.993 $\pm$ 0.001 & 1.000 $\pm$ 0.000 \\
+\micon{llama}~Llama & \micon{qwen}~Qwen & BeliefBankConstraints & BeliefBankConstraints & MLP & 0.993 $\pm$ 0.002 & 1.000 $\pm$ 0.000 \\
+\midrule
+\micon{llama}~Llama & \micon{qwen}~Qwen & BeliefBankFacts & BeliefBankFacts & ATTN & \cellcolor{tintRef}\textcolor{cReference}{\textbf{0.982 $\pm$ 0.005}} & \cellcolor{tintRef}\textcolor{cReference}{\textbf{1.000 $\pm$ 0.000}} \\
+\micon{llama}~Llama & \micon{qwen}~Qwen & BeliefBankFacts & BeliefBankFacts & HIDDEN & 0.980 $\pm$ 0.002 & 0.999 $\pm$ 0.001 \\
+\micon{llama}~Llama & \micon{qwen}~Qwen & BeliefBankFacts & BeliefBankFacts & MLP & 0.981 $\pm$ 0.004 & 0.999 $\pm$ 0.001 \\
+\midrule
+\micon{llama}~Llama & \micon{qwen}~Qwen & HaluEval & HaluEval & ATTN & \cellcolor{tintRef}\textcolor{cReference}{\textbf{0.570 $\pm$ 0.016}} & \cellcolor{tintRef}\textcolor{cReference}{\textbf{0.769 $\pm$ 0.011}} \\
+\micon{llama}~Llama & \micon{qwen}~Qwen & HaluEval & HaluEval & HIDDEN & 0.475 $\pm$ 0.015 & 0.669 $\pm$ 0.016 \\
+\micon{llama}~Llama & \micon{qwen}~Qwen & HaluEval & HaluEval & MLP & 0.540 $\pm$ 0.018 & 0.744 $\pm$ 0.019 \\
+\midrule
+\micon{qwen}~Qwen & \micon{gemma}~Gemma & BeliefBankConstraints & BeliefBankConstraints & ATTN & 0.993 $\pm$ 0.001 & 1.000 $\pm$ 0.000 \\
+\micon{qwen}~Qwen & \micon{gemma}~Gemma & BeliefBankConstraints & BeliefBankConstraints & HIDDEN & 0.988 $\pm$ 0.003 & 0.999 $\pm$ 0.000 \\
+\micon{qwen}~Qwen & \micon{gemma}~Gemma & BeliefBankConstraints & BeliefBankConstraints & MLP & \cellcolor{tintRef}\textcolor{cReference}{\textbf{0.995 $\pm$ 0.001}} & \cellcolor{tintRef}\textcolor{cReference}{\textbf{1.000 $\pm$ 0.000}} \\
+\midrule
+\micon{qwen}~Qwen & \micon{gemma}~Gemma & BeliefBankFacts & BeliefBankFacts & ATTN & \cellcolor{tintRef}\textcolor{cReference}{\textbf{0.807 $\pm$ 0.041}} & \cellcolor{tintRef}\textcolor{cReference}{\textbf{0.997 $\pm$ 0.001}} \\
+\micon{qwen}~Qwen & \micon{gemma}~Gemma & BeliefBankFacts & BeliefBankFacts & HIDDEN & 0.782 $\pm$ 0.037 & 0.997 $\pm$ 0.002 \\
+\micon{qwen}~Qwen & \micon{gemma}~Gemma & BeliefBankFacts & BeliefBankFacts & MLP & 0.797 $\pm$ 0.042 & 0.995 $\pm$ 0.003 \\
+\midrule
+\micon{qwen}~Qwen & \micon{gemma}~Gemma & HaluEval & HaluEval & ATTN & 0.512 $\pm$ 0.036 & 0.757 $\pm$ 0.021 \\
+\micon{qwen}~Qwen & \micon{gemma}~Gemma & HaluEval & HaluEval & HIDDEN & \cellcolor{tintRef}\textcolor{cReference}{\textbf{0.531 $\pm$ 0.026}} & \cellcolor{tintRef}\textcolor{cReference}{\textbf{0.776 $\pm$ 0.018}} \\
+\micon{qwen}~Qwen & \micon{gemma}~Gemma & HaluEval & HaluEval & MLP & 0.486 $\pm$ 0.028 & 0.751 $\pm$ 0.007 \\
+\midrule
+\micon{qwen}~Qwen & \micon{llama}~Llama & BeliefBankConstraints & BeliefBankConstraints & ATTN & \cellcolor{tintRef}\textcolor{cReference}{\textbf{0.894 $\pm$ 0.023}} & \cellcolor{tintRef}\textcolor{cReference}{\textbf{0.995 $\pm$ 0.001}} \\
+\micon{qwen}~Qwen & \micon{llama}~Llama & BeliefBankConstraints & BeliefBankConstraints & HIDDEN & 0.866 $\pm$ 0.023 & 0.994 $\pm$ 0.002 \\
+\micon{qwen}~Qwen & \micon{llama}~Llama & BeliefBankConstraints & BeliefBankConstraints & MLP & 0.882 $\pm$ 0.016 & 0.995 $\pm$ 0.001 \\
+\midrule
+\micon{qwen}~Qwen & \micon{llama}~Llama & BeliefBankFacts & BeliefBankFacts & ATTN & \cellcolor{tintRef}\textcolor{cReference}{\textbf{0.757 $\pm$ 0.030}} & \cellcolor{tintRef}\textcolor{cReference}{\textbf{0.988 $\pm$ 0.004}} \\
+\micon{qwen}~Qwen & \micon{llama}~Llama & BeliefBankFacts & BeliefBankFacts & HIDDEN & 0.723 $\pm$ 0.033 & 0.978 $\pm$ 0.010 \\
+\micon{qwen}~Qwen & \micon{llama}~Llama & BeliefBankFacts & BeliefBankFacts & MLP & 0.732 $\pm$ 0.027 & 0.982 $\pm$ 0.006 \\
+\midrule
+\micon{qwen}~Qwen & \micon{llama}~Llama & HaluEval & HaluEval & ATTN & \cellcolor{tintRef}\textcolor{cReference}{\textbf{0.297 $\pm$ 0.038}} & \cellcolor{tintRef}\textcolor{cReference}{\textbf{0.585 $\pm$ 0.022}} \\
+\micon{qwen}~Qwen & \micon{llama}~Llama & HaluEval & HaluEval & HIDDEN & 0.286 $\pm$ 0.016 & 0.569 $\pm$ 0.017 \\
+\micon{qwen}~Qwen & \micon{llama}~Llama & HaluEval & HaluEval & MLP & 0.288 $\pm$ 0.073 & 0.581 $\pm$ 0.013 \\
+\bottomrule
+\end{longtable}
+\endgroup
+\insight{BBC has the highest mean F1 (0.954); HE has the lowest (0.445).}
+
+\clearpage
+\subsection{\RefMark 1 model, 1 dataset; unseen dataset --- Label-balanced}
+\begingroup
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{0.96}
+\begin{longtable}{lllllcc}
+\caption{1 model, 1 dataset; unseen dataset, Label-balanced. Every row is a distinct experimental condition and reports mean $\pm$ standard deviation over the five seeds.}\label{tab:appendix-2}\\
+\toprule
+\rowcolor{tintRef}
+\textbf{Train model} & \textbf{Test model} & \textbf{Train dataset} & \textbf{Test dataset} & \textbf{Activation type} & \textbf{F1} & \textbf{AUROC} \\
+\midrule
+\endfirsthead
+\toprule
+\rowcolor{tintRef}
+\textbf{Train model} & \textbf{Test model} & \textbf{Train dataset} & \textbf{Test dataset} & \textbf{Activation type} & \textbf{F1} & \textbf{AUROC} \\
+\midrule
+\endhead
+\micon{gemma}~Gemma & \micon{llama}~Llama & BeliefBankConstraints & BeliefBankFacts & ATTN & 0.170 $\pm$ 0.033 & 0.659 $\pm$ 0.055 \\
+\micon{gemma}~Gemma & \micon{llama}~Llama & BeliefBankConstraints & BeliefBankFacts & HIDDEN & \cellcolor{tintRef}\textcolor{cReference}{\textbf{0.338 $\pm$ 0.042}} & \cellcolor{tintRef}\textcolor{cReference}{\textbf{0.867 $\pm$ 0.024}} \\
+\micon{gemma}~Gemma & \micon{llama}~Llama & BeliefBankConstraints & BeliefBankFacts & MLP & 0.098 $\pm$ 0.041 & 0.436 $\pm$ 0.051 \\
+\midrule
+\micon{gemma}~Gemma & \micon{llama}~Llama & BeliefBankConstraints & HaluEval & ATTN & \cellcolor{tintRef}\textcolor{cReference}{\textbf{0.317 $\pm$ 0.016}} & \cellcolor{tintRef}\textcolor{cReference}{\textbf{0.505 $\pm$ 0.013}} \\
+\micon{gemma}~Gemma & \micon{llama}~Llama & BeliefBankConstraints & HaluEval & HIDDEN & 0.315 $\pm$ 0.008 & 0.496 $\pm$ 0.006 \\
+\micon{gemma}~Gemma & \micon{llama}~Llama & BeliefBankConstraints & HaluEval & MLP & 0.292 $\pm$ 0.018 & 0.490 $\pm$ 0.008 \\
+\midrule
+\micon{gemma}~Gemma & \micon{llama}~Llama & BeliefBankFacts & BeliefBankConstraints & ATTN & 0.048 $\pm$ 0.030 & 0.366 $\pm$ 0.206 \\
+\micon{gemma}~Gemma & \micon{llama}~Llama & BeliefBankFacts & BeliefBankConstraints & HIDDEN & \cellcolor{tintRef}\textcolor{cReference}{\textbf{0.662 $\pm$ 0.102}} & \cellcolor{tintRef}\textcolor{cReference}{\textbf{0.956 $\pm$ 0.011}} \\
+\micon{gemma}~Gemma & \micon{llama}~Llama & BeliefBankFacts & BeliefBankConstraints & MLP & 0.017 $\pm$ 0.023 & 0.335 $\pm$ 0.211 \\
+\midrule
+\micon{gemma}~Gemma & \micon{llama}~Llama & BeliefBankFacts & HaluEval & ATTN & 0.187 $\pm$ 0.114 & 0.486 $\pm$ 0.027 \\
+\micon{gemma}~Gemma & \micon{llama}~Llama & BeliefBankFacts & HaluEval & HIDDEN & \cellcolor{tintRef}\textcolor{cReference}{\textbf{0.261 $\pm$ 0.032}} & 0.495 $\pm$ 0.016 \\
+\micon{gemma}~Gemma & \micon{llama}~Llama & BeliefBankFacts & HaluEval & MLP & 0.071 $\pm$ 0.068 & \cellcolor{tintRef}\textcolor{cReference}{\textbf{0.500 $\pm$ 0.014}} \\
+\midrule
+\micon{gemma}~Gemma & \micon{llama}~Llama & HaluEval & BeliefBankConstraints & ATTN & 0.194 $\pm$ 0.067 & 0.449 $\pm$ 0.312 \\
+\micon{gemma}~Gemma & \micon{llama}~Llama & HaluEval & BeliefBankConstraints & HIDDEN & \cellcolor{tintRef}\textcolor{cReference}{\textbf{0.211 $\pm$ 0.077}} & 0.500 $\pm$ 0.228 \\
+\micon{gemma}~Gemma & \micon{llama}~Llama & HaluEval & BeliefBankConstraints & MLP & 0.193 $\pm$ 0.133 & \cellcolor{tintRef}\textcolor{cReference}{\textbf{0.717 $\pm$ 0.188}} \\
+\midrule
+\micon{gemma}~Gemma & \micon{llama}~Llama & HaluEval & BeliefBankFacts & ATTN & 0.139 $\pm$ 0.009 & 0.556 $\pm$ 0.103 \\
+\micon{gemma}~Gemma & \micon{llama}~Llama & HaluEval & BeliefBankFacts & HIDDEN & \cellcolor{tintRef}\textcolor{cReference}{\textbf{0.149 $\pm$ 0.041}} & \cellcolor{tintRef}\textcolor{cReference}{\textbf{0.609 $\pm$ 0.116}} \\
+\micon{gemma}~Gemma & \micon{llama}~Llama & HaluEval & BeliefBankFacts & MLP & 0.081 $\pm$ 0.053 & 0.406 $\pm$ 0.084 \\
+\midrule
+\micon{gemma}~Gemma & \micon{qwen}~Qwen & BeliefBankConstraints & BeliefBankFacts & ATTN & 0.199 $\pm$ 0.062 & 0.238 $\pm$ 0.102 \\
+\micon{gemma}~Gemma & \micon{qwen}~Qwen & BeliefBankConstraints & BeliefBankFacts & HIDDEN & 0.015 $\pm$ 0.008 & 0.249 $\pm$ 0.055 \\
+\micon{gemma}~Gemma & \micon{qwen}~Qwen & BeliefBankConstraints & BeliefBankFacts & MLP & \cellcolor{tintRef}\textcolor{cReference}{\textbf{0.240 $\pm$ 0.000}} & \cellcolor{tintRef}\textcolor{cReference}{\textbf{0.466 $\pm$ 0.142}} \\
+\midrule
+\micon{gemma}~Gemma & \micon{qwen}~Qwen & BeliefBankConstraints & HaluEval & ATTN & 0.406 $\pm$ 0.021 & 0.490 $\pm$ 0.014 \\
+\micon{gemma}~Gemma & \micon{qwen}~Qwen & BeliefBankConstraints & HaluEval & HIDDEN & 0.405 $\pm$ 0.041 & \cellcolor{tintRef}\textcolor{cReference}{\textbf{0.512 $\pm$ 0.023}} \\
+\micon{gemma}~Gemma & \micon{qwen}~Qwen & BeliefBankConstraints & HaluEval & MLP & \cellcolor{tintRef}\textcolor{cReference}{\textbf{0.438 $\pm$ 0.007}} & 0.496 $\pm$ 0.018 \\
+\midrule
+\micon{gemma}~Gemma & \micon{qwen}~Qwen & BeliefBankFacts & BeliefBankConstraints & ATTN & \cellcolor{tintRef}\textcolor{cReference}{\textbf{0.561 $\pm$ 0.000}} & 0.531 $\pm$ 0.177 \\
+\micon{gemma}~Gemma & \micon{qwen}~Qwen & BeliefBankFacts & BeliefBankConstraints & HIDDEN & 0.000 $\pm$ 0.000 & \cellcolor{tintRef}\textcolor{cReference}{\textbf{0.813 $\pm$ 0.169}} \\
+\micon{gemma}~Gemma & \micon{qwen}~Qwen & BeliefBankFacts & BeliefBankConstraints & MLP & 0.010 $\pm$ 0.023 & 0.394 $\pm$ 0.087 \\
+\midrule
+\micon{gemma}~Gemma & \micon{qwen}~Qwen & BeliefBankFacts & HaluEval & ATTN & \cellcolor{tintRef}\textcolor{cReference}{\textbf{0.441 $\pm$ 0.000}} & 0.507 $\pm$ 0.017 \\
+\micon{gemma}~Gemma & \micon{qwen}~Qwen & BeliefBankFacts & HaluEval & HIDDEN & 0.006 $\pm$ 0.012 & 0.494 $\pm$ 0.013 \\
+\micon{gemma}~Gemma & \micon{qwen}~Qwen & BeliefBankFacts & HaluEval & MLP & 0.006 $\pm$ 0.012 & \cellcolor{tintRef}\textcolor{cReference}{\textbf{0.510 $\pm$ 0.019}} \\
+\midrule
+\micon{gemma}~Gemma & \micon{qwen}~Qwen & HaluEval & BeliefBankConstraints & ATTN & 0.030 $\pm$ 0.067 & 0.375 $\pm$ 0.064 \\
+\micon{gemma}~Gemma & \micon{qwen}~Qwen & HaluEval & BeliefBankConstraints & HIDDEN & 0.104 $\pm$ 0.232 & 0.398 $\pm$ 0.190 \\
+\micon{gemma}~Gemma & \micon{qwen}~Qwen & HaluEval & BeliefBankConstraints & MLP & \cellcolor{tintRef}\textcolor{cReference}{\textbf{0.561 $\pm$ 0.000}} & \cellcolor{tintRef}\textcolor{cReference}{\textbf{0.563 $\pm$ 0.112}} \\
+\midrule
+\micon{gemma}~Gemma & \micon{qwen}~Qwen & HaluEval & BeliefBankFacts & ATTN & 0.054 $\pm$ 0.107 & 0.352 $\pm$ 0.238 \\
+\micon{gemma}~Gemma & \micon{qwen}~Qwen & HaluEval & BeliefBankFacts & HIDDEN & 0.001 $\pm$ 0.003 & 0.223 $\pm$ 0.047 \\
+\micon{gemma}~Gemma & \micon{qwen}~Qwen & HaluEval & BeliefBankFacts & MLP & \cellcolor{tintRef}\textcolor{cReference}{\textbf{0.240 $\pm$ 0.000}} & \cellcolor{tintRef}\textcolor{cReference}{\textbf{0.741 $\pm$ 0.160}} \\
+\midrule
+\micon{llama}~Llama & \micon{gemma}~Gemma & BeliefBankConstraints & BeliefBankFacts & ATTN & 0.063 $\pm$ 0.001 & 0.407 $\pm$ 0.060 \\
+\micon{llama}~Llama & \micon{gemma}~Gemma & BeliefBankConstraints & BeliefBankFacts & HIDDEN & 0.000 $\pm$ 0.000 & 0.474 $\pm$ 0.093 \\
+\micon{llama}~Llama & \micon{gemma}~Gemma & BeliefBankConstraints & BeliefBankFacts & MLP & \cellcolor{tintRef}\textcolor{cReference}{\textbf{0.064 $\pm$ 0.000}} & \cellcolor{tintRef}\textcolor{cReference}{\textbf{0.559 $\pm$ 0.047}} \\
+\midrule
+\micon{llama}~Llama & \micon{gemma}~Gemma & BeliefBankConstraints & HaluEval & ATTN & 0.346 $\pm$ 0.076 & 0.489 $\pm$ 0.016 \\
+\micon{llama}~Llama & \micon{gemma}~Gemma & BeliefBankConstraints & HaluEval & HIDDEN & 0.010 $\pm$ 0.014 & 0.487 $\pm$ 0.019 \\
+\micon{llama}~Llama & \micon{gemma}~Gemma & BeliefBankConstraints & HaluEval & MLP & \cellcolor{tintRef}\textcolor{cReference}{\textbf{0.393 $\pm$ 0.008}} & \cellcolor{tintRef}\textcolor{cReference}{\textbf{0.492 $\pm$ 0.010}} \\
+\midrule
+\micon{llama}~Llama & \micon{gemma}~Gemma & BeliefBankFacts & BeliefBankConstraints & ATTN & \cellcolor{tintRef}\textcolor{cReference}{\textbf{0.627 $\pm$ 0.000}} & \cellcolor{tintRef}\textcolor{cReference}{\textbf{0.554 $\pm$ 0.047}} \\
+\micon{llama}~Llama & \micon{gemma}~Gemma & BeliefBankFacts & BeliefBankConstraints & HIDDEN & 0.212 $\pm$ 0.270 & 0.530 $\pm$ 0.076 \\
+\micon{llama}~Llama & \micon{gemma}~Gemma & BeliefBankFacts & BeliefBankConstraints & MLP & 0.390 $\pm$ 0.325 & 0.524 $\pm$ 0.042 \\
+\midrule
+\micon{llama}~Llama & \micon{gemma}~Gemma & BeliefBankFacts & HaluEval & ATTN & \cellcolor{tintRef}\textcolor{cReference}{\textbf{0.397 $\pm$ 0.000}} & 0.492 $\pm$ 0.025 \\
+\micon{llama}~Llama & \micon{gemma}~Gemma & BeliefBankFacts & HaluEval & HIDDEN & 0.385 $\pm$ 0.017 & 0.493 $\pm$ 0.018 \\
+\micon{llama}~Llama & \micon{gemma}~Gemma & BeliefBankFacts & HaluEval & MLP & \cellcolor{tintRef}\textcolor{cReference}{\textbf{0.397 $\pm$ 0.000}} & \cellcolor{tintRef}\textcolor{cReference}{\textbf{0.500 $\pm$ 0.010}} \\
+\midrule
+\micon{llama}~Llama & \micon{gemma}~Gemma & HaluEval & BeliefBankConstraints & ATTN & \cellcolor{tintRef}\textcolor{cReference}{\textbf{0.564 $\pm$ 0.125}} & 0.523 $\pm$ 0.051 \\
+\micon{llama}~Llama & \micon{gemma}~Gemma & HaluEval & BeliefBankConstraints & HIDDEN & 0.293 $\pm$ 0.227 & 0.443 $\pm$ 0.024 \\
+\micon{llama}~Llama & \micon{gemma}~Gemma & HaluEval & BeliefBankConstraints & MLP & 0.501 $\pm$ 0.280 & \cellcolor{tintRef}\textcolor{cReference}{\textbf{0.566 $\pm$ 0.038}} \\
+\midrule
+\micon{llama}~Llama & \micon{gemma}~Gemma & HaluEval & BeliefBankFacts & ATTN & \cellcolor{tintRef}\textcolor{cReference}{\textbf{0.077 $\pm$ 0.014}} & 0.584 $\pm$ 0.044 \\
+\micon{llama}~Llama & \micon{gemma}~Gemma & HaluEval & BeliefBankFacts & HIDDEN & 0.076 $\pm$ 0.027 & \cellcolor{tintRef}\textcolor{cReference}{\textbf{0.733 $\pm$ 0.086}} \\
+\micon{llama}~Llama & \micon{gemma}~Gemma & HaluEval & BeliefBankFacts & MLP & 0.051 $\pm$ 0.028 & 0.655 $\pm$ 0.077 \\
+\midrule
+\micon{llama}~Llama & \micon{qwen}~Qwen & BeliefBankConstraints & BeliefBankFacts & ATTN & 0.202 $\pm$ 0.085 & 0.219 $\pm$ 0.059 \\
+\micon{llama}~Llama & \micon{qwen}~Qwen & BeliefBankConstraints & BeliefBankFacts & HIDDEN & 0.022 $\pm$ 0.018 & 0.246 $\pm$ 0.079 \\
+\micon{llama}~Llama & \micon{qwen}~Qwen & BeliefBankConstraints & BeliefBankFacts & MLP & \cellcolor{tintRef}\textcolor{cReference}{\textbf{0.240 $\pm$ 0.000}} & \cellcolor{tintRef}\textcolor{cReference}{\textbf{0.486 $\pm$ 0.139}} \\
+\midrule
+\micon{llama}~Llama & \micon{qwen}~Qwen & BeliefBankConstraints & HaluEval & ATTN & 0.412 $\pm$ 0.012 & 0.492 $\pm$ 0.013 \\
+\micon{llama}~Llama & \micon{qwen}~Qwen & BeliefBankConstraints & HaluEval & HIDDEN & \cellcolor{tintRef}\textcolor{cReference}{\textbf{0.428 $\pm$ 0.021}} & \cellcolor{tintRef}\textcolor{cReference}{\textbf{0.508 $\pm$ 0.016}} \\
+\micon{llama}~Llama & \micon{qwen}~Qwen & BeliefBankConstraints & HaluEval & MLP & 0.395 $\pm$ 0.099 & 0.492 $\pm$ 0.011 \\
+\midrule
+\micon{llama}~Llama & \micon{qwen}~Qwen & BeliefBankFacts & BeliefBankConstraints & ATTN & \cellcolor{tintRef}\textcolor{cReference}{\textbf{0.561 $\pm$ 0.000}} & 0.567 $\pm$ 0.104 \\
+\micon{llama}~Llama & \micon{qwen}~Qwen & BeliefBankFacts & BeliefBankConstraints & HIDDEN & 0.000 $\pm$ 0.000 & \cellcolor{tintRef}\textcolor{cReference}{\textbf{0.629 $\pm$ 0.181}} \\
+\micon{llama}~Llama & \micon{qwen}~Qwen & BeliefBankFacts & BeliefBankConstraints & MLP & 0.000 $\pm$ 0.000 & 0.547 $\pm$ 0.160 \\
+\midrule
+\micon{llama}~Llama & \micon{qwen}~Qwen & BeliefBankFacts & HaluEval & ATTN & \cellcolor{tintRef}\textcolor{cReference}{\textbf{0.441 $\pm$ 0.000}} & \cellcolor{tintRef}\textcolor{cReference}{\textbf{0.509 $\pm$ 0.024}} \\
+\micon{llama}~Llama & \micon{qwen}~Qwen & BeliefBankFacts & HaluEval & HIDDEN & 0.014 $\pm$ 0.031 & 0.489 $\pm$ 0.011 \\
+\micon{llama}~Llama & \micon{qwen}~Qwen & BeliefBankFacts & HaluEval & MLP & 0.000 $\pm$ 0.000 & 0.498 $\pm$ 0.021 \\
+\midrule
+\micon{llama}~Llama & \micon{qwen}~Qwen & HaluEval & BeliefBankConstraints & ATTN & 0.107 $\pm$ 0.195 & 0.363 $\pm$ 0.051 \\
+\micon{llama}~Llama & \micon{qwen}~Qwen & HaluEval & BeliefBankConstraints & HIDDEN & 0.000 $\pm$ 0.000 & 0.356 $\pm$ 0.187 \\
+\micon{llama}~Llama & \micon{qwen}~Qwen & HaluEval & BeliefBankConstraints & MLP & \cellcolor{tintRef}\textcolor{cReference}{\textbf{0.561 $\pm$ 0.000}} & \cellcolor{tintRef}\textcolor{cReference}{\textbf{0.491 $\pm$ 0.099}} \\
+\midrule
+\micon{llama}~Llama & \micon{qwen}~Qwen & HaluEval & BeliefBankFacts & ATTN & 0.158 $\pm$ 0.147 & 0.311 $\pm$ 0.122 \\
+\micon{llama}~Llama & \micon{qwen}~Qwen & HaluEval & BeliefBankFacts & HIDDEN & 0.000 $\pm$ 0.000 & 0.227 $\pm$ 0.142 \\
+\micon{llama}~Llama & \micon{qwen}~Qwen & HaluEval & BeliefBankFacts & MLP & \cellcolor{tintRef}\textcolor{cReference}{\textbf{0.240 $\pm$ 0.000}} & \cellcolor{tintRef}\textcolor{cReference}{\textbf{0.627 $\pm$ 0.142}} \\
+\midrule
+\micon{qwen}~Qwen & \micon{gemma}~Gemma & BeliefBankConstraints & BeliefBankFacts & ATTN & \cellcolor{tintRef}\textcolor{cReference}{\textbf{0.064 $\pm$ 0.001}} & 0.457 $\pm$ 0.047 \\
+\micon{qwen}~Qwen & \micon{gemma}~Gemma & BeliefBankConstraints & BeliefBankFacts & HIDDEN & 0.000 $\pm$ 0.000 & 0.351 $\pm$ 0.079 \\
+\micon{qwen}~Qwen & \micon{gemma}~Gemma & BeliefBankConstraints & BeliefBankFacts & MLP & 0.064 $\pm$ 0.000 & \cellcolor{tintRef}\textcolor{cReference}{\textbf{0.511 $\pm$ 0.071}} \\
+\midrule
+\micon{qwen}~Qwen & \micon{gemma}~Gemma & BeliefBankConstraints & HaluEval & ATTN & 0.372 $\pm$ 0.056 & 0.488 $\pm$ 0.012 \\
+\micon{qwen}~Qwen & \micon{gemma}~Gemma & BeliefBankConstraints & HaluEval & HIDDEN & 0.002 $\pm$ 0.003 & 0.489 $\pm$ 0.015 \\
+\micon{qwen}~Qwen & \micon{gemma}~Gemma & BeliefBankConstraints & HaluEval & MLP & \cellcolor{tintRef}\textcolor{cReference}{\textbf{0.393 $\pm$ 0.010}} & \cellcolor{tintRef}\textcolor{cReference}{\textbf{0.493 $\pm$ 0.016}} \\
+\midrule
+\micon{qwen}~Qwen & \micon{gemma}~Gemma & BeliefBankFacts & BeliefBankConstraints & ATTN & \cellcolor{tintRef}\textcolor{cReference}{\textbf{0.627 $\pm$ 0.000}} & \cellcolor{tintRef}\textcolor{cReference}{\textbf{0.541 $\pm$ 0.059}} \\
+\micon{qwen}~Qwen & \micon{gemma}~Gemma & BeliefBankFacts & BeliefBankConstraints & HIDDEN & 0.134 $\pm$ 0.188 & 0.516 $\pm$ 0.047 \\
+\micon{qwen}~Qwen & \micon{gemma}~Gemma & BeliefBankFacts & BeliefBankConstraints & MLP & 0.474 $\pm$ 0.271 & 0.529 $\pm$ 0.024 \\
+\midrule
+\micon{qwen}~Qwen & \micon{gemma}~Gemma & BeliefBankFacts & HaluEval & ATTN & 0.397 $\pm$ 0.000 & 0.490 $\pm$ 0.025 \\
+\micon{qwen}~Qwen & \micon{gemma}~Gemma & BeliefBankFacts & HaluEval & HIDDEN & 0.379 $\pm$ 0.019 & \cellcolor{tintRef}\textcolor{cReference}{\textbf{0.502 $\pm$ 0.006}} \\
+\micon{qwen}~Qwen & \micon{gemma}~Gemma & BeliefBankFacts & HaluEval & MLP & \cellcolor{tintRef}\textcolor{cReference}{\textbf{0.397 $\pm$ 0.000}} & 0.500 $\pm$ 0.021 \\
+\midrule
+\micon{qwen}~Qwen & \micon{gemma}~Gemma & HaluEval & BeliefBankConstraints & ATTN & \cellcolor{tintRef}\textcolor{cReference}{\textbf{0.522 $\pm$ 0.235}} & 0.504 $\pm$ 0.063 \\
+\micon{qwen}~Qwen & \micon{gemma}~Gemma & HaluEval & BeliefBankConstraints & HIDDEN & 0.361 $\pm$ 0.192 & 0.445 $\pm$ 0.034 \\
+\micon{qwen}~Qwen & \micon{gemma}~Gemma & HaluEval & BeliefBankConstraints & MLP & 0.518 $\pm$ 0.243 & \cellcolor{tintRef}\textcolor{cReference}{\textbf{0.570 $\pm$ 0.064}} \\
+\midrule
+\micon{qwen}~Qwen & \micon{gemma}~Gemma & HaluEval & BeliefBankFacts & ATTN & \cellcolor{tintRef}\textcolor{cReference}{\textbf{0.083 $\pm$ 0.042}} & 0.637 $\pm$ 0.048 \\
+\micon{qwen}~Qwen & \micon{gemma}~Gemma & HaluEval & BeliefBankFacts & HIDDEN & 0.063 $\pm$ 0.001 & \cellcolor{tintRef}\textcolor{cReference}{\textbf{0.740 $\pm$ 0.117}} \\
+\micon{qwen}~Qwen & \micon{gemma}~Gemma & HaluEval & BeliefBankFacts & MLP & 0.064 $\pm$ 0.000 & 0.628 $\pm$ 0.063 \\
+\midrule
+\micon{qwen}~Qwen & \micon{llama}~Llama & BeliefBankConstraints & BeliefBankFacts & ATTN & 0.183 $\pm$ 0.023 & 0.614 $\pm$ 0.088 \\
+\micon{qwen}~Qwen & \micon{llama}~Llama & BeliefBankConstraints & BeliefBankFacts & HIDDEN & \cellcolor{tintRef}\textcolor{cReference}{\textbf{0.338 $\pm$ 0.032}} & \cellcolor{tintRef}\textcolor{cReference}{\textbf{0.873 $\pm$ 0.020}} \\
+\micon{qwen}~Qwen & \micon{llama}~Llama & BeliefBankConstraints & BeliefBankFacts & MLP & 0.092 $\pm$ 0.037 & 0.456 $\pm$ 0.011 \\
+\midrule
+\micon{qwen}~Qwen & \micon{llama}~Llama & BeliefBankConstraints & HaluEval & ATTN & \cellcolor{tintRef}\textcolor{cReference}{\textbf{0.324 $\pm$ 0.004}} & \cellcolor{tintRef}\textcolor{cReference}{\textbf{0.506 $\pm$ 0.020}} \\
+\micon{qwen}~Qwen & \micon{llama}~Llama & BeliefBankConstraints & HaluEval & HIDDEN & 0.311 $\pm$ 0.004 & 0.497 $\pm$ 0.004 \\
+\micon{qwen}~Qwen & \micon{llama}~Llama & BeliefBankConstraints & HaluEval & MLP & 0.310 $\pm$ 0.009 & 0.487 $\pm$ 0.007 \\
+\midrule
+\micon{qwen}~Qwen & \micon{llama}~Llama & BeliefBankFacts & BeliefBankConstraints & ATTN & 0.104 $\pm$ 0.045 & 0.453 $\pm$ 0.194 \\
+\micon{qwen}~Qwen & \micon{llama}~Llama & BeliefBankFacts & BeliefBankConstraints & HIDDEN & \cellcolor{tintRef}\textcolor{cReference}{\textbf{0.721 $\pm$ 0.045}} & \cellcolor{tintRef}\textcolor{cReference}{\textbf{0.958 $\pm$ 0.009}} \\
+\micon{qwen}~Qwen & \micon{llama}~Llama & BeliefBankFacts & BeliefBankConstraints & MLP & 0.002 $\pm$ 0.003 & 0.266 $\pm$ 0.146 \\
+\midrule
+\micon{qwen}~Qwen & \micon{llama}~Llama & BeliefBankFacts & HaluEval & ATTN & 0.217 $\pm$ 0.093 & 0.488 $\pm$ 0.027 \\
+\micon{qwen}~Qwen & \micon{llama}~Llama & BeliefBankFacts & HaluEval & HIDDEN & \cellcolor{tintRef}\textcolor{cReference}{\textbf{0.262 $\pm$ 0.050}} & \cellcolor{tintRef}\textcolor{cReference}{\textbf{0.500 $\pm$ 0.019}} \\
+\micon{qwen}~Qwen & \micon{llama}~Llama & BeliefBankFacts & HaluEval & MLP & 0.059 $\pm$ 0.066 & 0.498 $\pm$ 0.011 \\
+\midrule
+\micon{qwen}~Qwen & \micon{llama}~Llama & HaluEval & BeliefBankConstraints & ATTN & 0.179 $\pm$ 0.094 & 0.461 $\pm$ 0.318 \\
+\micon{qwen}~Qwen & \micon{llama}~Llama & HaluEval & BeliefBankConstraints & HIDDEN & \cellcolor{tintRef}\textcolor{cReference}{\textbf{0.205 $\pm$ 0.023}} & 0.446 $\pm$ 0.207 \\
+\micon{qwen}~Qwen & \micon{llama}~Llama & HaluEval & BeliefBankConstraints & MLP & 0.169 $\pm$ 0.070 & \cellcolor{tintRef}\textcolor{cReference}{\textbf{0.634 $\pm$ 0.199}} \\
+\midrule
+\micon{qwen}~Qwen & \micon{llama}~Llama & HaluEval & BeliefBankFacts & ATTN & 0.116 $\pm$ 0.056 & 0.550 $\pm$ 0.109 \\
+\micon{qwen}~Qwen & \micon{llama}~Llama & HaluEval & BeliefBankFacts & HIDDEN & \cellcolor{tintRef}\textcolor{cReference}{\textbf{0.162 $\pm$ 0.080}} & \cellcolor{tintRef}\textcolor{cReference}{\textbf{0.621 $\pm$ 0.161}} \\
+\micon{qwen}~Qwen & \micon{llama}~Llama & HaluEval & BeliefBankFacts & MLP & 0.071 $\pm$ 0.042 & 0.386 $\pm$ 0.117 \\
+\bottomrule
+\end{longtable}
+\endgroup
+\insight{Across unseen datasets, mean F1 is 0.230 and mean AUROC is 0.508; the attention rows have the highest mean F1 (0.275).}
+
+\clearpage
+\subsection{\DataMark 1 model, all datasets --- Label-balanced}
+\begingroup
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{0.96}
+\begin{longtable}{lllllcc}
+\caption{1 model, all datasets, Label-balanced. Every row is a distinct experimental condition and reports mean $\pm$ standard deviation over the five seeds.}\label{tab:appendix-3}\\
+\toprule
+\rowcolor{tintData}
+\textbf{Train model} & \textbf{Test model} & \textbf{Train dataset} & \textbf{Test dataset} & \textbf{Activation type} & \textbf{F1} & \textbf{AUROC} \\
+\midrule
+\endfirsthead
+\toprule
+\rowcolor{tintData}
+\textbf{Train model} & \textbf{Test model} & \textbf{Train dataset} & \textbf{Test dataset} & \textbf{Activation type} & \textbf{F1} & \textbf{AUROC} \\
+\midrule
+\endhead
+\micon{gemma}~Gemma & \micon{llama}~Llama & All & BeliefBankConstraints & ATTN & \cellcolor{tintData}\textcolor{cDataset}{\textbf{0.824 $\pm$ 0.026}} & \cellcolor{tintData}\textcolor{cDataset}{\textbf{0.991 $\pm$ 0.001}} \\
+\micon{gemma}~Gemma & \micon{llama}~Llama & All & BeliefBankConstraints & HIDDEN & 0.819 $\pm$ 0.025 & 0.988 $\pm$ 0.005 \\
+\micon{gemma}~Gemma & \micon{llama}~Llama & All & BeliefBankConstraints & MLP & 0.803 $\pm$ 0.041 & 0.988 $\pm$ 0.006 \\
+\midrule
+\micon{gemma}~Gemma & \micon{llama}~Llama & All & BeliefBankFacts & ATTN & 0.707 $\pm$ 0.031 & 0.973 $\pm$ 0.009 \\
+\micon{gemma}~Gemma & \micon{llama}~Llama & All & BeliefBankFacts & HIDDEN & \cellcolor{tintData}\textcolor{cDataset}{\textbf{0.714 $\pm$ 0.057}} & \cellcolor{tintData}\textcolor{cDataset}{\textbf{0.978 $\pm$ 0.009}} \\
+\micon{gemma}~Gemma & \micon{llama}~Llama & All & BeliefBankFacts & MLP & 0.579 $\pm$ 0.208 & 0.954 $\pm$ 0.039 \\
+\midrule
+\micon{gemma}~Gemma & \micon{llama}~Llama & All & HaluEval & ATTN & 0.266 $\pm$ 0.037 & 0.508 $\pm$ 0.031 \\
+\micon{gemma}~Gemma & \micon{llama}~Llama & All & HaluEval & HIDDEN & \cellcolor{tintData}\textcolor{cDataset}{\textbf{0.273 $\pm$ 0.018}} & \cellcolor{tintData}\textcolor{cDataset}{\textbf{0.512 $\pm$ 0.022}} \\
+\micon{gemma}~Gemma & \micon{llama}~Llama & All & HaluEval & MLP & 0.268 $\pm$ 0.055 & 0.503 $\pm$ 0.029 \\
+\midrule
+\micon{gemma}~Gemma & \micon{qwen}~Qwen & All & BeliefBankConstraints & ATTN & 0.969 $\pm$ 0.015 & 0.996 $\pm$ 0.002 \\
+\micon{gemma}~Gemma & \micon{qwen}~Qwen & All & BeliefBankConstraints & HIDDEN & \cellcolor{tintData}\textcolor{cDataset}{\textbf{0.975 $\pm$ 0.004}} & \cellcolor{tintData}\textcolor{cDataset}{\textbf{0.998 $\pm$ 0.001}} \\
+\micon{gemma}~Gemma & \micon{qwen}~Qwen & All & BeliefBankConstraints & MLP & 0.958 $\pm$ 0.028 & 0.995 $\pm$ 0.004 \\
+\midrule
+\micon{gemma}~Gemma & \micon{qwen}~Qwen & All & BeliefBankFacts & ATTN & 0.951 $\pm$ 0.034 & 0.995 $\pm$ 0.007 \\
+\micon{gemma}~Gemma & \micon{qwen}~Qwen & All & BeliefBankFacts & HIDDEN & \cellcolor{tintData}\textcolor{cDataset}{\textbf{0.954 $\pm$ 0.020}} & \cellcolor{tintData}\textcolor{cDataset}{\textbf{0.999 $\pm$ 0.001}} \\
+\micon{gemma}~Gemma & \micon{qwen}~Qwen & All & BeliefBankFacts & MLP & 0.950 $\pm$ 0.032 & 0.998 $\pm$ 0.003 \\
+\midrule
+\micon{gemma}~Gemma & \micon{qwen}~Qwen & All & HaluEval & ATTN & 0.176 $\pm$ 0.138 & \cellcolor{tintData}\textcolor{cDataset}{\textbf{0.517 $\pm$ 0.013}} \\
+\micon{gemma}~Gemma & \micon{qwen}~Qwen & All & HaluEval & HIDDEN & 0.129 $\pm$ 0.088 & 0.504 $\pm$ 0.015 \\
+\micon{gemma}~Gemma & \micon{qwen}~Qwen & All & HaluEval & MLP & \cellcolor{tintData}\textcolor{cDataset}{\textbf{0.209 $\pm$ 0.141}} & 0.501 $\pm$ 0.021 \\
+\midrule
+\micon{llama}~Llama & \micon{gemma}~Gemma & All & BeliefBankConstraints & ATTN & \cellcolor{tintData}\textcolor{cDataset}{\textbf{0.980 $\pm$ 0.006}} & 0.999 $\pm$ 0.001 \\
+\micon{llama}~Llama & \micon{gemma}~Gemma & All & BeliefBankConstraints & HIDDEN & 0.974 $\pm$ 0.002 & 0.998 $\pm$ 0.000 \\
+\micon{llama}~Llama & \micon{gemma}~Gemma & All & BeliefBankConstraints & MLP & 0.979 $\pm$ 0.016 & \cellcolor{tintData}\textcolor{cDataset}{\textbf{0.999 $\pm$ 0.001}} \\
+\midrule
+\micon{llama}~Llama & \micon{gemma}~Gemma & All & BeliefBankFacts & ATTN & \cellcolor{tintData}\textcolor{cDataset}{\textbf{0.779 $\pm$ 0.060}} & \cellcolor{tintData}\textcolor{cDataset}{\textbf{0.996 $\pm$ 0.002}} \\
+\micon{llama}~Llama & \micon{gemma}~Gemma & All & BeliefBankFacts & HIDDEN & 0.701 $\pm$ 0.025 & 0.991 $\pm$ 0.002 \\
+\micon{llama}~Llama & \micon{gemma}~Gemma & All & BeliefBankFacts & MLP & 0.724 $\pm$ 0.044 & 0.995 $\pm$ 0.003 \\
+\midrule
+\micon{llama}~Llama & \micon{gemma}~Gemma & All & HaluEval & ATTN & \cellcolor{tintData}\textcolor{cDataset}{\textbf{0.161 $\pm$ 0.107}} & 0.498 $\pm$ 0.017 \\
+\micon{llama}~Llama & \micon{gemma}~Gemma & All & HaluEval & HIDDEN & 0.073 $\pm$ 0.090 & \cellcolor{tintData}\textcolor{cDataset}{\textbf{0.508 $\pm$ 0.009}} \\
+\micon{llama}~Llama & \micon{gemma}~Gemma & All & HaluEval & MLP & 0.121 $\pm$ 0.058 & 0.497 $\pm$ 0.009 \\
+\midrule
+\micon{llama}~Llama & \micon{qwen}~Qwen & All & BeliefBankConstraints & ATTN & \cellcolor{tintData}\textcolor{cDataset}{\textbf{0.979 $\pm$ 0.009}} & \cellcolor{tintData}\textcolor{cDataset}{\textbf{0.999 $\pm$ 0.001}} \\
+\micon{llama}~Llama & \micon{qwen}~Qwen & All & BeliefBankConstraints & HIDDEN & 0.969 $\pm$ 0.006 & 0.998 $\pm$ 0.001 \\
+\micon{llama}~Llama & \micon{qwen}~Qwen & All & BeliefBankConstraints & MLP & 0.968 $\pm$ 0.009 & 0.998 $\pm$ 0.001 \\
+\midrule
+\micon{llama}~Llama & \micon{qwen}~Qwen & All & BeliefBankFacts & ATTN & 0.945 $\pm$ 0.020 & \cellcolor{tintData}\textcolor{cDataset}{\textbf{0.999 $\pm$ 0.001}} \\
+\micon{llama}~Llama & \micon{qwen}~Qwen & All & BeliefBankFacts & HIDDEN & \cellcolor{tintData}\textcolor{cDataset}{\textbf{0.948 $\pm$ 0.033}} & 0.998 $\pm$ 0.001 \\
+\micon{llama}~Llama & \micon{qwen}~Qwen & All & BeliefBankFacts & MLP & 0.940 $\pm$ 0.014 & 0.998 $\pm$ 0.001 \\
+\midrule
+\micon{llama}~Llama & \micon{qwen}~Qwen & All & HaluEval & ATTN & \cellcolor{tintData}\textcolor{cDataset}{\textbf{0.276 $\pm$ 0.066}} & \cellcolor{tintData}\textcolor{cDataset}{\textbf{0.513 $\pm$ 0.014}} \\
+\micon{llama}~Llama & \micon{qwen}~Qwen & All & HaluEval & HIDDEN & 0.223 $\pm$ 0.021 & 0.500 $\pm$ 0.015 \\
+\micon{llama}~Llama & \micon{qwen}~Qwen & All & HaluEval & MLP & 0.231 $\pm$ 0.067 & 0.498 $\pm$ 0.010 \\
+\midrule
+\micon{qwen}~Qwen & \micon{gemma}~Gemma & All & BeliefBankConstraints & ATTN & \cellcolor{tintData}\textcolor{cDataset}{\textbf{0.984 $\pm$ 0.004}} & \cellcolor{tintData}\textcolor{cDataset}{\textbf{0.999 $\pm$ 0.000}} \\
+\micon{qwen}~Qwen & \micon{gemma}~Gemma & All & BeliefBankConstraints & HIDDEN & 0.982 $\pm$ 0.005 & 0.998 $\pm$ 0.000 \\
+\micon{qwen}~Qwen & \micon{gemma}~Gemma & All & BeliefBankConstraints & MLP & 0.981 $\pm$ 0.010 & 0.998 $\pm$ 0.001 \\
+\midrule
+\micon{qwen}~Qwen & \micon{gemma}~Gemma & All & BeliefBankFacts & ATTN & \cellcolor{tintData}\textcolor{cDataset}{\textbf{0.775 $\pm$ 0.114}} & \cellcolor{tintData}\textcolor{cDataset}{\textbf{0.997 $\pm$ 0.001}} \\
+\micon{qwen}~Qwen & \micon{gemma}~Gemma & All & BeliefBankFacts & HIDDEN & 0.713 $\pm$ 0.091 & 0.989 $\pm$ 0.002 \\
+\micon{qwen}~Qwen & \micon{gemma}~Gemma & All & BeliefBankFacts & MLP & 0.701 $\pm$ 0.135 & 0.992 $\pm$ 0.005 \\
+\midrule
+\micon{qwen}~Qwen & \micon{gemma}~Gemma & All & HaluEval & ATTN & \cellcolor{tintData}\textcolor{cDataset}{\textbf{0.220 $\pm$ 0.081}} & 0.496 $\pm$ 0.016 \\
+\micon{qwen}~Qwen & \micon{gemma}~Gemma & All & HaluEval & HIDDEN & 0.098 $\pm$ 0.134 & \cellcolor{tintData}\textcolor{cDataset}{\textbf{0.510 $\pm$ 0.020}} \\
+\micon{qwen}~Qwen & \micon{gemma}~Gemma & All & HaluEval & MLP & 0.181 $\pm$ 0.128 & 0.503 $\pm$ 0.009 \\
+\midrule
+\micon{qwen}~Qwen & \micon{llama}~Llama & All & BeliefBankConstraints & ATTN & \cellcolor{tintData}\textcolor{cDataset}{\textbf{0.849 $\pm$ 0.019}} & \cellcolor{tintData}\textcolor{cDataset}{\textbf{0.994 $\pm$ 0.001}} \\
+\micon{qwen}~Qwen & \micon{llama}~Llama & All & BeliefBankConstraints & HIDDEN & 0.831 $\pm$ 0.024 & 0.992 $\pm$ 0.001 \\
+\micon{qwen}~Qwen & \micon{llama}~Llama & All & BeliefBankConstraints & MLP & 0.821 $\pm$ 0.026 & 0.990 $\pm$ 0.003 \\
+\midrule
+\micon{qwen}~Qwen & \micon{llama}~Llama & All & BeliefBankFacts & ATTN & \cellcolor{tintData}\textcolor{cDataset}{\textbf{0.755 $\pm$ 0.024}} & 0.981 $\pm$ 0.006 \\
+\micon{qwen}~Qwen & \micon{llama}~Llama & All & BeliefBankFacts & HIDDEN & 0.722 $\pm$ 0.040 & \cellcolor{tintData}\textcolor{cDataset}{\textbf{0.981 $\pm$ 0.005}} \\
+\micon{qwen}~Qwen & \micon{llama}~Llama & All & BeliefBankFacts & MLP & 0.699 $\pm$ 0.026 & 0.975 $\pm$ 0.007 \\
+\midrule
+\micon{qwen}~Qwen & \micon{llama}~Llama & All & HaluEval & ATTN & 0.244 $\pm$ 0.012 & 0.480 $\pm$ 0.010 \\
+\micon{qwen}~Qwen & \micon{llama}~Llama & All & HaluEval & HIDDEN & \cellcolor{tintData}\textcolor{cDataset}{\textbf{0.265 $\pm$ 0.017}} & \cellcolor{tintData}\textcolor{cDataset}{\textbf{0.502 $\pm$ 0.016}} \\
+\micon{qwen}~Qwen & \micon{llama}~Llama & All & HaluEval & MLP & 0.265 $\pm$ 0.023 & 0.496 $\pm$ 0.013 \\
+\bottomrule
+\end{longtable}
+\endgroup
+\insight{BBC reaches 0.925 mean F1, while HE reaches 0.205; training one model on all datasets does not close this gap.}
+
+\clearpage
+\subsection{\ModelMark All models, 1 dataset --- Label-balanced}
+\begingroup
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{0.96}
+\begin{longtable}{lllllcc}
+\caption{All models, 1 dataset, Label-balanced. Every row is a distinct experimental condition and reports mean $\pm$ standard deviation over the five seeds.}\label{tab:appendix-4}\\
+\toprule
+\rowcolor{tintModel}
+\textbf{Train model} & \textbf{Test model} & \textbf{Train dataset} & \textbf{Test dataset} & \textbf{Activation type} & \textbf{F1} & \textbf{AUROC} \\
+\midrule
+\endfirsthead
+\toprule
+\rowcolor{tintModel}
+\textbf{Train model} & \textbf{Test model} & \textbf{Train dataset} & \textbf{Test dataset} & \textbf{Activation type} & \textbf{F1} & \textbf{AUROC} \\
+\midrule
+\endhead
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{gemma}~Gemma & BeliefBankConstraints & BeliefBankConstraints & ATTN & \cellcolor{tintModel}\textcolor{cModel}{\textbf{0.994 $\pm$ 0.002}} & \cellcolor{tintModel}\textcolor{cModel}{\textbf{1.000 $\pm$ 0.000}} \\
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{gemma}~Gemma & BeliefBankConstraints & BeliefBankConstraints & HIDDEN & 0.991 $\pm$ 0.005 & 0.999 $\pm$ 0.001 \\
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{gemma}~Gemma & BeliefBankConstraints & BeliefBankConstraints & MLP & 0.993 $\pm$ 0.004 & 0.999 $\pm$ 0.001 \\
+\midrule
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{gemma}~Gemma & BeliefBankConstraints & BeliefBankFacts & ATTN & 0.061 $\pm$ 0.004 & \cellcolor{tintModel}\textcolor{cModel}{\textbf{0.491 $\pm$ 0.078}} \\
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{gemma}~Gemma & BeliefBankConstraints & BeliefBankFacts & HIDDEN & 0.002 $\pm$ 0.006 & 0.326 $\pm$ 0.145 \\
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{gemma}~Gemma & BeliefBankConstraints & BeliefBankFacts & MLP & \cellcolor{tintModel}\textcolor{cModel}{\textbf{0.064 $\pm$ 0.002}} & 0.420 $\pm$ 0.094 \\
+\midrule
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{gemma}~Gemma & BeliefBankConstraints & HaluEval & ATTN & 0.394 $\pm$ 0.012 & \cellcolor{tintModel}\textcolor{cModel}{\textbf{0.504 $\pm$ 0.021}} \\
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{gemma}~Gemma & BeliefBankConstraints & HaluEval & HIDDEN & 0.082 $\pm$ 0.130 & 0.496 $\pm$ 0.025 \\
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{gemma}~Gemma & BeliefBankConstraints & HaluEval & MLP & \cellcolor{tintModel}\textcolor{cModel}{\textbf{0.402 $\pm$ 0.005}} & 0.496 $\pm$ 0.010 \\
+\midrule
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{gemma}~Gemma & BeliefBankFacts & BeliefBankConstraints & ATTN & \cellcolor{tintModel}\textcolor{cModel}{\textbf{0.630 $\pm$ 0.007}} & 0.463 $\pm$ 0.023 \\
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{gemma}~Gemma & BeliefBankFacts & BeliefBankConstraints & HIDDEN & 0.377 $\pm$ 0.240 & \cellcolor{tintModel}\textcolor{cModel}{\textbf{0.502 $\pm$ 0.038}} \\
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{gemma}~Gemma & BeliefBankFacts & BeliefBankConstraints & MLP & 0.260 $\pm$ 0.336 & 0.483 $\pm$ 0.027 \\
+\midrule
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{gemma}~Gemma & BeliefBankFacts & BeliefBankFacts & ATTN & 0.911 $\pm$ 0.034 & 0.997 $\pm$ 0.002 \\
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{gemma}~Gemma & BeliefBankFacts & BeliefBankFacts & HIDDEN & 0.894 $\pm$ 0.055 & \cellcolor{tintModel}\textcolor{cModel}{\textbf{0.998 $\pm$ 0.001}} \\
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{gemma}~Gemma & BeliefBankFacts & BeliefBankFacts & MLP & \cellcolor{tintModel}\textcolor{cModel}{\textbf{0.921 $\pm$ 0.010}} & 0.997 $\pm$ 0.002 \\
+\midrule
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{gemma}~Gemma & BeliefBankFacts & HaluEval & ATTN & \cellcolor{tintModel}\textcolor{cModel}{\textbf{0.403 $\pm$ 0.004}} & \cellcolor{tintModel}\textcolor{cModel}{\textbf{0.499 $\pm$ 0.008}} \\
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{gemma}~Gemma & BeliefBankFacts & HaluEval & HIDDEN & 0.395 $\pm$ 0.016 & 0.496 $\pm$ 0.012 \\
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{gemma}~Gemma & BeliefBankFacts & HaluEval & MLP & 0.402 $\pm$ 0.006 & 0.497 $\pm$ 0.018 \\
+\midrule
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{gemma}~Gemma & HaluEval & BeliefBankConstraints & ATTN & 0.630 $\pm$ 0.007 & \cellcolor{tintModel}\textcolor{cModel}{\textbf{0.515 $\pm$ 0.073}} \\
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{gemma}~Gemma & HaluEval & BeliefBankConstraints & HIDDEN & 0.629 $\pm$ 0.008 & 0.446 $\pm$ 0.076 \\
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{gemma}~Gemma & HaluEval & BeliefBankConstraints & MLP & \cellcolor{tintModel}\textcolor{cModel}{\textbf{0.630 $\pm$ 0.007}} & 0.513 $\pm$ 0.054 \\
+\midrule
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{gemma}~Gemma & HaluEval & BeliefBankFacts & ATTN & 0.063 $\pm$ 0.003 & 0.504 $\pm$ 0.140 \\
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{gemma}~Gemma & HaluEval & BeliefBankFacts & HIDDEN & \cellcolor{tintModel}\textcolor{cModel}{\textbf{0.064 $\pm$ 0.002}} & \cellcolor{tintModel}\textcolor{cModel}{\textbf{0.665 $\pm$ 0.140}} \\
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{gemma}~Gemma & HaluEval & BeliefBankFacts & MLP & 0.051 $\pm$ 0.029 & 0.372 $\pm$ 0.178 \\
+\midrule
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{gemma}~Gemma & HaluEval & HaluEval & ATTN & 0.401 $\pm$ 0.007 & 0.492 $\pm$ 0.022 \\
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{gemma}~Gemma & HaluEval & HaluEval & HIDDEN & \cellcolor{tintModel}\textcolor{cModel}{\textbf{0.403 $\pm$ 0.004}} & 0.495 $\pm$ 0.011 \\
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{gemma}~Gemma & HaluEval & HaluEval & MLP & 0.402 $\pm$ 0.005 & \cellcolor{tintModel}\textcolor{cModel}{\textbf{0.501 $\pm$ 0.007}} \\
+\midrule
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{llama}~Llama & BeliefBankConstraints & BeliefBankConstraints & ATTN & \cellcolor{tintModel}\textcolor{cModel}{\textbf{0.914 $\pm$ 0.024}} & 0.994 $\pm$ 0.003 \\
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{llama}~Llama & BeliefBankConstraints & BeliefBankConstraints & HIDDEN & 0.894 $\pm$ 0.021 & \cellcolor{tintModel}\textcolor{cModel}{\textbf{0.995 $\pm$ 0.002}} \\
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{llama}~Llama & BeliefBankConstraints & BeliefBankConstraints & MLP & 0.889 $\pm$ 0.022 & 0.995 $\pm$ 0.002 \\
+\midrule
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{llama}~Llama & BeliefBankConstraints & BeliefBankFacts & ATTN & 0.163 $\pm$ 0.055 & 0.630 $\pm$ 0.036 \\
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{llama}~Llama & BeliefBankConstraints & BeliefBankFacts & HIDDEN & \cellcolor{tintModel}\textcolor{cModel}{\textbf{0.427 $\pm$ 0.078}} & \cellcolor{tintModel}\textcolor{cModel}{\textbf{0.855 $\pm$ 0.074}} \\
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{llama}~Llama & BeliefBankConstraints & BeliefBankFacts & MLP & 0.096 $\pm$ 0.058 & 0.466 $\pm$ 0.042 \\
+\midrule
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{llama}~Llama & BeliefBankConstraints & HaluEval & ATTN & \cellcolor{tintModel}\textcolor{cModel}{\textbf{0.318 $\pm$ 0.010}} & 0.500 $\pm$ 0.016 \\
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{llama}~Llama & BeliefBankConstraints & HaluEval & HIDDEN & 0.299 $\pm$ 0.004 & \cellcolor{tintModel}\textcolor{cModel}{\textbf{0.505 $\pm$ 0.020}} \\
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{llama}~Llama & BeliefBankConstraints & HaluEval & MLP & 0.268 $\pm$ 0.031 & 0.499 $\pm$ 0.011 \\
+\midrule
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{llama}~Llama & BeliefBankFacts & BeliefBankConstraints & ATTN & 0.121 $\pm$ 0.050 & 0.510 $\pm$ 0.158 \\
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{llama}~Llama & BeliefBankFacts & BeliefBankConstraints & HIDDEN & \cellcolor{tintModel}\textcolor{cModel}{\textbf{0.667 $\pm$ 0.101}} & \cellcolor{tintModel}\textcolor{cModel}{\textbf{0.882 $\pm$ 0.077}} \\
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{llama}~Llama & BeliefBankFacts & BeliefBankConstraints & MLP & 0.011 $\pm$ 0.016 & 0.404 $\pm$ 0.163 \\
+\midrule
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{llama}~Llama & BeliefBankFacts & BeliefBankFacts & ATTN & \cellcolor{tintModel}\textcolor{cModel}{\textbf{0.825 $\pm$ 0.023}} & \cellcolor{tintModel}\textcolor{cModel}{\textbf{0.986 $\pm$ 0.003}} \\
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{llama}~Llama & BeliefBankFacts & BeliefBankFacts & HIDDEN & 0.800 $\pm$ 0.054 & 0.982 $\pm$ 0.004 \\
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{llama}~Llama & BeliefBankFacts & BeliefBankFacts & MLP & 0.821 $\pm$ 0.026 & 0.986 $\pm$ 0.006 \\
+\midrule
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{llama}~Llama & BeliefBankFacts & HaluEval & ATTN & 0.223 $\pm$ 0.065 & 0.489 $\pm$ 0.027 \\
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{llama}~Llama & BeliefBankFacts & HaluEval & HIDDEN & \cellcolor{tintModel}\textcolor{cModel}{\textbf{0.238 $\pm$ 0.045}} & 0.493 $\pm$ 0.028 \\
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{llama}~Llama & BeliefBankFacts & HaluEval & MLP & 0.047 $\pm$ 0.026 & \cellcolor{tintModel}\textcolor{cModel}{\textbf{0.499 $\pm$ 0.014}} \\
+\midrule
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{llama}~Llama & HaluEval & BeliefBankConstraints & ATTN & 0.185 $\pm$ 0.082 & 0.515 $\pm$ 0.289 \\
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{llama}~Llama & HaluEval & BeliefBankConstraints & HIDDEN & \cellcolor{tintModel}\textcolor{cModel}{\textbf{0.222 $\pm$ 0.004}} & 0.495 $\pm$ 0.250 \\
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{llama}~Llama & HaluEval & BeliefBankConstraints & MLP & 0.208 $\pm$ 0.031 & \cellcolor{tintModel}\textcolor{cModel}{\textbf{0.570 $\pm$ 0.328}} \\
+\midrule
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{llama}~Llama & HaluEval & BeliefBankFacts & ATTN & \cellcolor{tintModel}\textcolor{cModel}{\textbf{0.139 $\pm$ 0.010}} & \cellcolor{tintModel}\textcolor{cModel}{\textbf{0.498 $\pm$ 0.183}} \\
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{llama}~Llama & HaluEval & BeliefBankFacts & HIDDEN & 0.138 $\pm$ 0.007 & 0.473 $\pm$ 0.118 \\
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{llama}~Llama & HaluEval & BeliefBankFacts & MLP & 0.118 $\pm$ 0.039 & 0.473 $\pm$ 0.104 \\
+\midrule
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{llama}~Llama & HaluEval & HaluEval & ATTN & 0.313 $\pm$ 0.023 & \cellcolor{tintModel}\textcolor{cModel}{\textbf{0.509 $\pm$ 0.019}} \\
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{llama}~Llama & HaluEval & HaluEval & HIDDEN & \cellcolor{tintModel}\textcolor{cModel}{\textbf{0.319 $\pm$ 0.009}} & 0.502 $\pm$ 0.015 \\
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{llama}~Llama & HaluEval & HaluEval & MLP & 0.314 $\pm$ 0.020 & 0.500 $\pm$ 0.016 \\
+\midrule
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{qwen}~Qwen & BeliefBankConstraints & BeliefBankConstraints & ATTN & \cellcolor{tintModel}\textcolor{cModel}{\textbf{0.994 $\pm$ 0.001}} & 0.999 $\pm$ 0.001 \\
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{qwen}~Qwen & BeliefBankConstraints & BeliefBankConstraints & HIDDEN & 0.993 $\pm$ 0.003 & 0.999 $\pm$ 0.000 \\
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{qwen}~Qwen & BeliefBankConstraints & BeliefBankConstraints & MLP & 0.993 $\pm$ 0.002 & \cellcolor{tintModel}\textcolor{cModel}{\textbf{0.999 $\pm$ 0.000}} \\
+\midrule
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{qwen}~Qwen & BeliefBankConstraints & BeliefBankFacts & ATTN & \cellcolor{tintModel}\textcolor{cModel}{\textbf{0.234 $\pm$ 0.008}} & 0.338 $\pm$ 0.147 \\
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{qwen}~Qwen & BeliefBankConstraints & BeliefBankFacts & HIDDEN & 0.006 $\pm$ 0.010 & 0.426 $\pm$ 0.116 \\
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{qwen}~Qwen & BeliefBankConstraints & BeliefBankFacts & MLP & \cellcolor{tintModel}\textcolor{cModel}{\textbf{0.234 $\pm$ 0.008}} & \cellcolor{tintModel}\textcolor{cModel}{\textbf{0.527 $\pm$ 0.101}} \\
+\midrule
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{qwen}~Qwen & BeliefBankConstraints & HaluEval & ATTN & \cellcolor{tintModel}\textcolor{cModel}{\textbf{0.439 $\pm$ 0.016}} & 0.489 $\pm$ 0.018 \\
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{qwen}~Qwen & BeliefBankConstraints & HaluEval & HIDDEN & 0.308 $\pm$ 0.199 & 0.491 $\pm$ 0.022 \\
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{qwen}~Qwen & BeliefBankConstraints & HaluEval & MLP & 0.358 $\pm$ 0.112 & \cellcolor{tintModel}\textcolor{cModel}{\textbf{0.492 $\pm$ 0.011}} \\
+\midrule
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{qwen}~Qwen & BeliefBankFacts & BeliefBankConstraints & ATTN & \cellcolor{tintModel}\textcolor{cModel}{\textbf{0.561 $\pm$ 0.011}} & 0.425 $\pm$ 0.125 \\
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{qwen}~Qwen & BeliefBankFacts & BeliefBankConstraints & HIDDEN & 0.124 $\pm$ 0.277 & 0.342 $\pm$ 0.341 \\
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{qwen}~Qwen & BeliefBankFacts & BeliefBankConstraints & MLP & 0.000 $\pm$ 0.000 & \cellcolor{tintModel}\textcolor{cModel}{\textbf{0.695 $\pm$ 0.098}} \\
+\midrule
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{qwen}~Qwen & BeliefBankFacts & BeliefBankFacts & ATTN & \cellcolor{tintModel}\textcolor{cModel}{\textbf{0.987 $\pm$ 0.004}} & \cellcolor{tintModel}\textcolor{cModel}{\textbf{0.999 $\pm$ 0.000}} \\
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{qwen}~Qwen & BeliefBankFacts & BeliefBankFacts & HIDDEN & 0.985 $\pm$ 0.006 & 0.999 $\pm$ 0.000 \\
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{qwen}~Qwen & BeliefBankFacts & BeliefBankFacts & MLP & 0.986 $\pm$ 0.004 & 0.999 $\pm$ 0.000 \\
+\midrule
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{qwen}~Qwen & BeliefBankFacts & HaluEval & ATTN & \cellcolor{tintModel}\textcolor{cModel}{\textbf{0.442 $\pm$ 0.015}} & 0.495 $\pm$ 0.007 \\
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{qwen}~Qwen & BeliefBankFacts & HaluEval & HIDDEN & 0.095 $\pm$ 0.181 & 0.491 $\pm$ 0.019 \\
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{qwen}~Qwen & BeliefBankFacts & HaluEval & MLP & 0.000 $\pm$ 0.000 & \cellcolor{tintModel}\textcolor{cModel}{\textbf{0.497 $\pm$ 0.019}} \\
+\midrule
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{qwen}~Qwen & HaluEval & BeliefBankConstraints & ATTN & 0.560 $\pm$ 0.011 & \cellcolor{tintModel}\textcolor{cModel}{\textbf{0.446 $\pm$ 0.201}} \\
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{qwen}~Qwen & HaluEval & BeliefBankConstraints & HIDDEN & \cellcolor{tintModel}\textcolor{cModel}{\textbf{0.560 $\pm$ 0.011}} & 0.444 $\pm$ 0.117 \\
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{qwen}~Qwen & HaluEval & BeliefBankConstraints & MLP & 0.448 $\pm$ 0.251 & 0.305 $\pm$ 0.095 \\
+\midrule
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{qwen}~Qwen & HaluEval & BeliefBankFacts & ATTN & \cellcolor{tintModel}\textcolor{cModel}{\textbf{0.234 $\pm$ 0.008}} & \cellcolor{tintModel}\textcolor{cModel}{\textbf{0.612 $\pm$ 0.177}} \\
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{qwen}~Qwen & HaluEval & BeliefBankFacts & HIDDEN & 0.199 $\pm$ 0.080 & 0.571 $\pm$ 0.078 \\
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{qwen}~Qwen & HaluEval & BeliefBankFacts & MLP & 0.188 $\pm$ 0.105 & 0.436 $\pm$ 0.188 \\
+\midrule
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{qwen}~Qwen & HaluEval & HaluEval & ATTN & \cellcolor{tintModel}\textcolor{cModel}{\textbf{0.443 $\pm$ 0.010}} & 0.501 $\pm$ 0.019 \\
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{qwen}~Qwen & HaluEval & HaluEval & HIDDEN & 0.435 $\pm$ 0.025 & \cellcolor{tintModel}\textcolor{cModel}{\textbf{0.505 $\pm$ 0.019}} \\
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{qwen}~Qwen & HaluEval & HaluEval & MLP & 0.434 $\pm$ 0.029 & 0.502 $\pm$ 0.008 \\
+\bottomrule
+\end{longtable}
+\endgroup
+\insight{Mean F1 falls from 0.750 on the training dataset to 0.267 on unseen datasets.}
+
+\clearpage
+\subsection{\UniversalMark All models, all datasets --- Label-balanced}
+\begingroup
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{0.96}
+\begin{longtable}{lllllcc}
+\caption{All models, all datasets, Label-balanced. Every row is a distinct experimental condition and reports mean $\pm$ standard deviation over the five seeds.}\label{tab:appendix-5}\\
+\toprule
+\rowcolor{tintUniversal}
+\textbf{Train model} & \textbf{Test model} & \textbf{Train dataset} & \textbf{Test dataset} & \textbf{Activation type} & \textbf{F1} & \textbf{AUROC} \\
+\midrule
+\endfirsthead
+\toprule
+\rowcolor{tintUniversal}
+\textbf{Train model} & \textbf{Test model} & \textbf{Train dataset} & \textbf{Test dataset} & \textbf{Activation type} & \textbf{F1} & \textbf{AUROC} \\
+\midrule
+\endhead
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{gemma}~Gemma & All & BeliefBankConstraints & ATTN & 0.985 $\pm$ 0.005 & 0.999 $\pm$ 0.000 \\
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{gemma}~Gemma & All & BeliefBankConstraints & HIDDEN & 0.988 $\pm$ 0.004 & 0.999 $\pm$ 0.000 \\
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{gemma}~Gemma & All & BeliefBankConstraints & MLP & \cellcolor{tintUniversal}\textcolor{cUniversal}{\textbf{0.989 $\pm$ 0.004}} & \cellcolor{tintUniversal}\textcolor{cUniversal}{\textbf{1.000 $\pm$ 0.000}} \\
+\midrule
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{gemma}~Gemma & All & BeliefBankFacts & ATTN & 0.799 $\pm$ 0.030 & 0.996 $\pm$ 0.001 \\
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{gemma}~Gemma & All & BeliefBankFacts & HIDDEN & 0.779 $\pm$ 0.067 & 0.994 $\pm$ 0.004 \\
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{gemma}~Gemma & All & BeliefBankFacts & MLP & \cellcolor{tintUniversal}\textcolor{cUniversal}{\textbf{0.819 $\pm$ 0.032}} & \cellcolor{tintUniversal}\textcolor{cUniversal}{\textbf{0.996 $\pm$ 0.002}} \\
+\midrule
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{gemma}~Gemma & All & HaluEval & ATTN & 0.041 $\pm$ 0.043 & 0.497 $\pm$ 0.019 \\
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{gemma}~Gemma & All & HaluEval & HIDDEN & 0.070 $\pm$ 0.095 & \cellcolor{tintUniversal}\textcolor{cUniversal}{\textbf{0.505 $\pm$ 0.017}} \\
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{gemma}~Gemma & All & HaluEval & MLP & \cellcolor{tintUniversal}\textcolor{cUniversal}{\textbf{0.097 $\pm$ 0.057}} & 0.497 $\pm$ 0.021 \\
+\midrule
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{llama}~Llama & All & BeliefBankConstraints & ATTN & 0.792 $\pm$ 0.039 & 0.988 $\pm$ 0.004 \\
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{llama}~Llama & All & BeliefBankConstraints & HIDDEN & \cellcolor{tintUniversal}\textcolor{cUniversal}{\textbf{0.827 $\pm$ 0.037}} & \cellcolor{tintUniversal}\textcolor{cUniversal}{\textbf{0.990 $\pm$ 0.003}} \\
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{llama}~Llama & All & BeliefBankConstraints & MLP & 0.799 $\pm$ 0.017 & 0.987 $\pm$ 0.002 \\
+\midrule
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{llama}~Llama & All & BeliefBankFacts & ATTN & 0.706 $\pm$ 0.064 & 0.975 $\pm$ 0.005 \\
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{llama}~Llama & All & BeliefBankFacts & HIDDEN & \cellcolor{tintUniversal}\textcolor{cUniversal}{\textbf{0.766 $\pm$ 0.050}} & \cellcolor{tintUniversal}\textcolor{cUniversal}{\textbf{0.983 $\pm$ 0.005}} \\
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{llama}~Llama & All & BeliefBankFacts & MLP & 0.730 $\pm$ 0.052 & 0.980 $\pm$ 0.002 \\
+\midrule
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{llama}~Llama & All & HaluEval & ATTN & 0.217 $\pm$ 0.041 & 0.496 $\pm$ 0.018 \\
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{llama}~Llama & All & HaluEval & HIDDEN & \cellcolor{tintUniversal}\textcolor{cUniversal}{\textbf{0.266 $\pm$ 0.014}} & \cellcolor{tintUniversal}\textcolor{cUniversal}{\textbf{0.509 $\pm$ 0.016}} \\
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{llama}~Llama & All & HaluEval & MLP & 0.239 $\pm$ 0.029 & 0.492 $\pm$ 0.009 \\
+\midrule
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{qwen}~Qwen & All & BeliefBankConstraints & ATTN & \cellcolor{tintUniversal}\textcolor{cUniversal}{\textbf{0.980 $\pm$ 0.005}} & 0.999 $\pm$ 0.001 \\
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{qwen}~Qwen & All & BeliefBankConstraints & HIDDEN & 0.979 $\pm$ 0.012 & \cellcolor{tintUniversal}\textcolor{cUniversal}{\textbf{0.999 $\pm$ 0.001}} \\
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{qwen}~Qwen & All & BeliefBankConstraints & MLP & 0.974 $\pm$ 0.008 & 0.999 $\pm$ 0.000 \\
+\midrule
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{qwen}~Qwen & All & BeliefBankFacts & ATTN & 0.955 $\pm$ 0.017 & 0.999 $\pm$ 0.001 \\
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{qwen}~Qwen & All & BeliefBankFacts & HIDDEN & \cellcolor{tintUniversal}\textcolor{cUniversal}{\textbf{0.971 $\pm$ 0.003}} & \cellcolor{tintUniversal}\textcolor{cUniversal}{\textbf{1.000 $\pm$ 0.000}} \\
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{qwen}~Qwen & All & BeliefBankFacts & MLP & 0.967 $\pm$ 0.011 & 0.999 $\pm$ 0.000 \\
+\midrule
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{qwen}~Qwen & All & HaluEval & ATTN & 0.172 $\pm$ 0.147 & \cellcolor{tintUniversal}\textcolor{cUniversal}{\textbf{0.513 $\pm$ 0.021}} \\
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{qwen}~Qwen & All & HaluEval & HIDDEN & \cellcolor{tintUniversal}\textcolor{cUniversal}{\textbf{0.325 $\pm$ 0.040}} & 0.501 $\pm$ 0.010 \\
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{qwen}~Qwen & All & HaluEval & MLP & 0.323 $\pm$ 0.057 & 0.501 $\pm$ 0.013 \\
+\bottomrule
+\end{longtable}
+\endgroup
+\insight{BBC and BBF reach 0.924 and 0.832 mean F1; HE remains at 0.194.}
+
+\clearpage
+\subsection{\DataMark 1 model, all datasets --- Label + dataset-balanced}
+\begingroup
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{0.96}
+\begin{longtable}{lllllcc}
+\caption{1 model, all datasets, Label + dataset-balanced. Every row is a distinct experimental condition and reports mean $\pm$ standard deviation over the five seeds.}\label{tab:appendix-6}\\
+\toprule
+\rowcolor{tintData}
+\textbf{Train model} & \textbf{Test model} & \textbf{Train dataset} & \textbf{Test dataset} & \textbf{Activation type} & \textbf{F1} & \textbf{AUROC} \\
+\midrule
+\endfirsthead
+\toprule
+\rowcolor{tintData}
+\textbf{Train model} & \textbf{Test model} & \textbf{Train dataset} & \textbf{Test dataset} & \textbf{Activation type} & \textbf{F1} & \textbf{AUROC} \\
+\midrule
+\endhead
+\micon{gemma}~Gemma & \micon{llama}~Llama & All & BeliefBankConstraints & ATTN & 0.792 $\pm$ 0.050 & \cellcolor{tintData}\textcolor{cDataset}{\textbf{0.986 $\pm$ 0.003}} \\
+\micon{gemma}~Gemma & \micon{llama}~Llama & All & BeliefBankConstraints & HIDDEN & \cellcolor{tintData}\textcolor{cDataset}{\textbf{0.820 $\pm$ 0.022}} & 0.986 $\pm$ 0.002 \\
+\micon{gemma}~Gemma & \micon{llama}~Llama & All & BeliefBankConstraints & MLP & 0.785 $\pm$ 0.043 & 0.984 $\pm$ 0.002 \\
+\midrule
+\micon{gemma}~Gemma & \micon{llama}~Llama & All & BeliefBankFacts & ATTN & 0.716 $\pm$ 0.047 & \cellcolor{tintData}\textcolor{cDataset}{\textbf{0.978 $\pm$ 0.009}} \\
+\micon{gemma}~Gemma & \micon{llama}~Llama & All & BeliefBankFacts & HIDDEN & \cellcolor{tintData}\textcolor{cDataset}{\textbf{0.729 $\pm$ 0.018}} & 0.976 $\pm$ 0.007 \\
+\micon{gemma}~Gemma & \micon{llama}~Llama & All & BeliefBankFacts & MLP & 0.720 $\pm$ 0.032 & 0.974 $\pm$ 0.004 \\
+\midrule
+\micon{gemma}~Gemma & \micon{llama}~Llama & All & HaluEval & ATTN & 0.262 $\pm$ 0.030 & 0.501 $\pm$ 0.029 \\
+\micon{gemma}~Gemma & \micon{llama}~Llama & All & HaluEval & HIDDEN & \cellcolor{tintData}\textcolor{cDataset}{\textbf{0.285 $\pm$ 0.014}} & \cellcolor{tintData}\textcolor{cDataset}{\textbf{0.513 $\pm$ 0.010}} \\
+\micon{gemma}~Gemma & \micon{llama}~Llama & All & HaluEval & MLP & 0.261 $\pm$ 0.033 & 0.509 $\pm$ 0.026 \\
+\midrule
+\micon{gemma}~Gemma & \micon{qwen}~Qwen & All & BeliefBankConstraints & ATTN & 0.912 $\pm$ 0.050 & \cellcolor{tintData}\textcolor{cDataset}{\textbf{0.986 $\pm$ 0.011}} \\
+\micon{gemma}~Gemma & \micon{qwen}~Qwen & All & BeliefBankConstraints & HIDDEN & \cellcolor{tintData}\textcolor{cDataset}{\textbf{0.917 $\pm$ 0.029}} & 0.985 $\pm$ 0.010 \\
+\micon{gemma}~Gemma & \micon{qwen}~Qwen & All & BeliefBankConstraints & MLP & 0.914 $\pm$ 0.037 & 0.982 $\pm$ 0.010 \\
+\midrule
+\micon{gemma}~Gemma & \micon{qwen}~Qwen & All & BeliefBankFacts & ATTN & 0.948 $\pm$ 0.032 & 0.996 $\pm$ 0.007 \\
+\micon{gemma}~Gemma & \micon{qwen}~Qwen & All & BeliefBankFacts & HIDDEN & \cellcolor{tintData}\textcolor{cDataset}{\textbf{0.953 $\pm$ 0.013}} & \cellcolor{tintData}\textcolor{cDataset}{\textbf{0.999 $\pm$ 0.000}} \\
+\micon{gemma}~Gemma & \micon{qwen}~Qwen & All & BeliefBankFacts & MLP & 0.928 $\pm$ 0.021 & 0.990 $\pm$ 0.009 \\
+\midrule
+\micon{gemma}~Gemma & \micon{qwen}~Qwen & All & HaluEval & ATTN & 0.171 $\pm$ 0.167 & 0.496 $\pm$ 0.014 \\
+\micon{gemma}~Gemma & \micon{qwen}~Qwen & All & HaluEval & HIDDEN & \cellcolor{tintData}\textcolor{cDataset}{\textbf{0.238 $\pm$ 0.129}} & \cellcolor{tintData}\textcolor{cDataset}{\textbf{0.511 $\pm$ 0.020}} \\
+\micon{gemma}~Gemma & \micon{qwen}~Qwen & All & HaluEval & MLP & 0.220 $\pm$ 0.088 & 0.499 $\pm$ 0.010 \\
+\midrule
+\micon{llama}~Llama & \micon{gemma}~Gemma & All & BeliefBankConstraints & ATTN & 0.930 $\pm$ 0.015 & 0.981 $\pm$ 0.007 \\
+\micon{llama}~Llama & \micon{gemma}~Gemma & All & BeliefBankConstraints & HIDDEN & 0.920 $\pm$ 0.013 & 0.979 $\pm$ 0.005 \\
+\micon{llama}~Llama & \micon{gemma}~Gemma & All & BeliefBankConstraints & MLP & \cellcolor{tintData}\textcolor{cDataset}{\textbf{0.943 $\pm$ 0.011}} & \cellcolor{tintData}\textcolor{cDataset}{\textbf{0.986 $\pm$ 0.005}} \\
+\midrule
+\micon{llama}~Llama & \micon{gemma}~Gemma & All & BeliefBankFacts & ATTN & 0.732 $\pm$ 0.051 & \cellcolor{tintData}\textcolor{cDataset}{\textbf{0.996 $\pm$ 0.003}} \\
+\micon{llama}~Llama & \micon{gemma}~Gemma & All & BeliefBankFacts & HIDDEN & \cellcolor{tintData}\textcolor{cDataset}{\textbf{0.740 $\pm$ 0.061}} & 0.995 $\pm$ 0.005 \\
+\micon{llama}~Llama & \micon{gemma}~Gemma & All & BeliefBankFacts & MLP & 0.713 $\pm$ 0.068 & 0.996 $\pm$ 0.003 \\
+\midrule
+\micon{llama}~Llama & \micon{gemma}~Gemma & All & HaluEval & ATTN & \cellcolor{tintData}\textcolor{cDataset}{\textbf{0.200 $\pm$ 0.049}} & 0.487 $\pm$ 0.007 \\
+\micon{llama}~Llama & \micon{gemma}~Gemma & All & HaluEval & HIDDEN & 0.195 $\pm$ 0.095 & \cellcolor{tintData}\textcolor{cDataset}{\textbf{0.508 $\pm$ 0.013}} \\
+\micon{llama}~Llama & \micon{gemma}~Gemma & All & HaluEval & MLP & 0.168 $\pm$ 0.060 & 0.499 $\pm$ 0.005 \\
+\midrule
+\micon{llama}~Llama & \micon{qwen}~Qwen & All & BeliefBankConstraints & ATTN & \cellcolor{tintData}\textcolor{cDataset}{\textbf{0.963 $\pm$ 0.005}} & \cellcolor{tintData}\textcolor{cDataset}{\textbf{0.996 $\pm$ 0.001}} \\
+\micon{llama}~Llama & \micon{qwen}~Qwen & All & BeliefBankConstraints & HIDDEN & 0.959 $\pm$ 0.014 & 0.995 $\pm$ 0.002 \\
+\micon{llama}~Llama & \micon{qwen}~Qwen & All & BeliefBankConstraints & MLP & 0.959 $\pm$ 0.006 & 0.995 $\pm$ 0.002 \\
+\midrule
+\micon{llama}~Llama & \micon{qwen}~Qwen & All & BeliefBankFacts & ATTN & 0.948 $\pm$ 0.015 & \cellcolor{tintData}\textcolor{cDataset}{\textbf{0.999 $\pm$ 0.000}} \\
+\micon{llama}~Llama & \micon{qwen}~Qwen & All & BeliefBankFacts & HIDDEN & \cellcolor{tintData}\textcolor{cDataset}{\textbf{0.954 $\pm$ 0.015}} & 0.999 $\pm$ 0.001 \\
+\micon{llama}~Llama & \micon{qwen}~Qwen & All & BeliefBankFacts & MLP & 0.954 $\pm$ 0.011 & 0.999 $\pm$ 0.000 \\
+\midrule
+\micon{llama}~Llama & \micon{qwen}~Qwen & All & HaluEval & ATTN & 0.323 $\pm$ 0.025 & \cellcolor{tintData}\textcolor{cDataset}{\textbf{0.510 $\pm$ 0.022}} \\
+\micon{llama}~Llama & \micon{qwen}~Qwen & All & HaluEval & HIDDEN & 0.317 $\pm$ 0.027 & 0.497 $\pm$ 0.011 \\
+\micon{llama}~Llama & \micon{qwen}~Qwen & All & HaluEval & MLP & \cellcolor{tintData}\textcolor{cDataset}{\textbf{0.343 $\pm$ 0.018}} & 0.497 $\pm$ 0.016 \\
+\midrule
+\micon{qwen}~Qwen & \micon{gemma}~Gemma & All & BeliefBankConstraints & ATTN & 0.935 $\pm$ 0.024 & 0.983 $\pm$ 0.006 \\
+\micon{qwen}~Qwen & \micon{gemma}~Gemma & All & BeliefBankConstraints & HIDDEN & 0.923 $\pm$ 0.009 & 0.980 $\pm$ 0.003 \\
+\micon{qwen}~Qwen & \micon{gemma}~Gemma & All & BeliefBankConstraints & MLP & \cellcolor{tintData}\textcolor{cDataset}{\textbf{0.950 $\pm$ 0.005}} & \cellcolor{tintData}\textcolor{cDataset}{\textbf{0.987 $\pm$ 0.003}} \\
+\midrule
+\micon{qwen}~Qwen & \micon{gemma}~Gemma & All & BeliefBankFacts & ATTN & 0.739 $\pm$ 0.096 & \cellcolor{tintData}\textcolor{cDataset}{\textbf{0.994 $\pm$ 0.004}} \\
+\micon{qwen}~Qwen & \micon{gemma}~Gemma & All & BeliefBankFacts & HIDDEN & \cellcolor{tintData}\textcolor{cDataset}{\textbf{0.780 $\pm$ 0.053}} & 0.992 $\pm$ 0.002 \\
+\micon{qwen}~Qwen & \micon{gemma}~Gemma & All & BeliefBankFacts & MLP & 0.758 $\pm$ 0.061 & 0.994 $\pm$ 0.001 \\
+\midrule
+\micon{qwen}~Qwen & \micon{gemma}~Gemma & All & HaluEval & ATTN & 0.147 $\pm$ 0.086 & 0.502 $\pm$ 0.010 \\
+\micon{qwen}~Qwen & \micon{gemma}~Gemma & All & HaluEval & HIDDEN & 0.138 $\pm$ 0.099 & \cellcolor{tintData}\textcolor{cDataset}{\textbf{0.505 $\pm$ 0.010}} \\
+\micon{qwen}~Qwen & \micon{gemma}~Gemma & All & HaluEval & MLP & \cellcolor{tintData}\textcolor{cDataset}{\textbf{0.171 $\pm$ 0.073}} & 0.502 $\pm$ 0.006 \\
+\midrule
+\micon{qwen}~Qwen & \micon{llama}~Llama & All & BeliefBankConstraints & ATTN & 0.801 $\pm$ 0.032 & 0.987 $\pm$ 0.005 \\
+\micon{qwen}~Qwen & \micon{llama}~Llama & All & BeliefBankConstraints & HIDDEN & \cellcolor{tintData}\textcolor{cDataset}{\textbf{0.820 $\pm$ 0.007}} & \cellcolor{tintData}\textcolor{cDataset}{\textbf{0.989 $\pm$ 0.001}} \\
+\micon{qwen}~Qwen & \micon{llama}~Llama & All & BeliefBankConstraints & MLP & 0.815 $\pm$ 0.029 & 0.988 $\pm$ 0.003 \\
+\midrule
+\micon{qwen}~Qwen & \micon{llama}~Llama & All & BeliefBankFacts & ATTN & 0.709 $\pm$ 0.043 & 0.978 $\pm$ 0.006 \\
+\micon{qwen}~Qwen & \micon{llama}~Llama & All & BeliefBankFacts & HIDDEN & \cellcolor{tintData}\textcolor{cDataset}{\textbf{0.731 $\pm$ 0.026}} & 0.975 $\pm$ 0.008 \\
+\micon{qwen}~Qwen & \micon{llama}~Llama & All & BeliefBankFacts & MLP & 0.698 $\pm$ 0.013 & \cellcolor{tintData}\textcolor{cDataset}{\textbf{0.978 $\pm$ 0.003}} \\
+\midrule
+\micon{qwen}~Qwen & \micon{llama}~Llama & All & HaluEval & ATTN & 0.221 $\pm$ 0.089 & \cellcolor{tintData}\textcolor{cDataset}{\textbf{0.499 $\pm$ 0.013}} \\
+\micon{qwen}~Qwen & \micon{llama}~Llama & All & HaluEval & HIDDEN & \cellcolor{tintData}\textcolor{cDataset}{\textbf{0.270 $\pm$ 0.020}} & 0.496 $\pm$ 0.019 \\
+\micon{qwen}~Qwen & \micon{llama}~Llama & All & HaluEval & MLP & 0.269 $\pm$ 0.011 & 0.490 $\pm$ 0.012 \\
+\bottomrule
+\end{longtable}
+\endgroup
+\insight{Equal dataset contributions change overall mean F1 from 0.640 to 0.643 (+0.002).}
+
+\clearpage
+\subsection{\ModelMark All models, 1 dataset --- Label + dataset-balanced}
+\begingroup
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{0.96}
+\begin{longtable}{lllllcc}
+\caption{All models, 1 dataset, Label + dataset-balanced. Every row is a distinct experimental condition and reports mean $\pm$ standard deviation over the five seeds.}\label{tab:appendix-7}\\
+\toprule
+\rowcolor{tintModel}
+\textbf{Train model} & \textbf{Test model} & \textbf{Train dataset} & \textbf{Test dataset} & \textbf{Activation type} & \textbf{F1} & \textbf{AUROC} \\
+\midrule
+\endfirsthead
+\toprule
+\rowcolor{tintModel}
+\textbf{Train model} & \textbf{Test model} & \textbf{Train dataset} & \textbf{Test dataset} & \textbf{Activation type} & \textbf{F1} & \textbf{AUROC} \\
+\midrule
+\endhead
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{gemma}~Gemma & BeliefBankConstraints & BeliefBankConstraints & ATTN & \cellcolor{tintModel}\textcolor{cModel}{\textbf{0.994 $\pm$ 0.002}} & \cellcolor{tintModel}\textcolor{cModel}{\textbf{1.000 $\pm$ 0.000}} \\
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{gemma}~Gemma & BeliefBankConstraints & BeliefBankConstraints & HIDDEN & 0.991 $\pm$ 0.005 & 0.999 $\pm$ 0.001 \\
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{gemma}~Gemma & BeliefBankConstraints & BeliefBankConstraints & MLP & 0.993 $\pm$ 0.004 & 0.999 $\pm$ 0.001 \\
+\midrule
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{gemma}~Gemma & BeliefBankConstraints & BeliefBankFacts & ATTN & 0.061 $\pm$ 0.004 & \cellcolor{tintModel}\textcolor{cModel}{\textbf{0.491 $\pm$ 0.078}} \\
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{gemma}~Gemma & BeliefBankConstraints & BeliefBankFacts & HIDDEN & 0.002 $\pm$ 0.006 & 0.326 $\pm$ 0.145 \\
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{gemma}~Gemma & BeliefBankConstraints & BeliefBankFacts & MLP & \cellcolor{tintModel}\textcolor{cModel}{\textbf{0.064 $\pm$ 0.002}} & 0.420 $\pm$ 0.094 \\
+\midrule
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{gemma}~Gemma & BeliefBankConstraints & HaluEval & ATTN & 0.394 $\pm$ 0.012 & \cellcolor{tintModel}\textcolor{cModel}{\textbf{0.504 $\pm$ 0.021}} \\
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{gemma}~Gemma & BeliefBankConstraints & HaluEval & HIDDEN & 0.082 $\pm$ 0.130 & 0.496 $\pm$ 0.025 \\
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{gemma}~Gemma & BeliefBankConstraints & HaluEval & MLP & \cellcolor{tintModel}\textcolor{cModel}{\textbf{0.402 $\pm$ 0.005}} & 0.496 $\pm$ 0.010 \\
+\midrule
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{gemma}~Gemma & BeliefBankFacts & BeliefBankConstraints & ATTN & \cellcolor{tintModel}\textcolor{cModel}{\textbf{0.630 $\pm$ 0.007}} & 0.463 $\pm$ 0.023 \\
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{gemma}~Gemma & BeliefBankFacts & BeliefBankConstraints & HIDDEN & 0.377 $\pm$ 0.240 & \cellcolor{tintModel}\textcolor{cModel}{\textbf{0.502 $\pm$ 0.038}} \\
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{gemma}~Gemma & BeliefBankFacts & BeliefBankConstraints & MLP & 0.260 $\pm$ 0.336 & 0.483 $\pm$ 0.027 \\
+\midrule
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{gemma}~Gemma & BeliefBankFacts & BeliefBankFacts & ATTN & 0.911 $\pm$ 0.034 & 0.997 $\pm$ 0.002 \\
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{gemma}~Gemma & BeliefBankFacts & BeliefBankFacts & HIDDEN & 0.894 $\pm$ 0.055 & \cellcolor{tintModel}\textcolor{cModel}{\textbf{0.998 $\pm$ 0.001}} \\
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{gemma}~Gemma & BeliefBankFacts & BeliefBankFacts & MLP & \cellcolor{tintModel}\textcolor{cModel}{\textbf{0.921 $\pm$ 0.010}} & 0.997 $\pm$ 0.002 \\
+\midrule
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{gemma}~Gemma & BeliefBankFacts & HaluEval & ATTN & \cellcolor{tintModel}\textcolor{cModel}{\textbf{0.403 $\pm$ 0.004}} & \cellcolor{tintModel}\textcolor{cModel}{\textbf{0.499 $\pm$ 0.008}} \\
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{gemma}~Gemma & BeliefBankFacts & HaluEval & HIDDEN & 0.395 $\pm$ 0.016 & 0.496 $\pm$ 0.012 \\
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{gemma}~Gemma & BeliefBankFacts & HaluEval & MLP & 0.402 $\pm$ 0.006 & 0.497 $\pm$ 0.018 \\
+\midrule
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{gemma}~Gemma & HaluEval & BeliefBankConstraints & ATTN & 0.630 $\pm$ 0.007 & \cellcolor{tintModel}\textcolor{cModel}{\textbf{0.515 $\pm$ 0.073}} \\
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{gemma}~Gemma & HaluEval & BeliefBankConstraints & HIDDEN & 0.629 $\pm$ 0.008 & 0.446 $\pm$ 0.076 \\
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{gemma}~Gemma & HaluEval & BeliefBankConstraints & MLP & \cellcolor{tintModel}\textcolor{cModel}{\textbf{0.630 $\pm$ 0.007}} & 0.513 $\pm$ 0.054 \\
+\midrule
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{gemma}~Gemma & HaluEval & BeliefBankFacts & ATTN & 0.063 $\pm$ 0.003 & 0.504 $\pm$ 0.140 \\
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{gemma}~Gemma & HaluEval & BeliefBankFacts & HIDDEN & \cellcolor{tintModel}\textcolor{cModel}{\textbf{0.064 $\pm$ 0.002}} & \cellcolor{tintModel}\textcolor{cModel}{\textbf{0.665 $\pm$ 0.140}} \\
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{gemma}~Gemma & HaluEval & BeliefBankFacts & MLP & 0.051 $\pm$ 0.029 & 0.372 $\pm$ 0.178 \\
+\midrule
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{gemma}~Gemma & HaluEval & HaluEval & ATTN & 0.401 $\pm$ 0.007 & 0.492 $\pm$ 0.022 \\
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{gemma}~Gemma & HaluEval & HaluEval & HIDDEN & \cellcolor{tintModel}\textcolor{cModel}{\textbf{0.403 $\pm$ 0.004}} & 0.495 $\pm$ 0.011 \\
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{gemma}~Gemma & HaluEval & HaluEval & MLP & 0.402 $\pm$ 0.005 & \cellcolor{tintModel}\textcolor{cModel}{\textbf{0.501 $\pm$ 0.007}} \\
+\midrule
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{llama}~Llama & BeliefBankConstraints & BeliefBankConstraints & ATTN & \cellcolor{tintModel}\textcolor{cModel}{\textbf{0.914 $\pm$ 0.024}} & 0.994 $\pm$ 0.003 \\
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{llama}~Llama & BeliefBankConstraints & BeliefBankConstraints & HIDDEN & 0.894 $\pm$ 0.021 & \cellcolor{tintModel}\textcolor{cModel}{\textbf{0.995 $\pm$ 0.002}} \\
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{llama}~Llama & BeliefBankConstraints & BeliefBankConstraints & MLP & 0.889 $\pm$ 0.022 & 0.995 $\pm$ 0.002 \\
+\midrule
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{llama}~Llama & BeliefBankConstraints & BeliefBankFacts & ATTN & 0.163 $\pm$ 0.055 & 0.630 $\pm$ 0.036 \\
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{llama}~Llama & BeliefBankConstraints & BeliefBankFacts & HIDDEN & \cellcolor{tintModel}\textcolor{cModel}{\textbf{0.427 $\pm$ 0.078}} & \cellcolor{tintModel}\textcolor{cModel}{\textbf{0.855 $\pm$ 0.074}} \\
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{llama}~Llama & BeliefBankConstraints & BeliefBankFacts & MLP & 0.096 $\pm$ 0.058 & 0.466 $\pm$ 0.042 \\
+\midrule
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{llama}~Llama & BeliefBankConstraints & HaluEval & ATTN & \cellcolor{tintModel}\textcolor{cModel}{\textbf{0.318 $\pm$ 0.010}} & 0.500 $\pm$ 0.016 \\
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{llama}~Llama & BeliefBankConstraints & HaluEval & HIDDEN & 0.299 $\pm$ 0.004 & \cellcolor{tintModel}\textcolor{cModel}{\textbf{0.505 $\pm$ 0.020}} \\
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{llama}~Llama & BeliefBankConstraints & HaluEval & MLP & 0.268 $\pm$ 0.031 & 0.499 $\pm$ 0.011 \\
+\midrule
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{llama}~Llama & BeliefBankFacts & BeliefBankConstraints & ATTN & 0.121 $\pm$ 0.050 & 0.510 $\pm$ 0.158 \\
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{llama}~Llama & BeliefBankFacts & BeliefBankConstraints & HIDDEN & \cellcolor{tintModel}\textcolor{cModel}{\textbf{0.667 $\pm$ 0.101}} & \cellcolor{tintModel}\textcolor{cModel}{\textbf{0.882 $\pm$ 0.077}} \\
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{llama}~Llama & BeliefBankFacts & BeliefBankConstraints & MLP & 0.011 $\pm$ 0.016 & 0.404 $\pm$ 0.163 \\
+\midrule
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{llama}~Llama & BeliefBankFacts & BeliefBankFacts & ATTN & \cellcolor{tintModel}\textcolor{cModel}{\textbf{0.825 $\pm$ 0.023}} & \cellcolor{tintModel}\textcolor{cModel}{\textbf{0.986 $\pm$ 0.003}} \\
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{llama}~Llama & BeliefBankFacts & BeliefBankFacts & HIDDEN & 0.800 $\pm$ 0.054 & 0.982 $\pm$ 0.004 \\
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{llama}~Llama & BeliefBankFacts & BeliefBankFacts & MLP & 0.821 $\pm$ 0.026 & 0.986 $\pm$ 0.006 \\
+\midrule
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{llama}~Llama & BeliefBankFacts & HaluEval & ATTN & 0.223 $\pm$ 0.065 & 0.489 $\pm$ 0.027 \\
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{llama}~Llama & BeliefBankFacts & HaluEval & HIDDEN & \cellcolor{tintModel}\textcolor{cModel}{\textbf{0.238 $\pm$ 0.045}} & 0.493 $\pm$ 0.028 \\
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{llama}~Llama & BeliefBankFacts & HaluEval & MLP & 0.047 $\pm$ 0.026 & \cellcolor{tintModel}\textcolor{cModel}{\textbf{0.499 $\pm$ 0.014}} \\
+\midrule
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{llama}~Llama & HaluEval & BeliefBankConstraints & ATTN & 0.185 $\pm$ 0.082 & 0.515 $\pm$ 0.289 \\
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{llama}~Llama & HaluEval & BeliefBankConstraints & HIDDEN & \cellcolor{tintModel}\textcolor{cModel}{\textbf{0.222 $\pm$ 0.004}} & 0.495 $\pm$ 0.250 \\
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{llama}~Llama & HaluEval & BeliefBankConstraints & MLP & 0.208 $\pm$ 0.031 & \cellcolor{tintModel}\textcolor{cModel}{\textbf{0.570 $\pm$ 0.328}} \\
+\midrule
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{llama}~Llama & HaluEval & BeliefBankFacts & ATTN & \cellcolor{tintModel}\textcolor{cModel}{\textbf{0.139 $\pm$ 0.010}} & \cellcolor{tintModel}\textcolor{cModel}{\textbf{0.498 $\pm$ 0.183}} \\
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{llama}~Llama & HaluEval & BeliefBankFacts & HIDDEN & 0.138 $\pm$ 0.007 & 0.473 $\pm$ 0.118 \\
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{llama}~Llama & HaluEval & BeliefBankFacts & MLP & 0.118 $\pm$ 0.039 & 0.473 $\pm$ 0.104 \\
+\midrule
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{llama}~Llama & HaluEval & HaluEval & ATTN & 0.313 $\pm$ 0.023 & \cellcolor{tintModel}\textcolor{cModel}{\textbf{0.509 $\pm$ 0.019}} \\
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{llama}~Llama & HaluEval & HaluEval & HIDDEN & \cellcolor{tintModel}\textcolor{cModel}{\textbf{0.319 $\pm$ 0.009}} & 0.502 $\pm$ 0.015 \\
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{llama}~Llama & HaluEval & HaluEval & MLP & 0.314 $\pm$ 0.020 & 0.500 $\pm$ 0.016 \\
+\midrule
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{qwen}~Qwen & BeliefBankConstraints & BeliefBankConstraints & ATTN & \cellcolor{tintModel}\textcolor{cModel}{\textbf{0.994 $\pm$ 0.001}} & 0.999 $\pm$ 0.001 \\
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{qwen}~Qwen & BeliefBankConstraints & BeliefBankConstraints & HIDDEN & 0.993 $\pm$ 0.003 & 0.999 $\pm$ 0.000 \\
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{qwen}~Qwen & BeliefBankConstraints & BeliefBankConstraints & MLP & 0.993 $\pm$ 0.002 & \cellcolor{tintModel}\textcolor{cModel}{\textbf{0.999 $\pm$ 0.000}} \\
+\midrule
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{qwen}~Qwen & BeliefBankConstraints & BeliefBankFacts & ATTN & \cellcolor{tintModel}\textcolor{cModel}{\textbf{0.234 $\pm$ 0.008}} & 0.338 $\pm$ 0.147 \\
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{qwen}~Qwen & BeliefBankConstraints & BeliefBankFacts & HIDDEN & 0.006 $\pm$ 0.010 & 0.426 $\pm$ 0.116 \\
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{qwen}~Qwen & BeliefBankConstraints & BeliefBankFacts & MLP & \cellcolor{tintModel}\textcolor{cModel}{\textbf{0.234 $\pm$ 0.008}} & \cellcolor{tintModel}\textcolor{cModel}{\textbf{0.527 $\pm$ 0.101}} \\
+\midrule
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{qwen}~Qwen & BeliefBankConstraints & HaluEval & ATTN & \cellcolor{tintModel}\textcolor{cModel}{\textbf{0.439 $\pm$ 0.016}} & 0.489 $\pm$ 0.018 \\
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{qwen}~Qwen & BeliefBankConstraints & HaluEval & HIDDEN & 0.308 $\pm$ 0.199 & 0.491 $\pm$ 0.022 \\
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{qwen}~Qwen & BeliefBankConstraints & HaluEval & MLP & 0.358 $\pm$ 0.112 & \cellcolor{tintModel}\textcolor{cModel}{\textbf{0.492 $\pm$ 0.011}} \\
+\midrule
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{qwen}~Qwen & BeliefBankFacts & BeliefBankConstraints & ATTN & \cellcolor{tintModel}\textcolor{cModel}{\textbf{0.561 $\pm$ 0.011}} & 0.425 $\pm$ 0.125 \\
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{qwen}~Qwen & BeliefBankFacts & BeliefBankConstraints & HIDDEN & 0.124 $\pm$ 0.277 & 0.342 $\pm$ 0.341 \\
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{qwen}~Qwen & BeliefBankFacts & BeliefBankConstraints & MLP & 0.000 $\pm$ 0.000 & \cellcolor{tintModel}\textcolor{cModel}{\textbf{0.695 $\pm$ 0.098}} \\
+\midrule
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{qwen}~Qwen & BeliefBankFacts & BeliefBankFacts & ATTN & \cellcolor{tintModel}\textcolor{cModel}{\textbf{0.987 $\pm$ 0.004}} & \cellcolor{tintModel}\textcolor{cModel}{\textbf{0.999 $\pm$ 0.000}} \\
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{qwen}~Qwen & BeliefBankFacts & BeliefBankFacts & HIDDEN & 0.985 $\pm$ 0.006 & 0.999 $\pm$ 0.000 \\
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{qwen}~Qwen & BeliefBankFacts & BeliefBankFacts & MLP & 0.986 $\pm$ 0.004 & 0.999 $\pm$ 0.000 \\
+\midrule
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{qwen}~Qwen & BeliefBankFacts & HaluEval & ATTN & \cellcolor{tintModel}\textcolor{cModel}{\textbf{0.442 $\pm$ 0.015}} & 0.495 $\pm$ 0.007 \\
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{qwen}~Qwen & BeliefBankFacts & HaluEval & HIDDEN & 0.095 $\pm$ 0.181 & 0.491 $\pm$ 0.019 \\
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{qwen}~Qwen & BeliefBankFacts & HaluEval & MLP & 0.000 $\pm$ 0.000 & \cellcolor{tintModel}\textcolor{cModel}{\textbf{0.497 $\pm$ 0.019}} \\
+\midrule
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{qwen}~Qwen & HaluEval & BeliefBankConstraints & ATTN & 0.560 $\pm$ 0.011 & \cellcolor{tintModel}\textcolor{cModel}{\textbf{0.446 $\pm$ 0.201}} \\
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{qwen}~Qwen & HaluEval & BeliefBankConstraints & HIDDEN & \cellcolor{tintModel}\textcolor{cModel}{\textbf{0.560 $\pm$ 0.011}} & 0.444 $\pm$ 0.117 \\
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{qwen}~Qwen & HaluEval & BeliefBankConstraints & MLP & 0.448 $\pm$ 0.251 & 0.305 $\pm$ 0.095 \\
+\midrule
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{qwen}~Qwen & HaluEval & BeliefBankFacts & ATTN & \cellcolor{tintModel}\textcolor{cModel}{\textbf{0.234 $\pm$ 0.008}} & \cellcolor{tintModel}\textcolor{cModel}{\textbf{0.612 $\pm$ 0.177}} \\
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{qwen}~Qwen & HaluEval & BeliefBankFacts & HIDDEN & 0.199 $\pm$ 0.080 & 0.571 $\pm$ 0.078 \\
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{qwen}~Qwen & HaluEval & BeliefBankFacts & MLP & 0.188 $\pm$ 0.105 & 0.436 $\pm$ 0.188 \\
+\midrule
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{qwen}~Qwen & HaluEval & HaluEval & ATTN & \cellcolor{tintModel}\textcolor{cModel}{\textbf{0.443 $\pm$ 0.010}} & 0.501 $\pm$ 0.019 \\
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{qwen}~Qwen & HaluEval & HaluEval & HIDDEN & 0.435 $\pm$ 0.025 & \cellcolor{tintModel}\textcolor{cModel}{\textbf{0.505 $\pm$ 0.019}} \\
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{qwen}~Qwen & HaluEval & HaluEval & MLP & 0.434 $\pm$ 0.029 & 0.502 $\pm$ 0.008 \\
+\bottomrule
+\end{longtable}
+\endgroup
+\insight{Dataset equalization leaves these rows unchanged (maximum absolute F1 change 0.000) because each run trains on one dataset.}
+
+\clearpage
+\subsection{\UniversalMark All models, all datasets --- Label + dataset-balanced}
+\begingroup
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{0.96}
+\begin{longtable}{lllllcc}
+\caption{All models, all datasets, Label + dataset-balanced. Every row is a distinct experimental condition and reports mean $\pm$ standard deviation over the five seeds.}\label{tab:appendix-8}\\
+\toprule
+\rowcolor{tintUniversal}
+\textbf{Train model} & \textbf{Test model} & \textbf{Train dataset} & \textbf{Test dataset} & \textbf{Activation type} & \textbf{F1} & \textbf{AUROC} \\
+\midrule
+\endfirsthead
+\toprule
+\rowcolor{tintUniversal}
+\textbf{Train model} & \textbf{Test model} & \textbf{Train dataset} & \textbf{Test dataset} & \textbf{Activation type} & \textbf{F1} & \textbf{AUROC} \\
+\midrule
+\endhead
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{gemma}~Gemma & All & BeliefBankConstraints & ATTN & 0.919 $\pm$ 0.015 & 0.966 $\pm$ 0.011 \\
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{gemma}~Gemma & All & BeliefBankConstraints & HIDDEN & 0.902 $\pm$ 0.006 & 0.957 $\pm$ 0.008 \\
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{gemma}~Gemma & All & BeliefBankConstraints & MLP & \cellcolor{tintUniversal}\textcolor{cUniversal}{\textbf{0.937 $\pm$ 0.006}} & \cellcolor{tintUniversal}\textcolor{cUniversal}{\textbf{0.974 $\pm$ 0.007}} \\
+\midrule
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{gemma}~Gemma & All & BeliefBankFacts & ATTN & 0.478 $\pm$ 0.071 & \cellcolor{tintUniversal}\textcolor{cUniversal}{\textbf{0.984 $\pm$ 0.006}} \\
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{gemma}~Gemma & All & BeliefBankFacts & HIDDEN & 0.463 $\pm$ 0.104 & 0.966 $\pm$ 0.018 \\
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{gemma}~Gemma & All & BeliefBankFacts & MLP & \cellcolor{tintUniversal}\textcolor{cUniversal}{\textbf{0.525 $\pm$ 0.096}} & 0.975 $\pm$ 0.017 \\
+\midrule
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{gemma}~Gemma & All & HaluEval & ATTN & \cellcolor{tintUniversal}\textcolor{cUniversal}{\textbf{0.295 $\pm$ 0.060}} & \cellcolor{tintUniversal}\textcolor{cUniversal}{\textbf{0.495 $\pm$ 0.030}} \\
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{gemma}~Gemma & All & HaluEval & HIDDEN & 0.196 $\pm$ 0.115 & 0.493 $\pm$ 0.004 \\
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{gemma}~Gemma & All & HaluEval & MLP & 0.268 $\pm$ 0.042 & 0.491 $\pm$ 0.023 \\
+\midrule
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{llama}~Llama & All & BeliefBankConstraints & ATTN & 0.749 $\pm$ 0.006 & \cellcolor{tintUniversal}\textcolor{cUniversal}{\textbf{0.973 $\pm$ 0.005}} \\
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{llama}~Llama & All & BeliefBankConstraints & HIDDEN & 0.751 $\pm$ 0.005 & 0.971 $\pm$ 0.003 \\
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{llama}~Llama & All & BeliefBankConstraints & MLP & \cellcolor{tintUniversal}\textcolor{cUniversal}{\textbf{0.752 $\pm$ 0.011}} & 0.966 $\pm$ 0.005 \\
+\midrule
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{llama}~Llama & All & BeliefBankFacts & ATTN & \cellcolor{tintUniversal}\textcolor{cUniversal}{\textbf{0.628 $\pm$ 0.019}} & \cellcolor{tintUniversal}\textcolor{cUniversal}{\textbf{0.943 $\pm$ 0.004}} \\
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{llama}~Llama & All & BeliefBankFacts & HIDDEN & 0.577 $\pm$ 0.039 & 0.939 $\pm$ 0.015 \\
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{llama}~Llama & All & BeliefBankFacts & MLP & 0.571 $\pm$ 0.051 & 0.934 $\pm$ 0.011 \\
+\midrule
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{llama}~Llama & All & HaluEval & ATTN & \cellcolor{tintUniversal}\textcolor{cUniversal}{\textbf{0.272 $\pm$ 0.026}} & 0.496 $\pm$ 0.026 \\
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{llama}~Llama & All & HaluEval & HIDDEN & 0.263 $\pm$ 0.021 & \cellcolor{tintUniversal}\textcolor{cUniversal}{\textbf{0.506 $\pm$ 0.025}} \\
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{llama}~Llama & All & HaluEval & MLP & 0.262 $\pm$ 0.022 & 0.500 $\pm$ 0.021 \\
+\midrule
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{qwen}~Qwen & All & BeliefBankConstraints & ATTN & \cellcolor{tintUniversal}\textcolor{cUniversal}{\textbf{0.935 $\pm$ 0.011}} & \cellcolor{tintUniversal}\textcolor{cUniversal}{\textbf{0.991 $\pm$ 0.002}} \\
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{qwen}~Qwen & All & BeliefBankConstraints & HIDDEN & 0.902 $\pm$ 0.014 & 0.982 $\pm$ 0.006 \\
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{qwen}~Qwen & All & BeliefBankConstraints & MLP & 0.920 $\pm$ 0.016 & 0.987 $\pm$ 0.005 \\
+\midrule
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{qwen}~Qwen & All & BeliefBankFacts & ATTN & \cellcolor{tintUniversal}\textcolor{cUniversal}{\textbf{0.643 $\pm$ 0.112}} & 0.981 $\pm$ 0.007 \\
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{qwen}~Qwen & All & BeliefBankFacts & HIDDEN & 0.585 $\pm$ 0.170 & \cellcolor{tintUniversal}\textcolor{cUniversal}{\textbf{0.983 $\pm$ 0.009}} \\
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{qwen}~Qwen & All & BeliefBankFacts & MLP & 0.572 $\pm$ 0.138 & 0.977 $\pm$ 0.017 \\
+\midrule
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{qwen}~Qwen & All & HaluEval & ATTN & 0.369 $\pm$ 0.027 & \cellcolor{tintUniversal}\textcolor{cUniversal}{\textbf{0.507 $\pm$ 0.016}} \\
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{qwen}~Qwen & All & HaluEval & HIDDEN & \cellcolor{tintUniversal}\textcolor{cUniversal}{\textbf{0.376 $\pm$ 0.032}} & 0.504 $\pm$ 0.017 \\
+\micon{llama}\,\micon{gemma}\,\micon{qwen}~All & \micon{qwen}~Qwen & All & HaluEval & MLP & 0.358 $\pm$ 0.008 & 0.493 $\pm$ 0.014 \\
+\bottomrule
+\end{longtable}
+\endgroup
+\insight{Equal dataset contributions raise HE F1 by +0.101 and lower BBF F1 by -0.272.}

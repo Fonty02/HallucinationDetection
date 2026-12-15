@@ -1,0 +1,152 @@
+\noindent\begin{minipage}{\textwidth}
+\centering
+\small
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{lccccr}
+\toprule
+\rowcolor{tableHeader}
+\textbf{Factor} & \textbf{Best level} & \textbf{F1} & \textbf{Worst level} & \textbf{F1} & $\boldsymbol{\Delta}$\textbf{F1} \\
+\midrule
+Evaluation dataset & BeliefBankConstraints & 0.924 & HaluEval & 0.194 & 0.729 \\
+Evaluation relation & in-domain & 0.750 & unseen dataset & 0.267 & 0.483 \\
+Target model & Qwen & 0.738 & Llama & 0.593 & 0.145 \\
+Balancing & Label-balanced & 0.650 & Label + dataset-balanced & 0.573 & 0.077 \\
+Activation type & hidden & 0.663 & attn & 0.628 & 0.036 \\
+\bottomrule
+\end{tabular}
+\captionof{table}{Which factor moves F1. Each row varies one factor while averaging over the rest, so the spread is that factor's marginal effect. Basis: \UniversalMark~all models, all datasets, label-balanced, for the evaluation-dataset, target-model and activation rows (27 conditions, 135 rows); \ModelMark~all models, 1 dataset, label-balanced, split by whether evaluation uses the training dataset or an unseen dataset (81 conditions, 405 rows); and \UniversalMark~all models, all datasets under both balancing conditions for the balancing row (54 conditions, 270 rows). Values are unweighted means over the five seeds and the averaged dimensions; $\Delta$ is best minus worst.}
+\label{tab:cross-axis}
+\end{minipage}
+\insight{The evaluation dataset produces the largest F1 spread (0.729); activation type produces the smallest (0.036).}
+\vspace{1.2em}
+
+\noindent\begin{minipage}{\textwidth}
+\centering
+\small
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{lccc}
+\toprule
+\rowcolor{tableHeader}
+\textbf{Source} & \textbf{Llama} & \textbf{Gemma} & \textbf{Qwen} \\
+\midrule
+Llama & --- & 0.610 & 0.720 \\
+Gemma & 0.584 & --- & 0.697 \\
+Qwen & 0.606 & 0.626 & --- \\
+\bottomrule
+\end{tabular}
+\captionof{table}{Source $\rightarrow$ target model transfer (F1). Basis: \DataMark~1 model, all datasets, label-balanced: one source model is trained on all three datasets, the target adapter is fitted, and that target is evaluated on all three datasets (54 conditions, 270 rows). Rows are the source model, columns the target model; each cell is a mean over 3 evaluation datasets $\times$ 3 activation types $\times$ 5 seeds = 45 rows. The diagonal (same source and target) is not run.}
+\label{tab:cross-model-f1}
+\end{minipage}
+\insight{Llama$\rightarrow$Qwen gives the highest F1 (0.720); Gemma$\rightarrow$Llama gives the lowest (0.584).}
+\vspace{1.2em}
+
+\noindent\begin{minipage}{\textwidth}
+\centering
+\small
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{lccc}
+\toprule
+\rowcolor{tableHeader}
+\textbf{Source} & \textbf{Llama} & \textbf{Gemma} & \textbf{Qwen} \\
+\midrule
+Llama & --- & 0.831 & 0.833 \\
+Gemma & 0.822 & --- & 0.834 \\
+Qwen & 0.821 & 0.831 & --- \\
+\bottomrule
+\end{tabular}
+\captionof{table}{Source $\rightarrow$ target model transfer (AUROC). Basis: \DataMark~1 model, all datasets, label-balanced: one source model is trained on all three datasets, the target adapter is fitted, and that target is evaluated on all three datasets (54 conditions, 270 rows). Rows are the source model, columns the target model; each cell is a mean over 3 evaluation datasets $\times$ 3 activation types $\times$ 5 seeds = 45 rows. The diagonal (same source and target) is not run.}
+\label{tab:cross-model-auroc}
+\end{minipage}
+\insight{Gemma$\rightarrow$Qwen gives the highest AUROC (0.834); Qwen$\rightarrow$Llama gives the lowest (0.821).}
+\vspace{1.2em}
+
+\noindent\begin{minipage}{\textwidth}
+\centering
+\small
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{lccc}
+\toprule
+\rowcolor{tableHeader}
+\textbf{Train} & \textbf{BBC} & \textbf{BBF} & \textbf{HE} \\
+\midrule
+BBC & --- & 0.133 & 0.326 \\
+BBF & 0.286 & --- & 0.240 \\
+HE & 0.293 & 0.101 & --- \\
+\bottomrule
+\end{tabular}
+\captionof{table}{Dataset $\rightarrow$ dataset transfer (F1). Basis: \RefMark~1 model, 1 dataset, evaluated on an unseen dataset and label-balanced (108 conditions, 540 rows). Rows are the training dataset, columns the unseen evaluation dataset; each cell is a mean over 6 source$\rightarrow$target model pairs $\times$ 3 activation types $\times$ 5 seeds = 90 rows. The diagonal, which evaluates on the training dataset, is not shown here.}
+\label{tab:cross-dataset-f1}
+\end{minipage}
+\insight{BBC$\rightarrow$HE gives the highest F1 (0.326); HE$\rightarrow$BBF gives the lowest (0.101).}
+\vspace{1.2em}
+
+\noindent\begin{minipage}{\textwidth}
+\centering
+\small
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{lccc}
+\toprule
+\rowcolor{tableHeader}
+\textbf{Train} & \textbf{BBC} & \textbf{BBF} & \textbf{HE} \\
+\midrule
+BBC & --- & 0.476 & 0.495 \\
+BBF & 0.556 & --- & 0.497 \\
+HE & 0.489 & 0.533 & --- \\
+\bottomrule
+\end{tabular}
+\captionof{table}{Dataset $\rightarrow$ dataset transfer (AUROC). Basis: \RefMark~1 model, 1 dataset, evaluated on an unseen dataset and label-balanced (108 conditions, 540 rows). Rows are the training dataset, columns the unseen evaluation dataset; each cell is a mean over 6 source$\rightarrow$target model pairs $\times$ 3 activation types $\times$ 5 seeds = 90 rows. The diagonal, which evaluates on the training dataset, is not shown here.}
+\label{tab:cross-dataset-auroc}
+\end{minipage}
+\insight{BBF$\rightarrow$BBC gives the highest AUROC (0.556); BBC$\rightarrow$BBF gives the lowest (0.476).}
+\vspace{1.2em}
+
+\noindent\begin{minipage}{\textwidth}
+\centering
+\small
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{lcccc}
+\toprule
+\rowcolor{tableHeader}
+& \multicolumn{2}{c}{\textbf{\UniversalMark~All models, all datasets}} & \multicolumn{2}{c}{\textbf{\DataMark~1 model, all datasets}} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+\rowcolor{tableHeader}
+\textbf{Test} & $\Delta$F1 & $\Delta$AUROC & $\Delta$F1 & $\Delta$AUROC \\
+\midrule
+BBC & \underline{-0.061} & -0.021 & \underline{-0.033} & -0.009 \\
+BBF & \underline{-0.272} & -0.027 & +0.011 & +0.001 \\
+HE & \underline{+0.101} & -0.003 & \underline{+0.029} & -0.002 \\
+\bottomrule
+\end{tabular}
+\captionof{table}{Effect of equalizing dataset contributions, by evaluation dataset, for two configurations. \UniversalMark~\emph{All models, all datasets} trains the three adapters jointly on all datasets and evaluates every model (9 conditions per balancing arm, 45 rows); \DataMark~\emph{1 model, all datasets} trains one source model on all datasets, fits the target adapter and evaluates that target (18 conditions, 90 rows). Each value is the label + dataset-balanced score minus the label-balanced score, a mean over the five seeds and over the configuration's target models and activation types. Negative F1 means equalizing hurts. Underlined $\Delta$F1 values differ significantly between the two balancing conditions in a paired $t$-test over the five seeds ($p<0.05$); the test is on F1 only. The two configurations respond very differently, most sharply on BBF.}
+\label{tab:cross-balance}
+\end{minipage}
+\insight{For \UniversalMark~all models, all datasets, equal contributions raise HE F1 by +0.101 and lower BBF F1 by -0.272.}
+\vspace{1.2em}
+
+\noindent\begin{minipage}{\textwidth}
+\centering
+\small
+\setlength{\tabcolsep}{6pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lllccr@{}}
+\toprule
+\rowcolor{tableHeader}
+\textbf{Target} & \textbf{Test} & \textbf{Best configuration} & \textbf{Best F1} & \UniversalMark~\textbf{\shortstack{All models,\\all datasets F1}} & $\boldsymbol{\Delta}$\textbf{F1} \\
+\midrule
+Llama & BBC & \shortstack[l]{\RefMark~1 model, 1 dataset\\ L $\cdot$ ATTN} & 0.889 & 0.806 & +0.083 \\
+Llama & BBF & \shortstack[l]{\UniversalMark~all models, all datasets\\ L $\cdot$ HIDDEN} & 0.766 & 0.734 & +0.032 \\
+Llama & HE & \shortstack[l]{\RefMark~1 model, 1 dataset\\ L $\cdot$ ATTN} & 0.308 & 0.241 & +0.067 \\
+\midrule
+Gemma & BBC & \shortstack[l]{\RefMark~1 model, 1 dataset\\ L $\cdot$ MLP} & 0.994 & 0.987 & +0.007 \\
+Gemma & BBF & \shortstack[l]{\UniversalMark~all models, all datasets\\ L $\cdot$ MLP} & 0.819 & 0.799 & +0.020 \\
+Gemma & HE & \shortstack[l]{\RefMark~1 model, 1 dataset\\ L $\cdot$ HIDDEN} & 0.529 & 0.069 & +0.460 \\
+\midrule
+Qwen & BBC & \shortstack[l]{\RefMark~1 model, 1 dataset\\ L $\cdot$ ATTN} & 0.995 & 0.978 & +0.017 \\
+Qwen & BBF & \shortstack[l]{\RefMark~1 model, 1 dataset\\ L $\cdot$ ATTN} & 0.983 & 0.964 & +0.019 \\
+Qwen & HE & \shortstack[l]{\RefMark~1 model, 1 dataset\\ L $\cdot$ ATTN} & 0.570 & 0.273 & +0.297 \\
+\bottomrule
+\end{tabular*}
+\captionof{table}{\UniversalMark~All models, all datasets compared with the best configuration in each target-model $\times$ evaluation-dataset cell. Basis: all retained rows for that cell (270 rows, covering the four training configurations, same- and unseen-dataset evaluation where applicable, both balancing conditions, 3 activation types and 5 seeds). \emph{Best F1} is the highest seed-mean F1 among the 24 configurations available for that cell, and the third column names that configuration by model count, dataset count, balancing (L = label-balanced, L+D = also dataset-balanced), and activation type. \emph{All models, all datasets F1} is the score of \UniversalMark~all models, all datasets, label-balanced, for the same target model and dataset. This score is within 0.03 F1 of the best configuration on both BeliefBank datasets, but up to 0.46 lower on HaluEval, where training directly on HaluEval retains an advantage.}
+\label{tab:cross-best}
+\end{minipage}
+\insight{The largest gap occurs for Gemma on HE (0.460 F1); the largest BeliefBank gap is 0.083.}
+\vspace{1.2em}
