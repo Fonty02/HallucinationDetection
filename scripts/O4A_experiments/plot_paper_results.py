@@ -13,6 +13,7 @@ from pathlib import Path
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from matplotlib.colors import to_rgba
 from matplotlib.patches import Patch
 from matplotlib.lines import Line2D
 from matplotlib.transforms import Bbox
@@ -30,6 +31,8 @@ SINGLE_LABELS = LABELS
 SHORT = LABELS
 COLORS = dict(zip(METHODS, ["#767676", "#CFCECE", "#AADCA9", "#E9A6A1",
                            "#42949E", "#B64342", "#9A4D8E", "#0F4D92"]))
+BAR_COLORS = dict(zip(METHODS, ["#FF6D00", "#F2C400", "#00B94D", "#F51A31",
+                               "#00BFED", "#EC00B3", "#8215FC", "#0054FF"]))
 MODELS = ["Falcon3-7B-Base", "gemma-2-9b-it", "Llama-3.1-8B-Instruct", "Qwen2.5-7B"]
 MODEL_LABELS = dict(zip(MODELS, ["Falcon", "Gemma", "Llama", "Qwen"]))
 DATASETS = ["belief_bank_facts", "belief_bank_constraints", "halu_eval"]
@@ -198,10 +201,16 @@ class Figures:
         top = (.90 if subdir == "efficiency" else .78) if efficiency_plot else .90 if transfer and not has_legend else .94 if has_legend else 1
         if subdir in {"domains_same_llm", "domains_by_pair"}:
             top = .94
+        heatmap_axes = [ax for ax in fig.axes if ax.images]
         if efficiency_plot:
             fig.subplots_adjust(left=.10, right=.95, bottom=.08, top=top)
         else:
-            fig.tight_layout(rect=(0, 0, 1, top))
+            fig.tight_layout(rect=(0, 0, .94 if heatmap_axes else 1, top))
+        scale_axis = None
+        if heatmap_axes:
+            scale_axis = self.heatmap_scale(
+                fig, heatmap_axes[0].images[0], ax=heatmap_axes, fraction=.026, pad=.025
+            )
         entry = {"figure": f"{self.metric}/{subdir}/{filename}", "plot_key": f"{subdir}/{name}",
                  "title": title, "caption": note}
         if "pdf" in self.formats:
@@ -217,7 +226,7 @@ class Figures:
             if efficiency_plot:
                 entry["single_pdfs"] = self.save_efficiency_panels(fig, name, subdir)
             else:
-                entry["single_pdfs"] = self.save_single_panels(fig, name, title, note, subdir)
+                entry["single_pdfs"] = self.save_single_panels(fig, name, title, note, subdir, scale_axis)
         self.captions.append(entry)
         plt.close(fig)
 
@@ -333,7 +342,7 @@ class Figures:
             return CODES[ds], DATA_LABELS[ds]
         raise ValueError(f"Missing subplot naming scheme: {subdir}/{name}")
 
-    def save_single_panels(self, fig, name, title, note, subdir):
+    def save_single_panels(self, fig, name, title, note, subdir, scale_axis=None):
         """Export each axis with its model identities and necessary legend.
 
         Other axes and figure decorations are hidden before applying a tight
@@ -341,8 +350,10 @@ class Figures:
         """
         dest = self.pdf_dir / self.metric / "single" / subdir / self.group_filename(name, subdir)
         dest.mkdir(parents=True, exist_ok=True)
-        axes = list(fig.axes)
+        axes = [ax for ax in fig.axes if ax is not scale_axis]
         decorations = list(fig.texts) + list(fig.legends)
+        if scale_axis is not None:
+            decorations.append(scale_axis)
         visibility = [(artist, artist.get_visible()) for artist in axes + decorations]
         singles = []
         for artist in decorations:
@@ -366,14 +377,24 @@ class Figures:
                 if subdir == "methods_by_pair":
                     legend = ax.legend(handles=self.pair_legend(name),
                         loc="lower center", bbox_to_anchor=(.5, 1.01), ncol=2, frameon=False, fontsize=11)
+                single_scale = None
+                if ax.images:
+                    single_scale = ax.inset_axes([1.055, 0, .045, 1])
+                    self.heatmap_scale(fig, ax.images[0], cax=single_scale)
                 fig.canvas.draw()
-                bbox = ax.get_tightbbox(fig.canvas.get_renderer()).transformed(fig.dpi_scale_trans.inverted())
+                renderer = fig.canvas.get_renderer()
+                bounds = [ax.get_tightbbox(renderer)]
+                if single_scale is not None:
+                    bounds.append(single_scale.get_tightbbox(renderer))
+                bbox = Bbox.union(bounds).transformed(fig.dpi_scale_trans.inverted())
                 path = dest / f"{self.panel_filename(name, subdir, slug)}.pdf"
                 fig.savefig(path, format="pdf", bbox_inches=bbox.expanded(1.035, 1.035), facecolor="white")
                 self.files.append(str(path))
                 singles.append({"panel": slug, "context": context, "pdf": str(path)})
                 if legend is not None:
                     legend.remove()
+                if single_scale is not None:
+                    single_scale.remove()
                 ax.set_title(old_title, fontsize=old_size)
                 ax.title.set_position(old_position)
         finally:
@@ -442,7 +463,7 @@ class Figures:
     def method_bars(self, ax, stats, title, source=None, labels=None, signed=False):
         stats = stats.reindex(METHODS)
         x = np.arange(len(METHODS))
-        colors = [COLORS[m] for m in METHODS]
+        colors = [BAR_COLORS[m] for m in METHODS]
         kwargs = dict(edgecolor="#333333", linewidth=.65, capsize=3,
                       error_kw={"elinewidth": 1.2, "capthick": 1.2})
         if source is None:
@@ -459,7 +480,7 @@ class Figures:
         else:
             source = source.reindex(METHODS)
             ax.bar(x - .19, source["mean"], yerr=self.error_values(source), width=.36,
-                   color=[to_rgba(c, .3) for c in colors], hatch="//", **kwargs)
+                   color=[to_rgba(c, .70) for c in colors], hatch="//", **kwargs)
             ax.bar(x + .19, stats["mean"], yerr=self.error_values(stats), width=.36,
                    color=colors, **kwargs)
         self.bar_axes(ax, title, f"Tester - trainer {self.metric_label}" if signed else self.metric_label, signed)
@@ -605,7 +626,7 @@ class Figures:
             # A drawing bound only; the exported moments remain unchanged.
             error[0] = np.minimum(error[0], values * .98)
         ax.bar(np.arange(len(METHODS)), values, width=.72, yerr=error,
-               color=[COLORS[m] for m in METHODS], edgecolor="#333333", linewidth=.65,
+               color=[BAR_COLORS[m] for m in METHODS], edgecolor="#333333", linewidth=.65,
                capsize=3, error_kw={"elinewidth": 1.2, "capthick": 1.2})
         self.bar_axes(ax, "", ylabel)
         finite = np.isfinite(values)
@@ -641,9 +662,18 @@ class Figures:
                 text, color = "-", "#777777"
             else:
                 text = f"{value:.2f}"
-                color = "white" if value < .58 else "#111111"
+                red, green, blue, _ = im.cmap(im.norm(value))
+                brightness = .2126 * red + .7152 * green + .0722 * blue
+                color = "white" if brightness < .49 else "#111111"
             ax.text(j, i, text, ha="center", va="center", color=color, fontsize=9)
         return im
+
+    def heatmap_scale(self, fig, image, **position):
+        scale = fig.colorbar(image, ticks=np.linspace(*image.get_clim(), 5), **position)
+        scale.set_label(self.metric_label)
+        scale.ax.tick_params(labelsize=9, length=3)
+        scale.outline.set_linewidth(.6)
+        return scale.ax
 
     def llm_matrices(self, df):
         data = df[(df.family == "cross_llm") & (df.role == "tester")]
@@ -703,6 +733,12 @@ class Figures:
 
     def details(self, raw, summary):
         df = raw.assign(score=raw[self.metric])
+        self.pair_method_bars(df)
+        if not self.preserve_heatmaps:
+            self.domain_details(df)
+        self.efficiency(summary)
+
+    def pair_method_bars(self, df):
         pairs = df[df.family == "cross_llm"][["trainer", "tester"]].drop_duplicates().sort_values(["trainer", "tester"])
         for trainer, tester in pairs.itertuples(index=False, name=None):
             slug = f"{MODEL_LABELS[trainer]}_to_{MODEL_LABELS[tester]}"
@@ -720,9 +756,6 @@ class Figures:
             fig._paper_legend = True
             self.save(fig, slug, f"{MODEL_LABELS[trainer]} -> {MODEL_LABELS[tester]} | held-out detector performance",
                       "Light / hatched bar = source LLM; solid bar = target LLM. Mean over valid seeds; error bars: " + self.error.upper() + ". Valid seed counts are recorded in seed_summary.csv.", "methods_by_pair")
-        if not self.preserve_heatmaps:
-            self.domain_details(df)
-        self.efficiency(summary)
 
     def domain_details(self, df, families=None):
         for family, role, subdir in [("cross_domain", "single", "domains_same_llm"),
