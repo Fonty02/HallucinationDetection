@@ -1,17 +1,4 @@
-"""Generate the cross-domain One-For-All figures used in the thesis.
-
-Unlike ``plot_cross_domain_means_complete.py`` (which averages across seeds),
-this script reproduces exactly the data reported in the thesis cross-domain
-table (Tab. cross-domain-results), i.e. **seed 42 only**, for the
-Gemma <-> Llama pair, and writes the two PDFs with the file names that
-``4_results.tex`` already references:
-
-    fig_cross_domain_gemma-2-9b-it_to_Llama-3.1-8B-Instruct.pdf
-    fig_cross_domain_Llama-3.1-8B-Instruct_to_gemma-2-9b-it.pdf
-
-Style (colors, bar layout, typography) is kept identical to
-``plot_cross_domain_means_complete.py``.
-"""
+"""Plot seed-42 One-For-All cross-domain results for Gemma and Llama."""
 
 from __future__ import annotations
 
@@ -65,7 +52,7 @@ SEED = 42
 def parse_args() -> argparse.Namespace:
     repo_root = Path(__file__).resolve().parent.parent
     parser = argparse.ArgumentParser(
-        description="Plot seed-42 cross-domain metrics for the thesis figures."
+        description="Plot seed-42 cross-domain metrics for Gemma and Llama."
     )
     parser.add_argument(
         "--csv",
@@ -76,8 +63,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--out-dir",
         type=Path,
-        default=repo_root / "Documentazione" / "images" / "grafici",
-        help="Output directory (defaults to the thesis images folder)",
+        default=repo_root / "output" / "cross_domain_seed42",
+        help="Output directory for the two PDFs",
     )
     parser.add_argument(
         "--metric",

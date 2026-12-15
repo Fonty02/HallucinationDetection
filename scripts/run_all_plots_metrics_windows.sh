@@ -24,9 +24,9 @@ for metric in "${METRICS[@]}"; do
   echo ""
   echo "=== Generazione grafici per metrica: ${metric} ==="
 
-  "${RUNNER[@]}" src/plot_classic_means.py --metric "${metric}"
+  "${RUNNER[@]}" src/plot_classic_means_complete.py --metric "${metric}"
   "${RUNNER[@]}" src/plot_classic_boxplots.py --metric "${metric}"
-  "${RUNNER[@]}" src/plot_cross_domain_means.py --metric "${metric}"
+  "${RUNNER[@]}" src/plot_cross_domain_means_complete.py --metric "${metric}"
   "${RUNNER[@]}" src/plot_cross_domain_boxplots.py --metric "${metric}"
 done
 

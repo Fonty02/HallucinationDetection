@@ -92,30 +92,18 @@ target/
 # VS code
 .vs
 
-
-# Project related
-wandb/
-models/
-artifacts/
-activation_cache/
-activation_cache_truthx/
-
-#models and vectorstore
+# Experiment artifacts
+/activation_cache/
+/saved_models/
+/results/
+/logs/
+/output/
+/scripts/O4A/generated_*/
+/scripts/O4A_experiments/generated_*/
+/scripts/PCA/generated_*/
 *.pt
 *.ckpt
 *.bin
 *.safetensors
 *.pkl
 *.pth
-
-./activation_cache/
-activation_cache
-activation_cache_truthx
-
-Documentazione/main.pdf
-Presentazione/presentazione.pdf
-logs/*
-
-saved_models
-saved_models/
-./saved_models/

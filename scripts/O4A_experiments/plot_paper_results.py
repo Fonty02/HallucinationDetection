@@ -1,6 +1,6 @@
 """Reproducible paper figures from the canonical per-seed CSV files.
 
-Never reads merged CSVs or old notebook results. See output/paper_figures/README.md.
+Uses the per-seed outputs in experiments/ and cross_domain_probers/.
 """
 from __future__ import annotations
 
