@@ -256,6 +256,8 @@ class Figures:
                 stem = overview[name]
         elif subdir == "methods_by_pair":
             stem = f"{name}_cross_LLM_methods"
+        elif subdir == "methods_aggregate":
+            stem = "all_LLM_pairs_cross_LLM_BBF_BBC_HaluEval_methods_mean_sd"
         elif subdir == "domains_same_llm":
             stem = f"{name.split('_to_')[0]}_cross_domain"
         elif subdir == "domains_by_pair":
@@ -274,10 +276,11 @@ class Figures:
     def panel_filename(self, name, subdir, panel):
         """A single PDF remains identifiable when copied out of its folder."""
         group = self.group_filename(name, subdir).removesuffix(f"_{self.metric_label}")
-        if subdir == "methods_by_pair" or name == "01_methods":
+        if subdir in {"methods_by_pair", "methods_aggregate"} or name == "01_methods":
             dataset, layer = panel.split("_", 1)
             pair = name if subdir == "methods_by_pair" else "all_LLM_pairs_cross_LLM"
-            stem = f"{pair}_{FILE_DATASETS[dataset]}_{FILE_LAYERS[layer]}_methods"
+            suffix = "_mean_sd" if subdir == "methods_aggregate" else ""
+            stem = f"{pair}_{FILE_DATASETS[dataset]}_{FILE_LAYERS[layer]}_methods{suffix}"
         elif subdir == "efficiency":
             dataset, layer, measure = panel.split("_", 2)
             stem = f"{name}_{FILE_DATASETS[dataset]}_{FILE_LAYERS[layer]}_{measure}"
@@ -324,10 +327,14 @@ class Figures:
         return ""
 
     def pair_legend(self, name):
-        trainer, tester = name.split("_to_")
+        if name == "all_LLM_pairs":
+            labels = ["Trainer LLM", "Tester LLM"]
+        else:
+            trainer, tester = name.split("_to_")
+            labels = [f"Trainer: {trainer}", f"Tester: {tester}"]
         return [
-            Patch(facecolor="white", edgecolor="#111111", hatch="//", label=f"Trainer: {trainer}"),
-            Patch(facecolor="white", edgecolor="#111111", label=f"Tester: {tester}"),
+            Patch(facecolor="white", edgecolor="#111111", hatch="//", label=labels[0]),
+            Patch(facecolor="white", edgecolor="#111111", label=labels[1]),
         ]
 
     def panel_identity(self, name, subdir, row, col):
@@ -341,7 +348,7 @@ class Figures:
             else:
                 ds, layer = DATASETS[row], self.efficiency_layers[col]
             return f"{CODES[ds]}_{layer}_efficiency", f"{FILE_DATASETS[CODES[ds]]} | {LAYER_LABELS[layer]}"
-        if subdir == "methods_by_pair" or name == "01_methods":
+        if subdir in {"methods_by_pair", "methods_aggregate"} or name == "01_methods":
             ds = DATASETS[row]
             return f"{CODES[ds]}_{LAYERS[col]}", f"{DATA_LABELS[ds]} | {LAYER_LABELS[LAYERS[col]]}"
         if subdir == "domains_by_pair":
@@ -389,13 +396,13 @@ class Figures:
                 old_size = ax.title.get_fontsize()
                 old_position = ax.title.get_position()
                 transfer = self.transfer_identity(name, subdir)
-                single_title = transfer if subdir != "methods_by_pair" else ""
+                single_title = transfer if subdir not in {"methods_by_pair", "methods_aggregate"} else ""
                 if name.startswith("02_cross_llm_method_"):
                     method = name.removeprefix("02_cross_llm_method_")
                     single_title = f"{LABELS[method]} | {context}"
                 ax.set_title(single_title, fontsize=12 if subdir in {"efficiency", "domains_same_llm", "domains_by_pair"} else 9, pad=12)
                 legend = None
-                if subdir == "methods_by_pair":
+                if subdir in {"methods_by_pair", "methods_aggregate"}:
                     legend = ax.legend(handles=self.pair_legend(name),
                         loc="lower center", bbox_to_anchor=(.5, 1.01), ncol=2, frameon=False, fontsize=11)
                 single_scale = None
@@ -801,6 +808,7 @@ class Figures:
     def details(self, raw, summary):
         df = raw.assign(score=raw[self.metric])
         self.pair_method_bars(df)
+        self.pair_method_bars_aggregate(summary)
         if not self.preserve_heatmaps:
             self.domain_details(df)
         self.efficiency(summary)
@@ -824,6 +832,51 @@ class Figures:
             fig._paper_legend = True
             self.save(fig, slug, f"{MODEL_LABELS[trainer]} -> {MODEL_LABELS[tester]} | held-out detector performance",
                       "Light / hatched bar = source LLM; solid bar = target LLM. Mean over valid seeds; error bars: " + self.error.upper() + ". Valid seed counts are recorded in seed_summary.csv.", "methods_by_pair")
+
+    def pair_method_bars_aggregate(self, summary):
+        """Compact alternative to the per-pair bar figures: same 3 x 3 layout and
+        trainer (hatched) / tester (solid) bars, averaged over all LLM pairs.
+
+        Seeds are averaged within each pair first; bars are the mean across pairs
+        and error bars the SD across pairs. Only pairs where every method has a
+        valid trainer and tester score are kept, so all bars rest on the same pairs.
+        """
+        score_col = f"{self.metric}_mean"
+        data = summary[summary.family == "cross_llm"]
+        fig, axes = plt.subplots(3, 3, figsize=(18, 13))
+        rows, n_pairs = [], []
+        for i, dataset in enumerate(DATASETS):
+            for j, layer in enumerate(LAYERS):
+                part = data[(data.train_dataset == dataset) & (data.layer_type == layer)
+                            & data.role.isin(["trainer", "tester"])]
+                table = part.set_index(["trainer", "tester", "role", "method"])[score_col].unstack(["role", "method"])
+                table = table.reindex(columns=pd.MultiIndex.from_product([["trainer", "tester"], METHODS]))
+                table = table[np.isfinite(table).all(axis=1)]
+                if table.empty:
+                    raise ValueError(f"No complete LLM pair for {dataset} | {layer}")
+                n_pairs.append(len(table))
+                stats = {}
+                for role in ["trainer", "tester"]:
+                    values = table[role]
+                    stats[role] = pd.DataFrame({"mean": values.mean(), "std": values.std(ddof=1),
+                                                "count": values.count()})
+                    stats[role]["ci95"] = t.ppf(.975, stats[role]["count"] - 1) * stats[role]["std"] / np.sqrt(stats[role]["count"])
+                    for m in METHODS:
+                        rows.append({"dataset": dataset, "layer_type": layer, "role": role, "method": m,
+                                     "n_pairs": len(table), "mean": stats[role].loc[m, "mean"],
+                                     "sd": stats[role].loc[m, "std"], "ci95": stats[role].loc[m, "ci95"]})
+                self.method_bars(axes[i, j], stats["tester"], f"{DATA_LABELS[dataset]} | {LAYER_LABELS[layer]}",
+                                 stats["trainer"])
+        pd.DataFrame(rows).to_csv(self.output / self.metric / "methods_aggregate.csv", index=False)
+        self.aggregate_pairs = max(n_pairs)
+        fig.legend(handles=self.pair_legend("all_LLM_pairs"), loc="upper center",
+                   bbox_to_anchor=(.5, .995), ncol=2, frameon=False, fontsize=13)
+        fig._paper_legend = True
+        error = "SD" if self.error == "sd" else "95% CI"
+        note = (f"Mean over all LLM pairs (n = {self.aggregate_pairs}; seeds averaged within each pair). "
+                f"Hatched bar = source (trainer) LLM; solid bar = target (tester) LLM. Error bars: {error} across pairs.")
+        self.save(fig, "all_LLM_pairs", f"All LLM pairs | held-out detector performance, mean ± {error}",
+                  note, "methods_aggregate")
 
     def domain_details(self, df, families=None):
         for family, role, subdir in [("cross_domain", "single", "domains_same_llm"),

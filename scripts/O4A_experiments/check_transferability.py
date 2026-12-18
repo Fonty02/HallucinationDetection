@@ -203,6 +203,39 @@ def latex_table(summary, metric, ks):
     return "\n".join([*lines, r"\bottomrule", r"\end{tabular}", r"\end{table}"]) + "\n"
 
 
+def latex_table_family_mean(summary, metric, ks):
+    """Like latex_table, but each cell is the mean of the method's shares over the three settings."""
+    cells = {(s["family"], s["group"], s["k"]): s for s in summary
+             if s["metric"] == metric and s["group_by"] == "method"}
+
+    def shares(method, k):
+        """(mean transferable share, mean transferable-and-beats-trivial share) over the settings."""
+        members = [cells[family, method, k] for family in FAMILIES]
+        return (mean(s["share"] for s in members),
+                mean(s["transferable_and_beats_trivial"] / s["total"] for s in members))
+
+    lines = [
+        r"\begin{table}[t]", r"\centering", r"\footnotesize", *HIGHLIGHT,
+        rf"\caption{{Transferable configurations (\%) by {METRICS[metric]} for each retention threshold $K$, "
+        r"averaged over the cross-LLM, cross-type and cross-LLM-and-type settings. "
+        r"Parentheses: share that is transferable and also outperforms a trivial detector "
+        + (r"(always predicting a hallucination)" if metric == "f1" else r"(AUROC 0.5)")
+        + r". Means over seeds. Bold: highest transferable share for each $K$.}",
+        rf"\label{{tab:transferability-{metric}-avg}}",
+        rf"\begin{{tabular}}{{@{{}}l{'c' * len(ks)}@{{}}}}", r"\toprule",
+        " & ".join(["", *(f"$K={k:g}$" for k in ks)]) + r" \\", r"\midrule",
+    ]
+    for label in METHODS.values():
+        row = [label]
+        for k in ks:
+            share, informative = shares(label, k)
+            text = f"{100 * share:.1f} ({100 * informative:.1f})"
+            best = max(shares(m, k)[0] for m in METHODS.values())
+            row.append(rf"\transferBestScore{{{text}}}" if best > 0 and math.isclose(share, best) else text)
+        lines.append(" & ".join(row) + r" \\")
+    return "\n".join([*lines, r"\bottomrule", r"\end{tabular}", r"\end{table}"]) + "\n"
+
+
 def write_csv(path, rows):
     with path.open("w", newline="", encoding="utf-8") as stream:
         writer = csv.DictWriter(stream, fieldnames=list(rows[0]))
@@ -226,7 +259,8 @@ def main():
     parser.add_argument("--output-dir", type=Path, default=ROOT / "output/transferability",
                         help="Where the per-configuration and summary CSVs are written.")
     parser.add_argument("--latex", type=Path, default=ROOT / "generated/transferability.tex",
-                        help="Output LaTeX file with one table per metric.")
+                        help="Output LaTeX file with one table per metric. A second file with an _avg suffix "
+                             "holds the tables averaged over the three settings.")
     args = parser.parse_args()
     ks = sorted(set(args.ks))
 
@@ -237,6 +271,9 @@ def main():
     write_csv(args.output_dir / "configurations.csv", records)
     write_csv(args.output_dir / "summary.csv", summary)
     args.latex.write_text("\n".join(latex_table(summary, metric, ks) for metric in METRICS), encoding="utf-8")
+    avg_latex = args.latex.with_name(f"{args.latex.stem}_avg{args.latex.suffix}")
+    avg_latex.write_text("\n".join(latex_table_family_mean(summary, metric, ks) for metric in METRICS),
+                         encoding="utf-8")
 
     for metric, metric_label in METRICS.items():
         print(f"\n{metric_label}: transferable / total (in brackets: also better than a trivial detector)")
@@ -245,7 +282,7 @@ def main():
             for s in sorted(rows, key=lambda s: s["k"]):
                 print(f"  {title:<20} K={s['k']:<5g} {s['transferable']:>4}/{s['total']:<4} "
                       f"{100 * s['share']:5.1f}%  [{s['transferable_and_beats_trivial']}]")
-    print(f"\nWrote {args.output_dir / 'configurations.csv'}, {args.output_dir / 'summary.csv'} and {args.latex}")
+    print(f"\nWrote {args.output_dir / 'configurations.csv'}, {args.output_dir / 'summary.csv'}, {args.latex} and {avg_latex}")
 
 
 if __name__ == "__main__":

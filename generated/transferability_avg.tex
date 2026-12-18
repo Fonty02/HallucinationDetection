@@ -1,0 +1,47 @@
+\begin{table}[t]
+\centering
+\footnotesize
+\definecolor{transferModel}{HTML}{E4F1EC}
+\definecolor{transferBest}{HTML}{007D5B}
+\providecommand{\transferBestScore}[1]{\cellcolor{transferModel}\textcolor{transferBest}{\textbf{#1}}}
+\caption{Transferable configurations (\%) by F1 for each retention threshold $K$, averaged over the cross-LLM, cross-type and cross-LLM-and-type settings. Parentheses: share that is transferable and also outperforms a trivial detector (always predicting a hallucination). Means over seeds. Bold: highest transferable share for each $K$.}
+\label{tab:transferability-f1-avg}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+ & $K=0.8$ & $K=0.85$ & $K=0.9$ & $K=0.95$ & $K=1$ \\
+\midrule
+LA-LP & 27.3 (16.5) & 23.9 (15.3) & 20.1 (12.2) & 14.2 (6.9) & 9.7 (3.2) \\
+Procrustes & 23.5 (14.5) & 19.0 (12.3) & 16.2 (9.6) & 13.9 (7.3) & 10.5 (4.5) \\
+CKA & 25.2 (14.7) & 21.3 (13.0) & 18.2 (10.2) & 13.6 (6.9) & 10.8 (4.2) \\
+CCA & 16.5 (3.9) & 12.0 (3.1) & 11.3 (2.8) & 9.4 (1.4) & 7.4 (0.5) \\
+NA-LP & 22.5 (11.4) & 16.8 (8.2) & 14.5 (6.9) & 10.8 (4.0) & 8.3 (2.5) \\
+NA-NP & 22.4 (10.5) & 17.1 (7.9) & 14.5 (5.6) & 9.6 (2.6) & 8.2 (1.5) \\
+AEA-NP & 21.9 (6.0) & 17.1 (4.3) & 13.9 (2.6) & 12.0 (1.7) & 10.5 (1.4) \\
+JL & \transferBestScore{40.7 (32.4)} & \transferBestScore{37.3 (29.3)} & \transferBestScore{32.7 (25.6)} & \transferBestScore{29.5 (22.4)} & \transferBestScore{24.7 (18.7)} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\footnotesize
+\definecolor{transferModel}{HTML}{E4F1EC}
+\definecolor{transferBest}{HTML}{007D5B}
+\providecommand{\transferBestScore}[1]{\cellcolor{transferModel}\textcolor{transferBest}{\textbf{#1}}}
+\caption{Transferable configurations (\%) by AUROC for each retention threshold $K$, averaged over the cross-LLM, cross-type and cross-LLM-and-type settings. Parentheses: share that is transferable and also outperforms a trivial detector (AUROC 0.5). Means over seeds. Bold: highest transferable share for each $K$.}
+\label{tab:transferability-auroc-avg}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+ & $K=0.8$ & $K=0.85$ & $K=0.9$ & $K=0.95$ & $K=1$ \\
+\midrule
+LA-LP & 40.1 (36.3) & 35.0 (31.6) & 29.5 (28.9) & 20.1 (20.1) & 8.6 (8.6) \\
+Procrustes & 35.2 (31.6) & 29.6 (26.9) & 25.0 (24.4) & 16.0 (16.0) & 10.5 (10.5) \\
+CKA & 35.2 (31.6) & 29.6 (26.9) & 25.0 (24.4) & 16.0 (16.0) & 10.5 (10.5) \\
+CCA & 29.0 (22.4) & 21.1 (15.1) & 13.0 (11.0) & 4.2 (4.2) & 2.0 (2.0) \\
+NA-LP & 35.6 (32.1) & 30.6 (27.3) & 22.5 (21.8) & 13.6 (13.6) & 6.9 (6.9) \\
+NA-NP & 46.1 (41.2) & 36.1 (33.0) & 27.9 (26.1) & 20.1 (20.1) & 10.2 (10.2) \\
+AEA-NP & 43.7 (35.5) & 38.6 (32.1) & 25.6 (22.8) & 17.0 (16.0) & 7.7 (7.7) \\
+JL & \transferBestScore{59.0 (55.7)} & \transferBestScore{54.9 (52.2)} & \transferBestScore{48.8 (46.6)} & \transferBestScore{38.3 (38.3)} & \transferBestScore{26.2 (26.2)} \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -7,7 +7,9 @@ averaged within each configuration first (the *_mean columns of
 seed_summary.csv). Only pairs where every method has a valid score and cost are
 counted, so all methods share the same denominator.
 
-Writes one LaTeX table (a block per activation type, or only --layer) plus a CSV of the counts.
+Writes one LaTeX table (a block per activation type, or only --layer) plus a CSV of the counts. Without
+--layer it also writes, with an _avg suffix, a table whose cells are the mean of the per-activation-type
+percentages.
 """
 from __future__ import annotations
 
@@ -58,26 +60,30 @@ def pareto_counts(summary, metric, layer):
 
 
 def layer_rows(counts, groups):
-    """Method rows for one activation type; the column maximum is highlighted."""
+    """Method rows for one activation type, or the mean over the activation types in counts.
+
+    The percentage is computed per activation type (Total pools the datasets: total hits / total
+    pairs), then averaged over activation types. The column maximum is highlighted.
+    """
     columns = []
     for dataset, _ in groups:
         for cost in COSTS:
-            if dataset == "total":
-                # Pooled over datasets: total hits / total pairs.
-                part = counts[counts.cost == cost].groupby("method")[["pareto_pairs", "n_pairs"]].sum()
-            else:
-                part = counts[(counts.dataset == dataset) & (counts.cost == cost)].set_index("method")
-            columns.append(part.reindex(METHODS))
+            part = counts[counts.cost == cost]
+            if dataset != "total":
+                part = part[part.dataset == dataset]
+            sums = part.groupby(["layer_type", "method"])[["pareto_pairs", "n_pairs"]].sum()
+            percent = 100 * sums.pareto_pairs / sums.n_pairs
+            columns.append(percent.groupby("method").mean().reindex(METHODS))
 
     def cell(column, method):
-        k, n = int(column.loc[method, "pareto_pairs"]), int(column.loc[method, "n_pairs"])
-        text = f"{100 * k / n:.0f}\\%"
-        return rf"\transferBestScore{{{text}}}" if k == column.pareto_pairs.max() and k > 0 else text
+        text = f"{column[method]:.0f}\\%"
+        best = column.max()
+        return rf"\transferBestScore{{{text}}}" if best > 0 and np.isclose(column[method], best) else text
 
     return [" & ".join([LABELS[m]] + [cell(column, m) for column in columns]) + r" \\" for m in METHODS]
 
 
-def latex_table(counts, layers, metric_label):
+def latex_table(counts, layers, metric_label, average=False):
     """One table: a block of method rows per activation type, (dataset, cost) columns."""
     groups = [(d, DATASET_HEADERS[d]) for d in DATASETS] + [("total", "Total")]
     width = 1 + 2 * len(groups)
@@ -86,20 +92,27 @@ def latex_table(counts, layers, metric_label):
     rules = "".join(rf"\cmidrule(lr){{{2 + 2 * i}-{3 + 2 * i}}}" for i in range(len(groups)))
     sub = " & ".join([r"\textbf{Method}"] + [COSTS[c][1] for _ in groups for c in COSTS])
     body = []
-    for i, layer in enumerate(layers):
+    if average:
+        body += layer_rows(counts, groups)
+    for i, layer in enumerate([] if average else layers):
         if len(layers) > 1:
             if i:
                 body.append(r"\midrule")
             body.append(rf"\multicolumn{{{width}}}{{@{{}}l}}{{\textit{{{LAYER_LABELS[layer]}}}}} \\")
         body += layer_rows(counts[counts.layer_type == layer], groups)
     n_pairs = int(counts.n_pairs.max())
-    scope = "" if len(layers) > 1 else (
-        f", {LAYER_LABELS[layers[0]] if layers[0] == 'mlp' else LAYER_LABELS[layers[0]].lower()} activations")
-    caption = (f"Percentage of cross-LLM pairs ($n = {n_pairs}$ per dataset; Total pools the three datasets) "
+    if average:
+        scope = ", averaged over the attention, hidden-state and MLP activation types"
+    elif len(layers) > 1:
+        scope = ""
+    else:
+        scope = f", {LAYER_LABELS[layers[0]] if layers[0] == 'mlp' else LAYER_LABELS[layers[0]].lower()} activations"
+    per = " per dataset and activation type" if average else " per dataset"
+    caption = (f"Percentage of cross-LLM pairs ($n = {n_pairs}${per}; Total pools the three datasets) "
                f"in which each method is Pareto-optimal "
                f"(tester {metric_label} vs.\\ training time or parameter count){scope}. "
-               f"Bold: column maximum{' within each activation type' if len(layers) > 1 else ''}.")
-    label = "tab:pareto" if len(layers) > 1 else f"tab:pareto-{layers[0]}"
+               f"Bold: column maximum{' within each activation type' if len(layers) > 1 and not average else ''}.")
+    label = "tab:pareto-avg" if average else "tab:pareto" if len(layers) > 1 else f"tab:pareto-{layers[0]}"
     return "\n".join([
         r"\begin{table}[t]", r"\centering", r"\small", *HIGHLIGHT,
         rf"\caption{{{caption}}}", rf"\label{{{label}}}",
@@ -127,12 +140,16 @@ def main():
     output = args.output or ROOT / "generated" / (
         f"pareto_optimality_{args.metric}{'_' + args.layer if args.layer else ''}.tex")
     counts = pd.concat([pareto_counts(summary, args.metric, layer) for layer in layers], ignore_index=True)
-    table = latex_table(counts, layers, metric_label)
+    header = ("% Generated by scripts/O4A_experiments/generate_pareto_table.py\n"
+              "% Requires \\usepackage{booktabs} and \\usepackage[table]{xcolor}\n\n")
     output.parent.mkdir(parents=True, exist_ok=True)
-    output.write_text("% Generated by scripts/O4A_experiments/generate_pareto_table.py\n"
-                      "% Requires \\usepackage{booktabs} and \\usepackage[table]{xcolor}\n\n" + table + "\n", encoding="utf-8")
+    output.write_text(header + latex_table(counts, layers, metric_label) + "\n", encoding="utf-8")
     counts.to_csv(output.with_suffix(".csv"), index=False)
     print(f"Wrote the table to {output} and counts to {output.with_suffix('.csv')}")
+    if len(layers) > 1:
+        average = output.with_name(f"{output.stem}_avg{output.suffix}")
+        average.write_text(header + latex_table(counts, layers, metric_label, average=True) + "\n", encoding="utf-8")
+        print(f"Wrote the table averaged over activation types to {average}")
 
 
 if __name__ == "__main__":
