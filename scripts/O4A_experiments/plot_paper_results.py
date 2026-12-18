@@ -29,8 +29,6 @@ LABELS = dict(zip(METHODS, ["LA-LP", "Procrustes", "CKA", "CCA",
 EFFICIENCY_MARKERS = dict(zip(METHODS, ["o", "s", "^", "v", "D", "P", "X", "*"]))
 SINGLE_LABELS = LABELS
 SHORT = LABELS
-COLORS = dict(zip(METHODS, ["#767676", "#CFCECE", "#AADCA9", "#E9A6A1",
-                           "#42949E", "#B64342", "#9A4D8E", "#0F4D92"]))
 BAR_COLORS = dict(zip(METHODS, ["#FF6D00", "#F2C400", "#00B94D", "#F51A31",
                                "#00BFED", "#EC00B3", "#8215FC", "#0054FF"]))
 MODELS = ["Falcon3-7B-Base", "gemma-2-9b-it", "Llama-3.1-8B-Instruct", "Qwen2.5-7B"]
@@ -46,6 +44,7 @@ SEEDS = [2, 4, 24, 42, 64, 67, 104, 123, 420, 511]
 METRICS = ["accuracy", "precision", "recall", "f1", "auroc"]
 KEYS = ["family", "trainer", "tester", "train_dataset", "eval_dataset", "layer_type", "method", "role"]
 CONFIG_KEYS = KEYS[:-2]
+EFFICIENCY_SUBDIRS = {"efficiency", "efficiency_aggregate"}
 COSTS = ["detector_params", "aligner_params", "ae_trainer_params", "ae_tester_params",
          "detector_time_s", "aligner_time_s", "ae_trainer_time_s", "ae_tester_time_s"]
 
@@ -184,6 +183,7 @@ class Figures:
         self.files, self.captions, self.panels = [], [], []
         self.preserve_heatmaps = False
         self.reuse_groups = False
+        self.efficiency_layers = LAYERS
         self.metric_label = "F1" if metric == "f1" else "AUROC" if metric == "auroc" else metric.capitalize()
         plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 10,
                              "axes.spines.top": False, "axes.spines.right": False,
@@ -194,16 +194,21 @@ class Figures:
         # Identify training and evaluation models without explanatory captions.
         transfer = self.transfer_identity(name, subdir)
         has_legend = getattr(fig, "_paper_legend", False)
-        efficiency_plot = subdir == "efficiency" or name == "08_efficiency"
+        efficiency_plot = subdir in EFFICIENCY_SUBDIRS or name == "08_efficiency"
         if transfer and (not has_legend or efficiency_plot):
             fig.text(.5, .99, transfer, ha="center", va="top",
-                     fontsize=18 if subdir in {"domains_same_llm", "domains_by_pair", "efficiency"} else 11)
-        top = (.90 if subdir == "efficiency" else .78) if efficiency_plot else .90 if transfer and not has_legend else .94 if has_legend else 1
+                     fontsize=18 if subdir in {"domains_same_llm", "domains_by_pair"} | EFFICIENCY_SUBDIRS else 11)
+        tall = fig.get_figheight() >= 10
+        top = (.90 if tall else .76) if subdir in EFFICIENCY_SUBDIRS else .78 if efficiency_plot else .90 if transfer and not has_legend else .94 if has_legend else 1
         if subdir in {"domains_same_llm", "domains_by_pair"}:
             top = .94
         heatmap_axes = [ax for ax in fig.axes if ax.images]
         if efficiency_plot:
-            fig.subplots_adjust(left=.10, right=.95, bottom=.08, top=top)
+            bottom = .08 if tall else .14
+            if subdir == "efficiency_aggregate":  # room for the Pareto-count boxes
+                bottom = .10 if tall else .30
+            fig.subplots_adjust(left=.10 if tall else .05, right=.95 if tall else .98,
+                                bottom=bottom, top=top)
         else:
             fig.tight_layout(rect=(0, 0, .94 if heatmap_axes else 1, top))
         scale_axis = None
@@ -256,7 +261,12 @@ class Figures:
         elif subdir == "domains_by_pair":
             stem = f"{name}_cross_domain"
         elif subdir == "efficiency":
-            stem = f"{name}_BBF_BBC_HaluEval_efficiency"
+            layers = "" if len(self.efficiency_layers) > 1 else f"_{FILE_LAYERS[self.efficiency_layers[0]]}"
+            stem = f"{name}_BBF_BBC_HaluEval{layers}_efficiency"
+        elif subdir == "efficiency_aggregate":
+            layers = "" if len(self.efficiency_layers) > 1 else f"_{FILE_LAYERS[self.efficiency_layers[0]]}"
+            variant = "_pair_normalized" if name.endswith("_normalized") else ""
+            stem = f"all_LLM_pairs_cross_LLM_BBF_BBC_HaluEval{layers}_efficiency_mean_sd{variant}"
         else:
             raise ValueError(f"Unknown figure family: {subdir}")
         return f"{stem}_{self.metric_label}"
@@ -271,6 +281,10 @@ class Figures:
         elif subdir == "efficiency":
             dataset, layer, measure = panel.split("_", 2)
             stem = f"{name}_{FILE_DATASETS[dataset]}_{FILE_LAYERS[layer]}_{measure}"
+        elif subdir == "efficiency_aggregate":
+            dataset, layer, _ = panel.split("_", 2)
+            variant = "_pair_normalized" if name.endswith("_normalized") else ""
+            stem = f"all_LLM_pairs_cross_LLM_{FILE_DATASETS[dataset]}_{FILE_LAYERS[layer]}_efficiency_mean_sd{variant}"
         elif subdir == "domains_by_pair":
             role, layer = panel.split("_", 1)
             stem = f"{group}_{'trainer' if role == 'source' else 'tester'}_{FILE_LAYERS[layer]}"
@@ -294,6 +308,8 @@ class Figures:
         """Model names for plots that collapse the Trainer/Tester dimensions."""
         if subdir == "domains_same_llm":
             return name.split("_to_")[0]
+        if subdir == "efficiency_aggregate":
+            return f"All LLM pairs (n = {self.aggregate_pairs}): mean ± SD across pairs"
         if subdir in {"methods_by_pair", "domains_by_pair", "efficiency"}:
             trainer, tester = name.split("_to_")
             tester = tester.split("_")[0]
@@ -317,9 +333,14 @@ class Figures:
     def panel_identity(self, name, subdir, row, col):
         """Stable, semantic filenames for every subplot in a figure group."""
         costs = ["performance", "parameters", "training_time"]
-        if subdir == "efficiency":
-            ds = DATASETS[row]
-            return f"{CODES[ds]}_{LAYERS[col]}_efficiency", f"{FILE_DATASETS[CODES[ds]]} | {LAYER_LABELS[LAYERS[col]]}"
+        if subdir in EFFICIENCY_SUBDIRS:
+            if len(self.efficiency_layers) == 1:
+                ds, layer = DATASETS[col], self.efficiency_layers[0]
+                # The activation is stated in the caption, not on the plot.
+                return f"{CODES[ds]}_{layer}_efficiency", FILE_DATASETS[CODES[ds]]
+            else:
+                ds, layer = DATASETS[row], self.efficiency_layers[col]
+            return f"{CODES[ds]}_{layer}_efficiency", f"{FILE_DATASETS[CODES[ds]]} | {LAYER_LABELS[layer]}"
         if subdir == "methods_by_pair" or name == "01_methods":
             ds = DATASETS[row]
             return f"{CODES[ds]}_{LAYERS[col]}", f"{DATA_LABELS[ds]} | {LAYER_LABELS[LAYERS[col]]}"
@@ -424,8 +445,12 @@ class Figures:
             heading = fig.text(center, max(pos.y1 for pos in positions) + .18 / fig.get_figheight(),
                                f"{self.transfer_identity(name, subdir)}\n{context}",
                                ha="center", va="bottom", fontsize=12)
+            fig.canvas.draw()
+            # Put the legend under everything drawn below the axes (labels, count boxes).
+            lowest = min(ax.get_tightbbox(fig.canvas.get_renderer()).y0 for ax in (left, right))
+            lowest = fig.transFigure.inverted().transform((0, lowest))[1]
             legend = fig.legend(handles=self.efficiency_legend(), loc="upper center", ncol=5,
-                                bbox_to_anchor=(center, min(pos.y0 for pos in positions) - .54 / fig.get_figheight()),
+                                bbox_to_anchor=(center, lowest - .12 / fig.get_figheight()),
                                 frameon=False, fontsize=9, columnspacing=1.1, handletextpad=.45)
             fig.canvas.draw()
             renderer = fig.canvas.get_renderer()
@@ -554,10 +579,10 @@ class Figures:
 
     def efficiency_legend(self):
         methods = [Line2D([], [], marker=EFFICIENCY_MARKERS[method], linestyle="none",
-                          markerfacecolor=COLORS[method], markeredgecolor="#333333",
-                          markersize=7, label=LABELS[method]) for method in METHODS]
+                          markerfacecolor=BAR_COLORS[method], markeredgecolor="#333333",
+                          markersize=9, label=LABELS[method]) for method in METHODS]
         return methods + [Line2D([], [], color="#25354b", linestyle="--", marker="o",
-                                 markerfacecolor="none", markersize=8, label="Pareto frontier")]
+                                 markerfacecolor="none", markersize=10, label="Pareto frontier")]
 
     def add_efficiency_legend(self, fig):
         fig.legend(handles=self.efficiency_legend(), loc="upper center",
@@ -565,32 +590,45 @@ class Figures:
                    ncol=9, frameon=False, fontsize=11, columnspacing=1.2, handletextpad=.45)
         fig._paper_legend = True
 
-    def efficiency_comparison(self, fig, slot, times, params, scores, title):
+    def efficiency_comparison(self, fig, slot, times, params, scores, title, score_err=None,
+                              time_err=None, param_err=None, pareto_counts=None, ylabel=None,
+                              normalized=False):
+        """Score vs training time and vs parameters, with a Pareto frontier per cost.
+
+        Optional arguments (aggregate figure only): score_err is a symmetric SD per
+        method; time_err/param_err are DataFrames of lower/upper deltas per method;
+        pareto_counts maps "time"/"params" to (counts per method, number of pairs).
+        """
         pair = slot.subgridspec(1, 2, wspace=.16)
         left = fig.add_subplot(pair[0, 0])
         right = fig.add_subplot(pair[0, 1], sharey=left)
         left.set_title(title, fontsize=12, fontweight="bold", loc="left", pad=10)
-        left.set_ylabel(f"Tester {self.metric_label}")
+        left.set_ylabel(ylabel or f"Tester {self.metric_label}", fontsize=14)
         right.tick_params(axis="y", labelleft=False)
 
         valid_scores = scores[np.isfinite(scores)]
         if valid_scores.empty:
             raise ValueError(f"No valid efficiency scores for {title}")
-        low, high = float(valid_scores.min()), float(valid_scores.max())
+        spread = 0 if score_err is None else score_err.reindex(valid_scores.index).fillna(0)
+        low, high = float((valid_scores - spread).min()), float((valid_scores + spread).max())
         padding = max(.035, (high - low) * .10)
-        left.set_ylim(max(-.02, low - padding), min(1.02, high + padding))
+        if normalized:
+            left.set_ylim(low - padding, high + padding)
+            left.axhline(0, color="#999999", linewidth=.8, zorder=1)
+        else:
+            left.set_ylim(max(-.02, low - padding), min(1.02, high + padding))
         left.yaxis.set_major_locator(matplotlib.ticker.MaxNLocator(5, prune="both"))
 
-        for ax, cost, label, unit in [
-            (left, times, "Training time", "s"),
-            (right, params / 1e6, "Parameters", "M"),
+        for ax, cost, label, unit, cost_err, key in [
+            (left, times, "Training time", "s", time_err, "time"),
+            (right, params / 1e6, "Parameters", "M", None if param_err is None else param_err / 1e6, "params"),
         ]:
             points = pd.DataFrame({"cost": cost, "score": scores}).reindex(METHODS)
             points = points[np.isfinite(points).all(axis=1) & (points.cost >= 0)]
             log_scale = not points.empty and points.cost.min() > 0
             scale_note = ", log" if log_scale else ""
-            ax.set_xlabel(f"{label} ({unit}{scale_note})")
-            ax.tick_params(labelsize=9)
+            ax.set_xlabel(f"{label} ({unit}{scale_note})", fontsize=14)
+            ax.tick_params(labelsize=12)
             ax.grid(alpha=.22, linewidth=.55)
             ax.set_axisbelow(True)
             if points.empty:
@@ -598,20 +636,49 @@ class Figures:
                 continue
             if log_scale:
                 ax.set_xscale("log")
-                ax.xaxis.set_major_locator(matplotlib.ticker.LogLocator(base=10, subs=(1, 2, 5), numticks=7))
                 ax.xaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda x, _: f"{x:g}"))
                 ax.xaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
             else:
                 ax.xaxis.set_major_locator(matplotlib.ticker.MaxNLocator(5))
             ax.margins(x=.12)
             for method, (cost_value, score) in points.iterrows():
-                ax.scatter(cost_value, score, s=43, marker=EFFICIENCY_MARKERS[method],
-                           color=COLORS[method], edgecolors="#333333", linewidths=.6, zorder=3)
+                if score_err is not None or cost_err is not None:
+                    xerr = None if cost_err is None else [[cost_err.loc[method, "lower"]], [cost_err.loc[method, "upper"]]]
+                    yerr = None if score_err is None else [score_err.get(method, 0)]
+                    ax.errorbar(cost_value, score, xerr=xerr, yerr=yerr, fmt="none",
+                                ecolor=BAR_COLORS[method], elinewidth=1.3, capsize=3, alpha=.85, zorder=2.5)
+                ax.scatter(cost_value, score, s=110, marker=EFFICIENCY_MARKERS[method],
+                           color=BAR_COLORS[method], edgecolors="#333333", linewidths=.6, zorder=3)
             frontier = pareto_points(points.itertuples(index=False, name=None))
             x, y = zip(*frontier)
             ax.step((*x, points.cost.max()), (*y, y[-1]), where="post",
                     color="#25354b", linestyle="--", linewidth=1.1, zorder=2)
-            ax.scatter(x, y, s=110, facecolors="none", edgecolors="#25354b", linewidths=1.1, zorder=4)
+            ax.scatter(x, y, s=260, facecolors="none", edgecolors="#25354b", linewidths=1.3, zorder=4)
+            if cost_err is not None:
+                # errorbar() registers bogus data limits on log axes; set them from the bars.
+                lows = points.cost - cost_err.reindex(points.index)["lower"]
+                highs = points.cost + cost_err.reindex(points.index)["upper"]
+                low_x, high_x = float(lows.min()), float(highs.max())
+                if log_scale and low_x > 0:
+                    ax.set_xlim(low_x / 10 ** (.08 * np.log10(high_x / low_x) + .05),
+                                high_x * 10 ** (.08 * np.log10(high_x / low_x) + .05))
+                elif not log_scale:
+                    pad = (high_x - low_x) * .08 or 1
+                    ax.set_xlim(low_x - pad, high_x + pad)
+            if log_scale:
+                # Fewer ticks when error bars stretch the axis over several decades.
+                low_x, high_x = ax.get_xlim()
+                decades = np.log10(high_x / low_x)
+                subs = (1, 2, 5) if decades <= 1.6 else (1, 3) if decades <= 2.6 else (1,)
+                ax.xaxis.set_major_locator(matplotlib.ticker.LogLocator(base=10, subs=subs, numticks=7))
+            if pareto_counts is not None:
+                # Below the axis, so the counts never cover a data point.
+                counts, n_pairs = pareto_counts[key]
+                items = [f"{LABELS[m]} {int(c)}/{n_pairs}" for m, c in counts.sort_values(ascending=False).items() if c > 0]
+                lines = ["  ·  ".join(items[i:i + 3]) for i in range(0, len(items), 3)]
+                ax.text(.5, -.30, "Pareto-optimal in:\n" + "\n".join(lines), transform=ax.transAxes,
+                        ha="center", va="top", fontsize=10, linespacing=1.35,
+                        bbox=dict(boxstyle="round,pad=.35", facecolor="#f6f6f6", edgecolor="#cccccc"))
 
     def cost_bars(self, ax, means, errors, ylabel, parameter_cost=False, log=False, ranges=None):
         divisor = 1e6 if parameter_cost else 1
@@ -737,6 +804,7 @@ class Figures:
         if not self.preserve_heatmaps:
             self.domain_details(df)
         self.efficiency(summary)
+        self.efficiency_aggregate(summary)
 
     def pair_method_bars(self, df):
         pairs = df[df.family == "cross_llm"][["trainer", "tester"]].drop_duplicates().sort_values(["trainer", "tester"])
@@ -786,15 +854,20 @@ class Figures:
 
     def efficiency(self, summary):
         data = summary[(summary.family == "cross_llm") & (summary.role == "tester")]
+        layers = self.efficiency_layers
+        single = len(layers) == 1
         for (trainer, tester), group in data.groupby(["trainer", "tester"]):
-            fig = plt.figure(figsize=(23, 12))
-            grid = fig.add_gridspec(3, 3, wspace=.28, hspace=.45)
+            # One activation: datasets side by side in a single row.
+            fig = plt.figure(figsize=(23, 6) if single else (23, 12))
+            grid = (fig.add_gridspec(1, 3, wspace=.28) if single
+                    else fig.add_gridspec(3, len(layers), wspace=.28, hspace=.45))
             incomplete, varying = False, False
             for i, dataset in enumerate(DATASETS):
-                for j, layer in enumerate(LAYERS):
+                for j, layer in enumerate(layers):
+                    slot = grid[0, i] if single else grid[i, j]
                     part = group[(group.train_dataset == dataset) & (group.layer_type == layer)].set_index("method").reindex(METHODS)
-                    context = f"{FILE_DATASETS[CODES[dataset]]} | {LAYER_LABELS[layer]}"
-                    self.efficiency_comparison(fig, grid[i, j], part.total_train_time_s_mean,
+                    context = FILE_DATASETS[CODES[dataset]] if single else f"{FILE_DATASETS[CODES[dataset]]} | {LAYER_LABELS[layer]}"
+                    self.efficiency_comparison(fig, slot, part.total_train_time_s_mean,
                                                part.total_params_mean, part[f"{self.metric}_mean"], context)
                     incomplete |= bool((part[f"{self.metric}_n"] < len(SEEDS)).any())
                     varying |= bool((~part.params_constant).any())
@@ -805,8 +878,103 @@ class Figures:
                     "non-dominated point; the dashed step shows the best observed score at each cost budget.")
             if incomplete: note += " CCA has incomplete seeds (see CSV for n)."
             if varying: note += " CCA uses mean parameter count; observed min/max are in seed_summary.csv."
+            scope = f" | {LAYER_LABELS[layers[0]]}" if single else ""
             self.save(fig, f"{MODEL_LABELS[trainer]}_to_{MODEL_LABELS[tester]}",
-                      f"Efficiency | {MODEL_LABELS[trainer]} -> {MODEL_LABELS[tester]} | BBF, BBC, HaluEval", note, "efficiency")
+                      f"Efficiency | {MODEL_LABELS[trainer]} -> {MODEL_LABELS[tester]} | BBF, BBC, HaluEval{scope}", note, "efficiency")
+
+
+    def efficiency_aggregate(self, summary):
+        """Alternative to the per-pair efficiency figures: every method averaged over
+        all LLM pairs, so the result does not rest on a single (trainer, tester) pair.
+
+        Seeds are averaged within each pair first; the error bars are the SD across
+        pairs. Costs use a geometric mean and a multiplicative SD (symmetric on the
+        log axes). The boxes count, per cost, in how many pairs each method is on
+        that pair's Pareto frontier. Two variants are exported: raw tester scores,
+        and scores minus the pair's mean over methods (removes pair difficulty, so
+        the bars show how consistently a method ranks). Both are written to
+        efficiency_aggregate/ and never replace the per-pair figures.
+        """
+        score_col = f"{self.metric}_mean"
+        data = summary[(summary.family == "cross_llm") & (summary.role == "tester")]
+        layers = self.efficiency_layers
+        single = len(layers) == 1
+        cells, rows = {}, []
+        for dataset in DATASETS:
+            for layer in layers:
+                part = data[(data.train_dataset == dataset) & (data.layer_type == layer)]
+                table = part.set_index(["trainer", "tester", "method"])[
+                    [score_col, "total_train_time_s_mean", "total_params_mean"]].unstack("method")
+                # Same pairs for every method: keep only pairs where all methods are valid.
+                table = table[np.isfinite(table).all(axis=1)]
+                if table.empty:
+                    raise ValueError(f"No complete LLM pair for {dataset} | {layer}")
+                scores = table[score_col].reindex(columns=METHODS)
+                normalized = scores.sub(scores.mean(axis=1), axis=0)
+                costs = {"time": table["total_train_time_s_mean"].reindex(columns=METHODS),
+                         "params": table["total_params_mean"].reindex(columns=METHODS)}
+                center, err, counts = {}, {}, {}
+                for key, values in costs.items():
+                    if (values > 0).all().all():
+                        logs = np.log(values)
+                        g, gsd = np.exp(logs.mean()), np.exp(logs.std(ddof=1).fillna(0))
+                        center[key] = g
+                        err[key] = pd.DataFrame({"lower": g - g / gsd, "upper": g * gsd - g})
+                    else:
+                        sd = values.std(ddof=1).fillna(0)
+                        center[key] = values.mean()
+                        err[key] = pd.DataFrame({"lower": sd, "upper": sd})
+                    hits = pd.Series(0, index=METHODS)
+                    for pair in scores.index:
+                        pts = pd.DataFrame({"cost": values.loc[pair], "score": scores.loc[pair]})
+                        frontier = set(pareto_points(pts.itertuples(index=False, name=None)))
+                        hits += [(pts.loc[m, "cost"], pts.loc[m, "score"]) in frontier for m in METHODS]
+                    counts[key] = (hits, len(scores))
+                cells[dataset, layer] = dict(scores=scores, normalized=normalized, center=center,
+                                             err=err, counts=counts)
+                for m in METHODS:
+                    rows.append({"dataset": dataset, "layer_type": layer, "method": m, "n_pairs": len(scores),
+                                 "score_mean": scores[m].mean(), "score_sd": scores[m].std(ddof=1),
+                                 "pair_normalized_mean": normalized[m].mean(),
+                                 "pair_normalized_sd": normalized[m].std(ddof=1),
+                                 "time_s_center": center["time"][m],
+                                 "time_s_lower": center["time"][m] - err["time"].loc[m, "lower"],
+                                 "time_s_upper": center["time"][m] + err["time"].loc[m, "upper"],
+                                 "params_center": center["params"][m],
+                                 "params_lower": center["params"][m] - err["params"].loc[m, "lower"],
+                                 "params_upper": center["params"][m] + err["params"].loc[m, "upper"],
+                                 "pareto_pairs_time": int(counts["time"][0][m]),
+                                 "pareto_pairs_params": int(counts["params"][0][m])})
+        suffix = "" if not single else f"_{layers[0]}"
+        pd.DataFrame(rows).to_csv(self.output / self.metric / f"efficiency_aggregate{suffix}.csv", index=False)
+        self.aggregate_pairs = max(cell["counts"]["time"][1] for cell in cells.values())
+
+        for normalized in (False, True):
+            fig = plt.figure(figsize=(23, 8) if single else (23, 17))
+            grid = (fig.add_gridspec(1, 3, wspace=.28) if single
+                    else fig.add_gridspec(3, len(layers), wspace=.28, hspace=.95))
+            for i, dataset in enumerate(DATASETS):
+                for j, layer in enumerate(layers):
+                    cell = cells[dataset, layer]
+                    values = cell["normalized" if normalized else "scores"]
+                    context = FILE_DATASETS[CODES[dataset]] if single else f"{FILE_DATASETS[CODES[dataset]]} | {LAYER_LABELS[layer]}"
+                    self.efficiency_comparison(
+                        fig, grid[0, i] if single else grid[i, j], cell["center"]["time"], cell["center"]["params"],
+                        values.mean(), context, score_err=values.std(ddof=1).fillna(0),
+                        time_err=cell["err"]["time"], param_err=cell["err"]["params"],
+                        pareto_counts=cell["counts"], normalized=normalized,
+                        ylabel=f"Tester {self.metric_label} − pair mean" if normalized else None)
+            self.add_efficiency_legend(fig)
+            what = "tester score minus the pair's mean over methods" if normalized else "tester score"
+            note = (f"Each point: one method averaged over all LLM pairs (n = {self.aggregate_pairs}). "
+                    f"Y = mean {what}, error bars = SD across pairs (seeds averaged within each pair). "
+                    "X = geometric mean cost, error bars = multiplicative SD across pairs. "
+                    "Rings and the dashed step mark the Pareto frontier of the averaged points; "
+                    "boxes count the pairs in which each method is Pareto-optimal for that cost.")
+            name = "all_LLM_pairs_normalized" if normalized else "all_LLM_pairs"
+            scope = f" | {LAYER_LABELS[layers[0]]}" if single else ""
+            self.save(fig, name, f"Efficiency | all LLM pairs, mean ± SD{' (pair-normalised)' if normalized else ''}"
+                      f" | BBF, BBC, HaluEval{scope}", note, "efficiency_aggregate")
 
 
 def retain_overview_matrices(report, output, pdf_dir):
@@ -870,6 +1038,8 @@ def main():
     parser.add_argument("--overview-only", action="store_true")
     parser.add_argument("--preserve-heatmaps", action="store_true", help="Restyle bar comparisons and costs while retaining existing heatmap files.")
     parser.add_argument("--reuse-group-pdfs", action="store_true", help="Export individual panels and copy existing grouped PDFs without regenerating the group files; use --formats pdf.")
+    parser.add_argument("--efficiency-layer", choices=LAYERS, default=None,
+                        help="Plot efficiency figures for this activation type only (one row of datasets); default: all activations.")
     args = parser.parse_args()
     args.out_dir.mkdir(parents=True, exist_ok=True)
     manifest_path = args.out_dir / args.metric / "manifest.json"
@@ -889,6 +1059,8 @@ def main():
     figures = Figures(args.out_dir, args.metric, args.formats, args.error, args.pdf_dir)
     figures.preserve_heatmaps = args.preserve_heatmaps
     figures.reuse_groups = args.reuse_group_pdfs
+    if args.efficiency_layer:
+        figures.efficiency_layers = [args.efficiency_layer]
     (args.out_dir / args.metric).mkdir(exist_ok=True)
     figures.overview(df)
     if not args.overview_only:
@@ -910,7 +1082,8 @@ def main():
     report["efficiency_style"] = "tester score vs training time and tester score vs parameters, with separate Pareto frontiers"
     report["group_dataset_layout"] = {
         "methods_by_pair": "3 datasets x 3 activations",
-        "efficiency": "3 datasets x 3 activations; two cost plots per configuration",
+        "efficiency": ("3 datasets x 3 activations" if not args.efficiency_layer
+                       else f"3 datasets, {LAYER_LABELS[args.efficiency_layer]} only") + "; two cost plots per configuration",
         "cross_llm_matrices": "3 datasets per method",
         "cross_domain": "all 6 directed transfers among the 3 datasets",
     }
