@@ -164,6 +164,13 @@ def summarize(records, ks):
     return summary
 
 
+HIGHLIGHT = [
+    r"\definecolor{transferModel}{HTML}{E4F1EC}",
+    r"\definecolor{transferBest}{HTML}{007D5B}",
+    r"\providecommand{\transferBestScore}[1]{\cellcolor{transferModel}\textcolor{transferBest}{\textbf{#1}}}",
+]
+
+
 def latex_table(summary, metric, ks):
     """Percentage of transferable configurations per method; in parentheses, those that also beat the trivial detector."""
     cells = {(s["family"], s["group"], s["k"]): s for s in summary
@@ -173,15 +180,18 @@ def latex_table(summary, metric, ks):
         row = [method]
         for k in ks:
             s = cells[family, method, k]
-            row.append(f"{100 * s['share']:.1f} ({100 * s['transferable_and_beats_trivial'] / s['total']:.1f})")
+            text = f"{100 * s['share']:.1f} ({100 * s['transferable_and_beats_trivial'] / s['total']:.1f})"
+            best = max(cells[family, m, k]["share"] for m in METHODS.values())
+            row.append(rf"\transferBestScore{{{text}}}" if best > 0 and s["share"] == best else text)
         return " & ".join(row) + r" \\"
 
     lines = [
-        r"\begin{table}[t]", r"\centering", r"\footnotesize",
+        r"\begin{table}[t]", r"\centering", r"\footnotesize", *HIGHLIGHT,
         rf"\caption{{Transferable configurations (\%) by {METRICS[metric]} for each retention threshold $K$. "
         r"Parentheses: share that is transferable and also outperforms a trivial detector "
         + (r"(always predicting a hallucination)" if metric == "f1" else r"(AUROC 0.5)")
-        + r". Means over seeds; LA-LP, Procrustes, CKA and CCA share one detector, so their cross-type rows coincide.}",
+        + r". Means over seeds; LA-LP, Procrustes, CKA and CCA share one detector, so their cross-type rows coincide. "
+        r"Bold: highest transferable share within each setting and $K$.}",
         rf"\label{{tab:transferability-{metric}}}",
         rf"\begin{{tabular}}{{@{{}}l{'c' * len(ks)}@{{}}}}", r"\toprule",
         " & ".join(["", *(f"$K={k:g}$" for k in ks)]) + r" \\",

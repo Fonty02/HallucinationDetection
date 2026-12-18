@@ -1,7 +1,10 @@
 \begin{table}[t]
 \centering
 \footnotesize
-\caption{Transferable configurations (\%) by F1 for each retention threshold $K$. Parentheses: share that is transferable and also outperforms a trivial detector (always predicting a hallucination). Means over seeds; LA-LP, Procrustes, CKA and CCA share one detector, so their cross-type rows coincide.}
+\definecolor{transferModel}{HTML}{E4F1EC}
+\definecolor{transferBest}{HTML}{007D5B}
+\providecommand{\transferBestScore}[1]{\cellcolor{transferModel}\textcolor{transferBest}{\textbf{#1}}}
+\caption{Transferable configurations (\%) by F1 for each retention threshold $K$. Parentheses: share that is transferable and also outperforms a trivial detector (always predicting a hallucination). Means over seeds; LA-LP, Procrustes, CKA and CCA share one detector, so their cross-type rows coincide. Bold: highest transferable share within each setting and $K$.}
 \label{tab:transferability-f1}
 \begin{tabular}{@{}lccccc@{}}
 \toprule
@@ -15,7 +18,7 @@ CCA & 16.7 (1.9) & 9.3 (0.9) & 8.3 (0.0) & 8.3 (0.0) & 8.3 (0.0) \\
 NA-LP & 36.1 (24.1) & 25.0 (15.7) & 19.4 (12.0) & 13.0 (7.4) & 9.3 (5.6) \\
 NA-NP & 33.3 (19.4) & 23.1 (12.0) & 20.4 (9.3) & 11.1 (4.6) & 9.3 (2.8) \\
 AEA-NP & 27.8 (11.1) & 19.4 (7.4) & 14.8 (3.7) & 11.1 (0.9) & 8.3 (0.0) \\
-JL & 76.9 (72.2) & 73.1 (68.5) & 64.8 (62.0) & 58.3 (55.6) & 50.9 (48.1) \\
+JL & \transferBestScore{76.9 (72.2)} & \transferBestScore{73.1 (68.5)} & \transferBestScore{64.8 (62.0)} & \transferBestScore{58.3 (55.6)} & \transferBestScore{50.9 (48.1)} \\
 \midrule
 \multicolumn{6}{@{}l}{\textbf{Cross-type}} \\
 LA-LP & 20.8 (9.7) & 15.3 (8.3) & 15.3 (8.3) & 11.1 (4.2) & 8.3 (1.4) \\
@@ -24,7 +27,7 @@ CKA & 20.8 (9.7) & 15.3 (8.3) & 15.3 (8.3) & 11.1 (4.2) & 8.3 (1.4) \\
 CCA & 20.8 (9.7) & 15.3 (8.3) & 15.3 (8.3) & 11.1 (4.2) & 8.3 (1.4) \\
 NA-LP & 20.8 (9.7) & 15.3 (8.3) & 15.3 (8.3) & 11.1 (4.2) & 8.3 (1.4) \\
 NA-NP & 22.2 (11.1) & 18.1 (11.1) & 13.9 (6.9) & 9.7 (2.8) & 8.3 (1.4) \\
-AEA-NP & 23.6 (5.6) & 20.8 (5.6) & 16.7 (4.2) & 16.7 (4.2) & 15.3 (4.2) \\
+AEA-NP & \transferBestScore{23.6 (5.6)} & \transferBestScore{20.8 (5.6)} & \transferBestScore{16.7 (4.2)} & \transferBestScore{16.7 (4.2)} & \transferBestScore{15.3 (4.2)} \\
 JL & 22.2 (11.1) & 18.1 (6.9) & 15.3 (4.2) & 12.5 (1.4) & 9.7 (0.0) \\
 \midrule
 \multicolumn{6}{@{}l}{\textbf{Cross-LLM and type}} \\
@@ -35,7 +38,7 @@ CCA & 12.0 (0.0) & 11.6 (0.0) & 10.2 (0.0) & 8.8 (0.0) & 5.6 (0.0) \\
 NA-LP & 10.6 (0.5) & 10.2 (0.5) & 8.8 (0.5) & 8.3 (0.5) & 7.4 (0.5) \\
 NA-NP & 11.6 (0.9) & 10.2 (0.5) & 9.3 (0.5) & 7.9 (0.5) & 6.9 (0.5) \\
 AEA-NP & 14.4 (1.4) & 11.1 (0.0) & 10.2 (0.0) & 8.3 (0.0) & 7.9 (0.0) \\
-JL & 23.1 (13.9) & 20.8 (12.5) & 18.1 (10.6) & 17.6 (10.2) & 13.4 (7.9) \\
+JL & \transferBestScore{23.1 (13.9)} & \transferBestScore{20.8 (12.5)} & \transferBestScore{18.1 (10.6)} & \transferBestScore{17.6 (10.2)} & \transferBestScore{13.4 (7.9)} \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -43,7 +46,10 @@ JL & 23.1 (13.9) & 20.8 (12.5) & 18.1 (10.6) & 17.6 (10.2) & 13.4 (7.9) \\
 \begin{table}[t]
 \centering
 \footnotesize
-\caption{Transferable configurations (\%) by AUROC for each retention threshold $K$. Parentheses: share that is transferable and also outperforms a trivial detector (AUROC 0.5). Means over seeds; LA-LP, Procrustes, CKA and CCA share one detector, so their cross-type rows coincide.}
+\definecolor{transferModel}{HTML}{E4F1EC}
+\definecolor{transferBest}{HTML}{007D5B}
+\providecommand{\transferBestScore}[1]{\cellcolor{transferModel}\textcolor{transferBest}{\textbf{#1}}}
+\caption{Transferable configurations (\%) by AUROC for each retention threshold $K$. Parentheses: share that is transferable and also outperforms a trivial detector (AUROC 0.5). Means over seeds; LA-LP, Procrustes, CKA and CCA share one detector, so their cross-type rows coincide. Bold: highest transferable share within each setting and $K$.}
 \label{tab:transferability-auroc}
 \begin{tabular}{@{}lccccc@{}}
 \toprule
@@ -57,7 +63,7 @@ CCA & 43.5 (37.0) & 27.8 (21.3) & 15.7 (11.1) & 0.9 (0.9) & 0.0 (0.0) \\
 NA-LP & 61.1 (61.1) & 53.7 (53.7) & 40.7 (40.7) & 25.9 (25.9) & 11.1 (11.1) \\
 NA-NP & 66.7 (66.7) & 53.7 (53.7) & 39.8 (39.8) & 31.5 (31.5) & 14.8 (14.8) \\
 AEA-NP & 53.7 (50.9) & 51.9 (49.1) & 35.2 (34.3) & 22.2 (21.3) & 13.0 (13.0) \\
-JL & 81.5 (81.5) & 80.6 (80.6) & 79.6 (79.6) & 72.2 (72.2) & 50.9 (50.9) \\
+JL & \transferBestScore{81.5 (81.5)} & \transferBestScore{80.6 (80.6)} & \transferBestScore{79.6 (79.6)} & \transferBestScore{72.2 (72.2)} & \transferBestScore{50.9 (50.9)} \\
 \midrule
 \multicolumn{6}{@{}l}{\textbf{Cross-type}} \\
 LA-LP & 25.0 (19.4) & 20.8 (15.3) & 13.9 (13.9) & 8.3 (8.3) & 4.2 (4.2) \\
@@ -67,7 +73,7 @@ CCA & 25.0 (19.4) & 20.8 (15.3) & 13.9 (13.9) & 8.3 (8.3) & 4.2 (4.2) \\
 NA-LP & 25.0 (19.4) & 20.8 (15.3) & 13.9 (13.9) & 6.9 (6.9) & 4.2 (4.2) \\
 NA-NP & 44.4 (37.5) & 34.7 (30.6) & 30.6 (26.4) & 19.4 (19.4) & 9.7 (9.7) \\
 AEA-NP & 44.4 (33.3) & 38.9 (29.2) & 26.4 (20.8) & 18.1 (16.7) & 4.2 (4.2) \\
-JL & 50.0 (44.4) & 44.4 (38.9) & 36.1 (30.6) & 20.8 (20.8) & 12.5 (12.5) \\
+JL & \transferBestScore{50.0 (44.4)} & \transferBestScore{44.4 (38.9)} & \transferBestScore{36.1 (30.6)} & \transferBestScore{20.8 (20.8)} & \transferBestScore{12.5 (12.5)} \\
 \midrule
 \multicolumn{6}{@{}l}{\textbf{Cross-LLM and type}} \\
 LA-LP & 24.1 (18.1) & 19.4 (14.8) & 12.5 (10.6) & 8.3 (8.3) & 6.0 (6.0) \\
@@ -77,7 +83,7 @@ CCA & 18.5 (10.6) & 14.8 (8.8) & 9.3 (7.9) & 3.2 (3.2) & 1.9 (1.9) \\
 NA-LP & 20.8 (15.7) & 17.1 (13.0) & 13.0 (10.6) & 7.9 (7.9) & 5.6 (5.6) \\
 NA-NP & 27.3 (19.4) & 19.9 (14.8) & 13.4 (12.0) & 9.3 (9.3) & 6.0 (6.0) \\
 AEA-NP & 32.9 (22.2) & 25.0 (18.1) & 15.3 (13.4) & 10.6 (10.2) & 6.0 (6.0) \\
-JL & 45.4 (41.2) & 39.8 (37.0) & 30.6 (29.6) & 21.8 (21.8) & 15.3 (15.3) \\
+JL & \transferBestScore{45.4 (41.2)} & \transferBestScore{39.8 (37.0)} & \transferBestScore{30.6 (29.6)} & \transferBestScore{21.8 (21.8)} & \transferBestScore{15.3 (15.3)} \\
 \bottomrule
 \end{tabular}
 \end{table}

@@ -97,9 +97,12 @@ def build_transfer_rows(summary_path, results_dir):
 \definecolor{transferCombined}{HTML}{F5EAF1}
 \definecolor{transferOverview}{HTML}{ECEEF0}
 \definecolor{transferBest}{HTML}{007D5B}
+\definecolor{transferTesterFill}{HTML}{E3ECF7}
+\definecolor{transferTesterBest}{HTML}{1F5A96}
 \newcommand{\transferIcon}[1]{%
   \raisebox{\dimexpr0.5ex-0.5\height}{\includegraphics[height=1.5ex]{transfer-icon-#1.pdf}}}
 \newcommand{\transferBestScore}[1]{\cellcolor{transferModel}\textcolor{transferBest}{\textbf{#1}}}
+\newcommand{\transferBestTester}[1]{\cellcolor{transferTesterFill}\textcolor{transferTesterBest}{\textbf{#1}}}
 \newcommand{\transferCount}[1]{\textsuperscript{[#1]}}
 \newcommand{\transferHead}{%
   \toprule
@@ -163,7 +166,7 @@ def build_transfer_rows(summary_path, results_dir):
     def dataset_direction(a, b):
         return direction(a, b, datasets, str)
 
-    def score(row, metric, best):
+    def score(row, metric, best, role="trainer"):
         n = int(row[f"{metric}_n"])
         if n == 0:
             return r"\textemdash"
@@ -171,7 +174,8 @@ def build_transfer_rows(summary_path, results_dir):
         if n > 1:
             value += rf" $\pm$ {float(row[f'{metric}_std']):.3f}"
         if best:
-            value = rf"\transferBestScore{{{value}}}"
+            macro = "transferBestScore" if role == "trainer" else "transferBestTester"
+            value = rf"\{macro}{{{value}}}"
         return value + (rf"\transferCount{{{n}}}" if n < len(expected_seeds) else "")
 
     def group_rule(index):
@@ -212,7 +216,7 @@ def build_transfer_rows(summary_path, results_dir):
                         values = []
                         for layer, metric in activation_metrics:
                             row = by_role[role, layer][method]
-                            values.append(score(row, metric, float(row[f"{metric}_mean"]) == maxima[role, layer, metric]))
+                            values.append(score(row, metric, float(row[f"{metric}_mean"]) == maxima[role, layer, metric], role))
                         add_row([model_direction(trainer, tester), dataset_direction(train, test), name, role_label, *values], family)
 
     assert detail_keys == summary.keys()
@@ -288,7 +292,8 @@ Te. on the tester, and Same within a single LLM.
 mean $\pm$ sample standard deviation over valid seeds. Superscript brackets give the
 number of valid seeds when fewer than ten are available. Bold marks the highest unrounded
 mean across methods within each dataset direction, model direction, evaluation role,
-activation type, and metric.\par}
+activation type, and metric: \transferBestScore{green} for Tr.\ rows and
+\transferBestTester{blue} for Te.\ and Same rows.\par}
 ''',
     ]
 
