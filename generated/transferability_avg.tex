@@ -4,7 +4,7 @@
 \definecolor{transferModel}{HTML}{E4F1EC}
 \definecolor{transferBest}{HTML}{007D5B}
 \providecommand{\transferBestScore}[1]{\cellcolor{transferModel}\textcolor{transferBest}{\textbf{#1}}}
-\caption{Transferable configurations (\%) by F1 for each retention threshold $K$, averaged over the cross-LLM, cross-type and cross-LLM-and-type settings. Parentheses: share that is transferable and also outperforms a trivial detector (always predicting a hallucination). Means over seeds. Bold: highest transferable share for each $K$.}
+\caption{Percentage of configurations with target F1 at least $K$ times source F1, averaged equally over the three settings. Parentheses give the percentage meeting both this threshold and the requirement to beat the always-positive detector. Bold marks the largest value outside parentheses in each column.}
 \label{tab:transferability-f1-avg}
 \begin{tabular}{@{}lccccc@{}}
 \toprule
@@ -28,7 +28,7 @@ JL & \transferBestScore{40.7 (32.4)} & \transferBestScore{37.3 (29.3)} & \transf
 \definecolor{transferModel}{HTML}{E4F1EC}
 \definecolor{transferBest}{HTML}{007D5B}
 \providecommand{\transferBestScore}[1]{\cellcolor{transferModel}\textcolor{transferBest}{\textbf{#1}}}
-\caption{Transferable configurations (\%) by AUROC for each retention threshold $K$, averaged over the cross-LLM, cross-type and cross-LLM-and-type settings. Parentheses: share that is transferable and also outperforms a trivial detector (AUROC 0.5). Means over seeds. Bold: highest transferable share for each $K$.}
+\caption{Percentage of configurations with target AUROC at least $K$ times source AUROC, averaged equally over the three settings. Parentheses give the percentage meeting both this threshold and the requirement to beat the chance level of 0.5. Bold marks the largest value outside parentheses in each column.}
 \label{tab:transferability-auroc-avg}
 \begin{tabular}{@{}lccccc@{}}
 \toprule

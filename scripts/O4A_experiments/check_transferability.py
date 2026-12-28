@@ -1,8 +1,7 @@
-"""Check which learned patterns are transferable, i.e. retain at least K of their source performance.
+"""Measure how often target scores meet the relative threshold and beat the target baseline.
 
-A detector D trained on activations H(m_i, t_1) is transferable to H(m_j, t_2) at threshold K if
-
-    score(D, H(m_j, t_2)) >= K * score(D, H(m_i, t_1))
+The first check is target >= K * source. For each configuration, the paper reports
+both this check alone and the stricter definition of successful transfer (both checks).
 
 Three settings are checked:
   cross_llm         m_i != m_j, t_1 == t_2   (results/experiments, tester role)
@@ -16,7 +15,7 @@ Scores are averaged over the seeds where both source and target are valid, then 
 of seeds that pass individually is reported too. Because a low reference makes K * reference easy to
 reach, each configuration also records whether the target beats a trivial detector: always predicting
 "hallucinated" for F1 (2p / (1 + p), with p the hallucination rate of the test split), 0.5 for AUROC.
-This flag never changes the verdict.
+The two counts have the same denominator, including configurations failing the first check.
 
 Standard library only. Run from anywhere:
     python scripts/O4A_experiments/check_transferability.py --ks 0.8 0.9 0.95
@@ -187,11 +186,11 @@ def latex_table(summary, metric, ks):
 
     lines = [
         r"\begin{table}[t]", r"\centering", r"\footnotesize", *HIGHLIGHT,
-        rf"\caption{{Transferable configurations (\%) by {METRICS[metric]} for each retention threshold $K$. "
-        r"Parentheses: share that is transferable and also outperforms a trivial detector "
-        + (r"(always predicting a hallucination)" if metric == "f1" else r"(AUROC 0.5)")
-        + r". Means over seeds; LA-LP, Procrustes, CKA and CCA share one detector, so their cross-type rows coincide. "
-        r"Bold: highest transferable share within each setting and $K$.}",
+        rf"\caption{{Percentage of configurations with target {METRICS[metric]} at least $K$ times source "
+        rf"{METRICS[metric]}, using seed means. Parentheses give the percentage of all configurations "
+        r"that also beat the " + ("always-positive baseline" if metric == "f1" else "chance level of 0.5")
+        + r". Bold marks the largest percentage outside parentheses within each setting and column. "
+        r"Methods with the same source probe coincide in the cross-type setting.}",
         rf"\label{{tab:transferability-{metric}}}",
         rf"\begin{{tabular}}{{@{{}}l{'c' * len(ks)}@{{}}}}", r"\toprule",
         " & ".join(["", *(f"$K={k:g}$" for k in ks)]) + r" \\",
@@ -216,11 +215,11 @@ def latex_table_family_mean(summary, metric, ks):
 
     lines = [
         r"\begin{table}[t]", r"\centering", r"\footnotesize", *HIGHLIGHT,
-        rf"\caption{{Transferable configurations (\%) by {METRICS[metric]} for each retention threshold $K$, "
-        r"averaged over the cross-LLM, cross-type and cross-LLM-and-type settings. "
-        r"Parentheses: share that is transferable and also outperforms a trivial detector "
-        + (r"(always predicting a hallucination)" if metric == "f1" else r"(AUROC 0.5)")
-        + r". Means over seeds. Bold: highest transferable share for each $K$.}",
+        rf"\caption{{Percentage of configurations with target {METRICS[metric]} at least $K$ times source "
+        rf"{METRICS[metric]}, averaged equally over the three settings. "
+        r"Parentheses give the percentage meeting both this threshold and the requirement to beat the "
+        + ("always-positive detector" if metric == "f1" else "chance level of 0.5")
+        + r". Bold marks the largest value outside parentheses in each column.}",
         rf"\label{{tab:transferability-{metric}-avg}}",
         rf"\begin{{tabular}}{{@{{}}l{'c' * len(ks)}@{{}}}}", r"\toprule",
         " & ".join(["", *(f"$K={k:g}$" for k in ks)]) + r" \\", r"\midrule",
