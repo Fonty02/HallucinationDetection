@@ -1,0 +1,96 @@
+\begin{table*}[t]
+\centering\small
+\caption{Mean F1 and AUROC when the model, the type, or both change. We average over seeds within each configuration, then give equal weight to configurations (108, 72 and 216 per method, respectively).}
+\label{tab:score-overview}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+ & \multicolumn{2}{c}{Model} & \multicolumn{2}{c}{Type} & \multicolumn{2}{c}{Both} \\
+Method & F1 & AUROC & F1 & AUROC & F1 & AUROC \\
+\midrule
+LA-LP & 0.520 & 0.748 & 0.332 & 0.576 & 0.289 & 0.550 \\
+Procrustes & 0.453 & 0.705 & 0.332 & 0.576 & 0.286 & 0.545 \\
+CKA & 0.435 & 0.705 & 0.332 & 0.576 & 0.279 & 0.545 \\
+CCA & 0.406 & 0.642 & 0.332 & 0.576 & 0.288 & 0.512 \\
+NA-LP & 0.482 & 0.713 & 0.332 & 0.576 & 0.290 & 0.538 \\
+NA-NP & 0.477 & 0.703 & 0.356 & 0.611 & 0.274 & 0.532 \\
+AEA-NP & 0.389 & 0.635 & 0.343 & 0.586 & 0.269 & 0.523 \\
+JL & 0.693 & 0.843 & 0.326 & 0.625 & 0.335 & 0.624 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[t]
+\centering\small
+\caption{Same-type tester scores by dataset. Each mean covers 12 ordered model pairs and three activation types.}
+\label{tab:dataset-overview}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+ & \multicolumn{2}{c}{BBF} & \multicolumn{2}{c}{BBC} & \multicolumn{2}{c}{HE} \\
+Method & F1 & AUROC & F1 & AUROC & F1 & AUROC \\
+\midrule
+LA-LP & 0.433 & 0.798 & 0.719 & 0.852 & 0.408 & 0.593 \\
+Procrustes & 0.352 & 0.751 & 0.599 & 0.766 & 0.407 & 0.598 \\
+CKA & 0.350 & 0.751 & 0.534 & 0.766 & 0.420 & 0.598 \\
+CCA & 0.334 & 0.730 & 0.526 & 0.680 & 0.358 & 0.516 \\
+NA-LP & 0.400 & 0.776 & 0.656 & 0.787 & 0.389 & 0.575 \\
+NA-NP & 0.407 & 0.763 & 0.629 & 0.775 & 0.394 & 0.570 \\
+AEA-NP & 0.268 & 0.651 & 0.540 & 0.720 & 0.358 & 0.535 \\
+JL & 0.813 & 0.957 & 0.870 & 0.922 & 0.395 & 0.650 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[t]
+\centering\small
+\caption{JL transfer from source to target type for a fixed model (12 configurations per direction) or a change of model (36). F, L and C denote BBF, BBC and HaluEval.}
+\label{tab:jl-directions}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+ & \multicolumn{2}{c}{Same model} & \multicolumn{2}{c}{Different model} \\
+Direction & F1 & AUROC & F1 & AUROC \\
+\midrule
+F$\to$L & 0.588 & 0.767 & 0.603 & 0.775 \\
+F$\to$C & 0.288 & 0.529 & 0.301 & 0.532 \\
+L$\to$F & 0.387 & 0.794 & 0.381 & 0.779 \\
+L$\to$C & 0.299 & 0.523 & 0.295 & 0.524 \\
+C$\to$F & 0.125 & 0.592 & 0.128 & 0.591 \\
+C$\to$L & 0.267 & 0.545 & 0.305 & 0.543 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[t]
+\centering\small
+\caption{Fitting time in seconds and mean stored parameter count. Each seed averages 12 ordered pairs and three activation types per dataset. Times show the mean and sample SD over ten seeds. The local baseline sums two logistic regression fits, excluding alignment.}
+\label{tab:fit-overview}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Pipeline & BBF & BBC & HE & Parameters \\
+\midrule
+Two local probes & 90.2 $\pm$ 1.8 & 253.0 $\pm$ 4.6 & 50.1 $\pm$ 1.4 & 21,506 \\
+LA-LP & 45.4 $\pm$ 0.9 & 127.8 $\pm$ 2.3 & 25.6 $\pm$ 0.7 & 115,223,042 \\
+JL & 31.4 $\pm$ 2.6 & 69.6 $\pm$ 3.1 & 8.1 $\pm$ 0.4 & 11,442,689 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[t]
+\centering\small
+\caption{Falcon$\to$Gemma. Number of dataset and activation combinations (out of nine) on each Pareto frontier, computed separately for each score and cost.}
+\label{tab:pair-frontiers}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+ & \multicolumn{2}{c}{F1} & \multicolumn{2}{c}{AUROC} \\
+Method & Time & Parameters & Time & Parameters \\
+\midrule
+LA-LP & 0 & 0 & 0 & 0 \\
+Procrustes & 0 & 0 & 0 & 0 \\
+CKA & 0 & 0 & 0 & 0 \\
+CCA & 0 & 0 & 0 & 0 \\
+NA-LP & 0 & 0 & 0 & 0 \\
+NA-NP & 0 & 0 & 0 & 0 \\
+AEA-NP & 0 & 9 & 0 & 9 \\
+JL & 9 & 9 & 9 & 9 \\
+\bottomrule
+\end{tabular}
+\end{table*}

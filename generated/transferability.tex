@@ -4,7 +4,7 @@
 \definecolor{transferModel}{HTML}{E4F1EC}
 \definecolor{transferBest}{HTML}{007D5B}
 \providecommand{\transferBestScore}[1]{\cellcolor{transferModel}\textcolor{transferBest}{\textbf{#1}}}
-\caption{Transferable configurations (\%) by F1 for each retention threshold $K$. Parentheses: share that is transferable and also outperforms a trivial detector (always predicting a hallucination). Means over seeds; LA-LP, Procrustes, CKA and CCA share one detector, so their cross-type rows coincide. Bold: highest transferable share within each setting and $K$.}
+\caption{Percentage of configurations with target F1 at least $K$ times source F1, using seed means. Parentheses give the percentage of all configurations that also beat the always-positive baseline. Bold marks the largest percentage outside parentheses within each setting and column. Methods with the same source probe coincide in the cross-type setting.}
 \label{tab:transferability-f1}
 \begin{tabular}{@{}lccccc@{}}
 \toprule
@@ -49,7 +49,7 @@ JL & \transferBestScore{23.1 (13.9)} & \transferBestScore{20.8 (12.5)} & \transf
 \definecolor{transferModel}{HTML}{E4F1EC}
 \definecolor{transferBest}{HTML}{007D5B}
 \providecommand{\transferBestScore}[1]{\cellcolor{transferModel}\textcolor{transferBest}{\textbf{#1}}}
-\caption{Transferable configurations (\%) by AUROC for each retention threshold $K$. Parentheses: share that is transferable and also outperforms a trivial detector (AUROC 0.5). Means over seeds; LA-LP, Procrustes, CKA and CCA share one detector, so their cross-type rows coincide. Bold: highest transferable share within each setting and $K$.}
+\caption{Percentage of configurations with target AUROC at least $K$ times source AUROC, using seed means. Parentheses give the percentage of all configurations that also beat the chance level of 0.5. Bold marks the largest percentage outside parentheses within each setting and column. Methods with the same source probe coincide in the cross-type setting.}
 \label{tab:transferability-auroc}
 \begin{tabular}{@{}lccccc@{}}
 \toprule

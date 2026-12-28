@@ -139,28 +139,41 @@ def aggregate(df):
     return result.reset_index()
 
 
-def common_panel(df, family, expected_seeds, filters=None):
-    """Use the same complete configurations for every method and every seed."""
+def common_panel(df, family, expected_seeds=None, filters=None):
+    """Keep the same configurations across methods, optionally requiring all seeds."""
     role = "single" if family == "cross_domain" else "tester"
     data = df[(df.family == family) & (df.role == role)].copy()
     for key, value in (filters or {}).items():
         data = data[data[key] == value]
     case = CONFIG_KEYS
     counts = data.groupby(case + ["method"])["score"].count().unstack("method").reindex(columns=METHODS)
-    complete = counts.eq(len(expected_seeds)).all(axis=1)
+    complete = (counts.gt(0) if expected_seeds is None else counts.eq(len(expected_seeds))).all(axis=1)
     keep = counts.index[complete].to_frame(index=False)
     if keep.empty:
         return data.iloc[:0], {"available_configs": len(counts), "common_configs": 0}
     panel = data.merge(keep, on=case, how="inner")
-    # Averaging within seed first makes the macro mean independent of missing runs.
     return panel, {"available_configs": len(counts), "common_configs": int(complete.sum())}
 
 
-def macro_stats(panel):
-    values = panel.groupby(["method", "seed"])["score"].mean()
-    result = values.groupby("method").agg(["mean", "std", "count"])
+def paper_panel(df, family, filters=None):
+    """Match the tables: retain a configuration if each method has a score estimate."""
+    return common_panel(df, family, filters=filters)
+
+
+def macro_stats(panel, field="score"):
+    """Average within configuration first, then weight configurations equally.
+
+    Report seed-level dispersion only for a fixed set of configurations per seed.
+    """
+    by_case = panel.groupby(["method"] + CONFIG_KEYS)[field].mean()
+    by_seed = panel.groupby(["method", "seed"])[field].agg(["mean", "count"])
+    result = by_seed["mean"].groupby("method").agg(["std", "count"])
+    sizes = by_case.groupby("method").count()
+    complete = by_seed["count"].groupby("method").min().eq(sizes)
+    result["mean"] = by_case.groupby("method").mean()
+    result["std"] = result["std"].where(complete)
     result["ci95"] = t.ppf(.975, result["count"] - 1) * result["std"] / np.sqrt(result["count"])
-    return result.reindex(METHODS)
+    return result[["mean", "std", "count", "ci95"]].reindex(METHODS)
 
 
 def pareto_points(points):
@@ -532,18 +545,18 @@ class Figures:
         seed_list = sorted(df.seed.unique().tolist())
         macro_rows = []
         for family in ["cross_llm", "cross_domain", "cross_llm_domain"]:
-            panel, coverage = common_panel(df, family, seed_list)
+            panel, coverage = paper_panel(df, family)
             macro_rows.append(macro_stats(panel).reset_index().assign(family=family, **coverage))
         pd.concat(macro_rows).to_csv(self.output / self.metric / "method_macro.csv", index=False)
         for i, dataset in enumerate(DATASETS):
             for j, layer in enumerate(LAYERS):
-                panel, coverage = common_panel(df, "cross_llm", seed_list, {"train_dataset": dataset, "layer_type": layer})
+                panel, coverage = paper_panel(df, "cross_llm", {"train_dataset": dataset, "layer_type": layer})
                 self.panels.append({"figure": "01_methods", "dataset": dataset, "layer": layer, **coverage})
 
         for family, title, name in [("cross_domain", "Cross-domain within the same LLM", "03_cross_domain"),
                                     ("cross_llm_domain", "Cross-domain and cross-LLM transfer", "04_cross_llm_domain")]:
             for dataset in DATASETS:
-                panel, coverage = common_panel(df, family, seed_list, {"eval_dataset": dataset})
+                panel, coverage = paper_panel(df, family, {"eval_dataset": dataset})
                 self.panels.append({"figure": name, "dataset": dataset, **coverage})
 
         if not self.preserve_heatmaps:
@@ -558,9 +571,9 @@ class Figures:
             grid = fig.add_gridspec(1, 3, wspace=.28)
         rows = []
         for j, dataset in enumerate(DATASETS):
-            panel, coverage = common_panel(df, "cross_llm", seeds, {"train_dataset": dataset})
-            by_seed = panel.groupby(["method", "seed"])[["score", "total_train_time_s", "total_params"]].mean()
-            stats = by_seed.groupby("method").agg(["mean", "std", "count"])
+            panel, coverage = paper_panel(df, "cross_llm", {"train_dataset": dataset})
+            stats = pd.concat({cost: macro_stats(panel, cost)
+                               for cost in ("total_train_time_s", "total_params")}, axis=1)
             scores = macro_stats(panel)
             if plot:
                 self.efficiency_comparison(fig, grid[0, j], stats[("total_train_time_s", "mean")],
@@ -722,7 +735,7 @@ class Figures:
             ax.annotate(text, (i, tops[i]), xytext=(0, 5), textcoords="offset points", ha="center", fontsize=9)
 
     def macro_note(self):
-        return "Mean over seeds; error bars: " + ("sample SD of seed-level macro means" if self.error == "sd" else "95% t CI of seed-level macro means")
+        return "Mean of configuration means; error bars: " + ("sample SD of seed-level macro means" if self.error == "sd" else "95% t CI of seed-level macro means")
 
     def heatmap(self, ax, matrix, title, xlabels, ylabels, cmap="viridis", vmin=0, vmax=1, flags=None):
         cmap_obj = plt.get_cmap(cmap).copy()
@@ -791,7 +804,7 @@ class Figures:
             fig, axes = plt.subplots(1, 3, figsize=(18, 5.8))
         rows = []
         for i, layer in enumerate(LAYERS):
-            panel, coverage = common_panel(df, "cross_llm", seeds, {"layer_type": layer})
+            panel, coverage = paper_panel(df, "cross_llm", {"layer_type": layer})
             sources = df[(df.family == "cross_llm") & (df.role == "trainer")]
             key = CONFIG_KEYS + ["method", "seed"]
             paired = panel.merge(sources[key + ["score"]], on=key, suffixes=("", "_source"))
@@ -820,12 +833,10 @@ class Figures:
             slug = f"{MODEL_LABELS[trainer]}_to_{MODEL_LABELS[tester]}"
             data = df[(df.family == "cross_llm") & (df.trainer == trainer) & (df.tester == tester)]
             fig, axes = plt.subplots(3, 3, figsize=(18, 13))
-            incomplete = False
             for i, dataset in enumerate(DATASETS):
                 for j, layer in enumerate(LAYERS):
                     sub = data[(data.train_dataset == dataset) & (data.layer_type == layer)]
                     stats, source = self.summary_stats(sub, "tester"), self.summary_stats(sub, "trainer")
-                    incomplete |= bool((stats["count"] < len(SEEDS)).any())
                     self.method_bars(axes[i, j], stats, f"{DATA_LABELS[dataset]} | {LAYER_LABELS[layer]}", source)
             fig.legend(handles=self.pair_legend(slug),
                        loc="upper center", bbox_to_anchor=(.5, .995), ncol=2, frameon=False, fontsize=13)
@@ -914,7 +925,7 @@ class Figures:
             fig = plt.figure(figsize=(23, 6) if single else (23, 12))
             grid = (fig.add_gridspec(1, 3, wspace=.28) if single
                     else fig.add_gridspec(3, len(layers), wspace=.28, hspace=.45))
-            incomplete, varying = False, False
+            varying = False
             for i, dataset in enumerate(DATASETS):
                 for j, layer in enumerate(layers):
                     slot = grid[0, i] if single else grid[i, j]
@@ -922,14 +933,13 @@ class Figures:
                     context = FILE_DATASETS[CODES[dataset]] if single else f"{FILE_DATASETS[CODES[dataset]]} | {LAYER_LABELS[layer]}"
                     self.efficiency_comparison(fig, slot, part.total_train_time_s_mean,
                                                part.total_params_mean, part[f"{self.metric}_mean"], context)
-                    incomplete |= bool((part[f"{self.metric}_n"] < len(SEEDS)).any())
                     varying |= bool((~part.params_constant).any())
             self.add_efficiency_legend(fig)
             note = ("Y = mean held-out tester score. The two X axes show mean total training time and "
                     "mean total parameters, respectively. Costs include the detector, aligner, and "
                     "source/target autoencoders; the LLM backbone is excluded. A ring marks each observed "
                     "non-dominated point; the dashed step shows the best observed score at each cost budget.")
-            if incomplete: note += " CCA has incomplete seeds (see CSV for n)."
+            note += " Scores and costs are configuration means over valid seeds (see CSV for n)."
             if varying: note += " CCA uses mean parameter count; observed min/max are in seed_summary.csv."
             scope = f" | {LAYER_LABELS[layers[0]]}" if single else ""
             self.save(fig, f"{MODEL_LABELS[trainer]}_to_{MODEL_LABELS[tester]}",
